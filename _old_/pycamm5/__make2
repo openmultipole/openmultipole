@@ -1,1 +1,0 @@
-f2py -c -m fenergy2 fenergy2.f
