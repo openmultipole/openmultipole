@@ -56,10 +56,10 @@ def center(coor):
   Syntax: center(coor)
     Returns the geometric center of the coordiantes set coor.
   """
-  return numpy.sum(coor, axis=0)/len(coor)
+  return numpy.sum(coor)/len(coor)
 
 def COM(coor, nuclear):
-  return numpy.sum([coor[i]*atomicmass[int(nuclear[i])] for i in range(len(coor))], axis=0) / numpy.sum([atomicmass[int(nuclear[i])] for i in range(len(coor))], axis=0)
+  return numpy.sum([coor[i]*atomicmass[int(nuclear[i])] for i in range(len(coor))]) / numpy.sum([atomicmass[int(nuclear[i])] for i in range(len(coor))])
 
 def align(coor1, coor2):
   """

@@ -1,3 +1,8 @@
+*2016-10-10 Created submodule field with functions field and potential (analytical calculation of electric field properties)
+*2016-01-22 Corrected calculation of center of mass
+
+0.2.0
+
 * 2010-09-05 Use NumPy instead of Numeric
 
 0.1.7

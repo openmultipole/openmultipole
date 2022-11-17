@@ -34,7 +34,7 @@ def build(source, name, comp):
       pass
     return s,o
 
-flibs = ['lib/fcoor','lib/fmultipoles']
+flibs = ['lib/fcoor','lib/fmultipoles','lib/ffield']
 if ('build' in sys.argv) or (('install' in sys.argv) and ([os.path.exists(flib+'.so') for flib in flibs].count(False) > 0)):
   print '\nBuilding FORTRAN extensions...'
   os.chdir('lib')
@@ -66,11 +66,11 @@ setup(
   name = "pymolecule",
   version = __version__,
   author = "Karol M. Langner",
-  author_email = "langner@mml.ch.pwr.wroc.pl",
-  url = "http://silver.muse.pl/pymolecule",
-  download_url = "http://silver.muse.pl/pymolecule",
-  description = "Package for working with molecule objects.",
-  long_description = "PyMolecule reads, manipulates, and saves molecular structure data. Supported file formats: XYZ, NXYZ.",
+  author_email = "pawel.kedzierski@pwr.edu.pl",
+  url = "https://camm.pwr.edu.pl/CAMM/",
+  download_url = "https://camm.pwr.edu.pl/CAMM/pymolecule.tgz",
+  description = "Package for working with molecule and molecular charge distribution objects defined by Cumulative Atomic Multipole Moments",
+  long_description = "PyMolecule reads, manipulates, and saves molecular structure data. Supported file formats: XYZ, NXYZ. It can also parse CAMM describing the molecular charge distribution (http://doi.org/10.1016/0009-2614(83)80208-5, http://doi.org/10.1002/jcc.23326) from the GAMESS-US package",
   cmdclass = {'install_data': install_so},
   packages = ['pymolecule'],
   package_dir = {'pymolecule':'src'},

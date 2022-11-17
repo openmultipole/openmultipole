@@ -17,7 +17,17 @@ GAMESSPropertyGrep = {
   'symmetry':     'THE POINT GROUP OF THE MOLECULE IS',
   'charge':       'CHARGE OF',
   'multiplicity': 'SPIN MULTIPLICITY',
-  'electrons':    'NUMBER OF ELECTRONS',
+# Phrase "NUMBER OF ELECTRONS" appears only once if the calculation does
+# not use effective core potentials; otherwise, there are three such
+# lines and only one is properly matched, the other raising exceptions.
+# The two added spaces ensure that the same line is matched in both ECP
+# and regular jobs to prevent the crash, but it is not necessary
+# correct. In ECP jobs, the core electrons are removed and the remaining
+# ones are reported not in this line, but in "NUMBER OF ELECTRONS KEPT ...".
+# However, this property does not seem to be used and serves only
+# informational purpose, so it should be OK.
+# 2021.07.15 PK
+  'electrons':    'NUMBER OF ELECTRONS  ',
   'shells':       'BASIS SET SHELLS',
   'gaussian':     'CARTESIAN GAUSSIAN BASIS FUNCTIONS',
   'memory':       'DYNAMIC MEMORY USED',
