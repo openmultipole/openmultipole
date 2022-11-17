@@ -1,0 +1,4 @@
+pyf('camm.pyf', 
+    sources=['transf.f', 'ep.f', 'ef.f', 'energy.f'], 
+    freeform=1)
+

@@ -1,0 +1,1284 @@
+----------------------------------------
+ Script runs GAMESS
+  Works for version 2009.01.12.r3/CAMM
+  To be used on host rubato
+  Written by Karol M. Langner
+----------------------------------------
+GMSPATH: /mnt/p314/local/src/gamess/branches/camm/rubato-2009.01.12.r3
+cp akceptor.inp /scratch/beker/gms-akceptor/akceptor.F05
+unset echo
+
+----- GAMESS execution script -----
+This job is running on host luzania
+under operating system Linux at Fri Mar 26 13:04:06 CET 2010
+
+Available scratch disk space (Kbyte units) at beginning of the job is
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/vg1-scratch
+                      296G  3.1G  278G   2% /mnt/scratch
+
+Hostlist information:
+Nodes: 1 with 1 CPUs each
+Total no. of CPUs: 1
+Hostlist: luzania:cpus=1
+
+setenv ERICFMT /mnt/p314/local/src/gamess/branches/camm/rubato-2009.01.12.r3/ericfmt.dat
+setenv MCPPATH /mnt/p314/local/src/gamess/branches/camm/rubato-2009.01.12.r3/mcpdata
+setenv EXTBAS /mnt/cartman/home/beker//dev/null
+setenv NUCBAS /dev/null
+setenv MAKEFP /mnt/cartman/home/beker/akceptor.efp
+setenv GAMMA /mnt/cartman/home/beker/akceptor.gamma
+setenv TRAJECT /mnt/cartman/home/beker/akceptor.trj
+setenv RESTART /mnt/cartman/home/beker/akceptor.rst
+setenv INPUT /scratch/beker/gms-akceptor/akceptor.F05
+setenv PUNCH /mnt/cartman/home/beker/akceptor.dat
+setenv AOINTS /scratch/beker/gms-akceptor/akceptor.F08
+setenv MOINTS /scratch/beker/gms-akceptor/akceptor.F09
+setenv DICTNRY /scratch/beker/gms-akceptor/akceptor.F10
+setenv DRTFILE /scratch/beker/gms-akceptor/akceptor.F11
+setenv CIVECTR /scratch/beker/gms-akceptor/akceptor.F12
+setenv CASINTS /scratch/beker/gms-akceptor/akceptor.F13
+setenv CIINTS /scratch/beker/gms-akceptor/akceptor.F14
+setenv WORK15 /scratch/beker/gms-akceptor/akceptor.F15
+setenv WORK16 /scratch/beker/gms-akceptor/akceptor.F16
+setenv CSFSAVE /scratch/beker/gms-akceptor/akceptor.F17
+setenv FOCKDER /scratch/beker/gms-akceptor/akceptor.F18
+setenv WORK19 /scratch/beker/gms-akceptor/akceptor.F19
+setenv DASORT /scratch/beker/gms-akceptor/akceptor.F20
+setenv DFTINTS /scratch/beker/gms-akceptor/akceptor.F21
+setenv DFTGRID /scratch/beker/gms-akceptor/akceptor.F22
+setenv JKFILE /scratch/beker/gms-akceptor/akceptor.F23
+setenv ORDINT /scratch/beker/gms-akceptor/akceptor.F24
+setenv EFPIND /scratch/beker/gms-akceptor/akceptor.F25
+setenv PCMDATA /scratch/beker/gms-akceptor/akceptor.F26
+setenv PCMINTS /scratch/beker/gms-akceptor/akceptor.F27
+setenv SVPWRK1 /scratch/beker/gms-akceptor/akceptor.F26
+setenv SVPWRK2 /scratch/beker/gms-akceptor/akceptor.F27
+setenv MLTPL /scratch/beker/gms-akceptor/akceptor.F28
+setenv MLTPLT /scratch/beker/gms-akceptor/akceptor.F29
+setenv DAFL30 /scratch/beker/gms-akceptor/akceptor.F30
+setenv SOINTX /scratch/beker/gms-akceptor/akceptor.F31
+setenv SOINTY /scratch/beker/gms-akceptor/akceptor.F32
+setenv SOINTZ /scratch/beker/gms-akceptor/akceptor.F33
+setenv SORESC /scratch/beker/gms-akceptor/akceptor.F34
+setenv GCILIST /scratch/beker/gms-akceptor/akceptor.F37
+setenv HESSIAN /scratch/beker/gms-akceptor/akceptor.F38
+setenv QMMMTEI /scratch/beker/gms-akceptor/akceptor.F39
+setenv SOCCDAT /scratch/beker/gms-akceptor/akceptor.F40
+setenv AABB41 /scratch/beker/gms-akceptor/akceptor.F41
+setenv BBAA42 /scratch/beker/gms-akceptor/akceptor.F42
+setenv BBBB43 /scratch/beker/gms-akceptor/akceptor.F43
+setenv MCQD50 /scratch/beker/gms-akceptor/akceptor.F50
+setenv MCQD51 /scratch/beker/gms-akceptor/akceptor.F51
+setenv MCQD52 /scratch/beker/gms-akceptor/akceptor.F52
+setenv MCQD53 /scratch/beker/gms-akceptor/akceptor.F53
+setenv MCQD54 /scratch/beker/gms-akceptor/akceptor.F54
+setenv MCQD55 /scratch/beker/gms-akceptor/akceptor.F55
+setenv MCQD56 /scratch/beker/gms-akceptor/akceptor.F56
+setenv MCQD57 /scratch/beker/gms-akceptor/akceptor.F57
+setenv MCQD58 /scratch/beker/gms-akceptor/akceptor.F58
+setenv MCQD59 /scratch/beker/gms-akceptor/akceptor.F59
+setenv MCQD60 /scratch/beker/gms-akceptor/akceptor.F60
+setenv MCQD61 /scratch/beker/gms-akceptor/akceptor.F61
+setenv MCQD62 /scratch/beker/gms-akceptor/akceptor.F62
+setenv MCQD63 /scratch/beker/gms-akceptor/akceptor.F63
+setenv MCQD64 /scratch/beker/gms-akceptor/akceptor.F64
+setenv NMRINT1 /scratch/beker/gms-akceptor/akceptor.F61
+setenv NMRINT2 /scratch/beker/gms-akceptor/akceptor.F62
+setenv NMRINT3 /scratch/beker/gms-akceptor/akceptor.F63
+setenv NMRINT4 /scratch/beker/gms-akceptor/akceptor.F64
+setenv NMRINT5 /scratch/beker/gms-akceptor/akceptor.F65
+setenv NMRINT6 /scratch/beker/gms-akceptor/akceptor.F66
+setenv DCPHFH2 /scratch/beker/gms-akceptor/akceptor.F67
+setenv DCPHF21 /scratch/beker/gms-akceptor/akceptor.F68
+setenv ELNUINT /scratch/beker/gms-akceptor/akceptor.F67
+setenv NUNUINT /scratch/beker/gms-akceptor/akceptor.F68
+setenv GVVPT /scratch/beker/gms-akceptor/akceptor.F69
+setenv NUMOIN /scratch/beker/gms-akceptor/akceptor.F69
+setenv NUMOCAS /scratch/beker/gms-akceptor/akceptor.F70
+setenv NUELMO /scratch/beker/gms-akceptor/akceptor.F71
+setenv NUELCAS /scratch/beker/gms-akceptor/akceptor.F72
+setenv GMCREF /scratch/beker/gms-akceptor/akceptor.F70
+setenv GMCO2R /scratch/beker/gms-akceptor/akceptor.F71
+setenv GMCROC /scratch/beker/gms-akceptor/akceptor.F72
+setenv GMCOOC /scratch/beker/gms-akceptor/akceptor.F73
+setenv GMCCC0 /scratch/beker/gms-akceptor/akceptor.F74
+setenv GMCHMA /scratch/beker/gms-akceptor/akceptor.F75
+setenv GMCEI1 /scratch/beker/gms-akceptor/akceptor.F76
+setenv GMCEI2 /scratch/beker/gms-akceptor/akceptor.F77
+setenv GMCEOB /scratch/beker/gms-akceptor/akceptor.F78
+setenv GMCEDT /scratch/beker/gms-akceptor/akceptor.F79
+setenv GMCERF /scratch/beker/gms-akceptor/akceptor.F80
+setenv GMCHCR /scratch/beker/gms-akceptor/akceptor.F81
+setenv GMCGJK /scratch/beker/gms-akceptor/akceptor.F82
+setenv GMCGAI /scratch/beker/gms-akceptor/akceptor.F83
+setenv GMCGEO /scratch/beker/gms-akceptor/akceptor.F84
+setenv GMCTE1 /scratch/beker/gms-akceptor/akceptor.F85
+setenv GMCTE2 /scratch/beker/gms-akceptor/akceptor.F86
+setenv GMCHEF /scratch/beker/gms-akceptor/akceptor.F87
+setenv GMCMOL /scratch/beker/gms-akceptor/akceptor.F88
+setenv GMCMOS /scratch/beker/gms-akceptor/akceptor.F89
+setenv GMCWGT /scratch/beker/gms-akceptor/akceptor.F90
+setenv GMCRM2 /scratch/beker/gms-akceptor/akceptor.F91
+setenv GMCRM1 /scratch/beker/gms-akceptor/akceptor.F92
+setenv GMCR00 /scratch/beker/gms-akceptor/akceptor.F93
+setenv GMCRP1 /scratch/beker/gms-akceptor/akceptor.F94
+setenv GMCRP2 /scratch/beker/gms-akceptor/akceptor.F95
+setenv GMCVEF /scratch/beker/gms-akceptor/akceptor.F96
+setenv GMCDIN /scratch/beker/gms-akceptor/akceptor.F97
+setenv GMC2SZ /scratch/beker/gms-akceptor/akceptor.F98
+setenv GMCCCS /scratch/beker/gms-akceptor/akceptor.F99
+unset echo
+GAMESS and DDI executables found. Commencing calculation.
+/mnt/p314/local/src/gamess/branches/camm/rubato-2009.01.12.r3/ddi/ddikick.rubato.x /mnt/p314/local/src/gamess/branches/camm/rubato-2009.01.12.r3/gamess.camm.rubato.x akceptor -ddi 1 1 luzania:cpus=1 -scr /scratch/beker/gms-akceptor
+
+ Distributed Data Interface kickoff program.
+ Initiating 1 compute processes on 1 nodes to run the following command:
+ /mnt/p314/local/src/gamess/branches/camm/rubato-2009.01.12.r3/gamess.camm.rubato.x akceptor 
+
+          ******************************************************
+          *         GAMESS VERSION = 12 JAN 2009 (R3)          *
+          *             FROM IOWA STATE UNIVERSITY             *
+          * M.W.SCHMIDT, K.K.BALDRIDGE, J.A.BOATZ, S.T.ELBERT, *
+          *   M.S.GORDON, J.H.JENSEN, S.KOSEKI, N.MATSUNAGA,   *
+          *          K.A.NGUYEN, S.J.SU, T.L.WINDUS,           *
+          *       TOGETHER WITH M.DUPUIS, J.A.MONTGOMERY       *
+          *         J.COMPUT.CHEM.  14, 1347-1363(1993)        *
+          **************** 64 BIT LINUX VERSION ****************
+
+  SINCE 1993, STUDENTS AND POSTDOCS WORKING AT IOWA STATE UNIVERSITY
+  AND ALSO IN THEIR VARIOUS JOBS AFTER LEAVING ISU HAVE MADE IMPORTANT
+  CONTRIBUTIONS TO THE CODE:
+     IVANA ADAMOVIC, CHRISTINE AIKENS, YURI ALEXEEV, POOJA ARORA,
+     ANDREY ASADCHEV, ROB BELL, PRADIPTA BANDYOPADHYAY, JONATHAN BENTZ,
+     BRETT BODE, GALINA CHABAN, WEI CHEN, CHEOL HO CHOI, PAUL DAY, TIM DUDLEY,
+     DMITRI FEDOROV, GRAHAM FLETCHER, MARK FREITAG, KURT GLAESEMANN, DAN KEMP,
+     GRANT MERRILL, JONATHAN MULLIN, TAKESHI NAGATA, SEAN NEDD,
+     HEATHER NETZLOFF, BOSILJKA NJEGIC, RYAN OLSON, MIKE PAK, JIM SHOEMAKER,
+     LYUDMILA SLIPCHENKO, SAROM SOK, JIE SONG, TETSUYA TAKETSUGU,
+     SIMON WEBB, SOOHAENG YOO, FEDERICO ZAHARIEV
+
+  ADDITIONAL CODE HAS BEEN PROVIDED BY COLLABORATORS IN OTHER GROUPS:
+     IOWA STATE UNIVERSITY: JOE IVANIC, KLAUS RUEDENBERG
+     UNIVERSITY OF TOKYO: KIMIHIKO HIRAO, TAKAHITO NAKAJIMA,
+          TAKAO TSUNEDA, MUNEAKI KAMIYA, SUSUMU YANAGISAWA,
+          KIYOSHI YAGI, MAHITO CHIBA, SEIKEN TOKURA, NAOAKI KAWAKAMI
+     UNIVERSITY OF AARHUS: FRANK JENSEN
+     UNIVERSITY OF IOWA: VISVALDAS KAIRYS, HUI LI
+     NATIONAL INST. OF STANDARDS AND TECHNOLOGY: WALT STEVENS, DAVID GARMER
+     UNIVERSITY OF PISA: BENEDETTA MENNUCCI, JACOPO TOMASI
+     UNIVERSITY OF MEMPHIS: HENRY KURTZ, PRAKASHAN KORAMBATH
+     UNIVERSITY OF ALBERTA: MARIUSZ KLOBUKOWSKI
+     UNIVERSITY OF NEW ENGLAND: MARK SPACKMAN
+     MIE UNIVERSITY: HIROAKI UMEDA
+     MICHIGAN STATE UNIVERSITY:
+          KAROL KOWALSKI, MARTA WLOCH, JEFFREY R. GOUR, PIOTR PIECUCH
+     UNIVERSITY OF SILESIA: MONIKA MUSIAL, STANISLAW KUCHARSKI
+     FACULTES UNIVERSITAIRES NOTRE-DAME DE LA PAIX:
+          OLIVIER QUINET, BENOIT CHAMPAGNE
+     UNIVERSITY OF CALIFORNIA - SANTA BARBARA: BERNARD KIRTMAN
+     INSTITUTE FOR MOLECULAR SCIENCE: KAZUYA ISHIMURA AND SHIGERU NAGASE
+     UNIVERSITY OF NOTRE DAME: DAN CHIPMAN
+     KYUSHU UNIVERSITY:
+          HARUYUKI NAKANO,
+          FENG LONG GU, JACEK KORCHOWIEC, MARCIN MAKOWSKI, AND YURIKO AOKI,
+          HIROTOSHI MORI AND EISAKU MIYOSHI
+     PENNSYLVANIA STATE UNIVERSITY:
+          TZVETELIN IORDANOV, CHET SWALINA, JONATHAN SKONE,
+          SHARON HAMMES-SCHIFFER
+     WASEDA UNIVERSITY:
+          MASATO KOBAYASHI, TOMOKO AKAMA, HIROMI NAKAI
+
+ EXECUTION OF GAMESS BEGUN Fri Mar 26 13:04:09 2010
+
+            ECHO OF THE FIRST FEW INPUT CARDS -
+ INPUT CARD> $contrl scftyp=rhf runtyp=energy ispher=1 $end                                 
+ INPUT CARD> $system mwords=1 $end                                                          
+ INPUT CARD> $scf dirscf=.t. conv=1d-6 $end                                                 
+ INPUT CARD> $elmom where=COMASS iemom=3 iemint=0                                           
+ INPUT CARD>            iamm=9 cum=.f. ibond=0 $end                                         
+ INPUT CARD> $basis gbasis=accd $end                                                        
+ INPUT CARD> $DATA                                                                          
+ INPUT CARD>akceptor                                                                        
+ INPUT CARD>C1 1                                                                            
+ INPUT CARD>O   8.0    0.00000  0.00000   0.00000                                           
+ INPUT CARD>H   1.0    0.75765  0.30465  -0.49675                                           
+ INPUT CARD>H   1.0   -0.75765  0.30465  -0.49675                                           
+ INPUT CARD> $END                                                                           
+    1000000 WORDS OF MEMORY AVAILABLE
+
+     BASIS OPTIONS
+     -------------
+     GBASIS=ACCD         IGAUSS=       0      POLAR=NONE    
+     NDFUNC=       0     NFFUNC=       0     DIFFSP=       F
+     NPFUNC=       0      DIFFS=       F
+
+
+     RUN TITLE
+     ---------
+ akceptor                                                                        
+
+ THE POINT GROUP OF THE MOLECULE IS C1      
+ THE ORDER OF THE PRINCIPAL AXIS IS     1
+
+ ATOM      ATOMIC                      COORDINATES (BOHR)
+           CHARGE         X                   Y                   Z
+ O           8.0     0.0000000000        0.0000000000        0.0000000000
+ H           1.0     1.4317508946        0.5757050222       -0.9387213844
+ H           1.0    -1.4317508946        0.5757050222       -0.9387213844
+
+          INTERNUCLEAR DISTANCES (ANGS.)
+          ------------------------------
+
+                1 O          2 H          3 H     
+
+   1 O       0.0000000    0.9558272 *  0.9558272 *
+   2 H       0.9558272 *  0.0000000    1.5153000 *
+   3 H       0.9558272 *  1.5153000 *  0.0000000  
+
+  * ... LESS THAN  3.000
+
+
+     ATOMIC BASIS SET
+     ----------------
+ THE CONTRACTED PRIMITIVE FUNCTIONS HAVE BEEN UNNORMALIZED
+ THE CONTRACTED BASIS FUNCTIONS ARE NOW NORMALIZED TO UNITY
+
+  SHELL TYPE  PRIMITIVE        EXPONENT          CONTRACTION COEFFICIENT(S)
+
+ O         
+
+      1   S       1         11720.0000000    0.000709645947
+      1   S       2          1759.0000000    0.005467272292
+      1   S       3           400.8000000    0.027823118610
+      1   S       4           113.7000000    0.104747739711
+      1   S       5            37.0300000    0.282920846357
+      1   S       6            13.2700000    0.448495238698
+      1   S       7             5.0250000    0.270816885213
+      1   S       8             1.0130000    0.015450291607
+
+      2   S       9         11720.0000000   -0.000314443412
+      2   S      10          1759.0000000   -0.002482137681
+      2   S      11           400.8000000   -0.012316355382
+      2   S      12           113.7000000   -0.050538917344
+      2   S      13            37.0300000   -0.139384903316
+      2   S      14            13.2700000   -0.325077494818
+      2   S      15             5.0250000   -0.229848307588
+      2   S      16             1.0130000    1.095379346788
+
+      3   S      17             0.3023000    1.000000000000
+
+      4   P      18            17.7000000    0.062679166282
+      4   P      19             3.8540000    0.333536565879
+      4   P      20             1.0460000    0.741239641640
+
+      5   P      21             0.2753000    1.000000000000
+
+      6   D      22             1.1850000    1.000000000000
+
+      7   S      23             0.0789600    1.000000000000
+
+      8   P      24             0.0685600    1.000000000000
+
+      9   D      25             0.3320000    1.000000000000
+
+ H         
+
+     10   S      26            13.0100000    0.033498726390
+     10   S      27             1.9620000    0.234800801174
+     10   S      28             0.4446000    0.813682957883
+
+     11   S      29             0.1220000    1.000000000000
+
+     12   P      30             0.7270000    1.000000000000
+
+     13   S      31             0.0297400    1.000000000000
+
+     14   P      32             0.1410000    1.000000000000
+
+ H         
+
+     15   S      33            13.0100000    0.033498726390
+     15   S      34             1.9620000    0.234800801174
+     15   S      35             0.4446000    0.813682957883
+
+     16   S      36             0.1220000    1.000000000000
+
+     17   P      37             0.7270000    1.000000000000
+
+     18   S      38             0.0297400    1.000000000000
+
+     19   P      39             0.1410000    1.000000000000
+
+ TOTAL NUMBER OF BASIS SET SHELLS             =   19
+ NUMBER OF CARTESIAN GAUSSIAN BASIS FUNCTIONS =   43
+ NOTE: THIS RUN WILL RESTRICT THE MO VARIATION SPACE TO SPHERICAL HARMONICS.
+ THE NUMBER OF ORBITALS KEPT IN THE VARIATIONAL SPACE WILL BE PRINTED LATER.
+ NUMBER OF ELECTRONS                          =   10
+ CHARGE OF MOLECULE                           =    0
+ SPIN MULTIPLICITY                            =    1
+ NUMBER OF OCCUPIED ORBITALS (ALPHA)          =    5
+ NUMBER OF OCCUPIED ORBITALS (BETA )          =    5
+ TOTAL NUMBER OF ATOMS                        =    3
+ THE NUCLEAR REPULSION ENERGY IS        9.2073465489
+
+     $CONTRL OPTIONS
+     ---------------
+ SCFTYP=RHF          RUNTYP=ENERGY       EXETYP=RUN     
+ MPLEVL=       0     CITYP =NONE         CCTYP =NONE         VBTYP =NONE    
+ DFTTYP=NONE         TDDFT =NONE    
+ MULT  =       1     ICHARG=       0     NZVAR =       0     COORD =UNIQUE  
+ PP    =NONE         RELWFN=NONE         LOCAL =NONE         NUMGRD=       F
+ ISPHER=       1     NOSYM =       0     MAXIT =      30     UNITS =ANGS    
+ PLTORB=       F     MOLPLT=       F     AIMPAC=       F     FRIEND=        
+ NPRINT=       7     IREST =       0     GEOM  =INPUT   
+ NORMF =       0     NORMP =       0     ITOL  =      20     ICUT  =       9
+ INTTYP=BEST         GRDTYP=BEST         QMTTOL= 1.0E-06
+
+     $SYSTEM OPTIONS
+     ---------------
+  REPLICATED MEMORY=     1000000 WORDS (ON EVERY NODE).
+ DISTRIBUTED MEMDDI=           0 MILLION WORDS IN AGGREGATE,
+ MEMDDI DISTRIBUTED OVER   1 PROCESSORS IS           0 WORDS/PROCESSOR.
+ TOTAL MEMORY REQUESTED ON EACH PROCESSOR=     1000000 WORDS.
+ TIMLIM=      525600.00 MINUTES, OR   365.00 DAYS.
+ PARALL= F  BALTYP=  DLB     KDIAG=    0  COREFL= F
+
+          ----------------
+          PROPERTIES INPUT
+          ----------------
+
+     MOMENTS            FIELD           POTENTIAL          DENSITY
+ IEMOM =       3   IEFLD =       0   IEPOT =       0   IEDEN =       0
+ WHERE =COMASS     WHERE =NUCLEI     WHERE =NUCLEI     WHERE =NUCLEI  
+ OUTPUT=BOTH       OUTPUT=BOTH       OUTPUT=PUNCH      OUTPUT=BOTH    
+ IEMINT=       0   IEFINT=       0                     IEDINT=       0
+                                                       MORB  =       0
+          EXTRAPOLATION IN EFFECT
+          SOSCF IN EFFECT
+ ORBITAL PRINTING OPTION: NPREO=     1    43     2     1
+
+     -------------------------------
+     INTEGRAL TRANSFORMATION OPTIONS
+     -------------------------------
+     NWORD  =         0     CUTOFF = 1.0E-09
+     MPTRAN =         0     DIRTRF =       T
+     AOINTS =DUP     
+
+          ----------------------
+          INTEGRAL INPUT OPTIONS
+          ----------------------
+ NOPK  =       1 NORDER=       0 SCHWRZ=       T
+
+     ------------------------------------------
+     THE POINT GROUP IS C1 , NAXIS= 1, ORDER= 1
+     ------------------------------------------
+
+ -- VARIATIONAL SPACE WILL BE RESTRICTED TO PURE SPHERICAL HARMONICS ONLY --
+ AFTER EXCLUDING CONTAMINANT COMBINATIONS FROM THE CARTESIAN GAUSSIAN BASIS
+ SET, THE NUMBER OF SPHERICAL HARMONICS KEPT IN THE VARIATION SPACE IS   41
+
+     DIMENSIONS OF THE SYMMETRY SUBSPACES ARE
+ A   =   41
+
+ ..... DONE SETTING UP THE RUN .....
+ STEP CPU TIME =     0.01 TOTAL CPU TIME =        0.0 (    0.0 MIN)
+ TOTAL WALL CLOCK TIME=        0.0 SECONDS, CPU UTILIZATION IS  25.00%
+
+          ********************
+          1 ELECTRON INTEGRALS
+          ********************
+ ...... END OF ONE-ELECTRON INTEGRALS ......
+ STEP CPU TIME =     0.00 TOTAL CPU TIME =        0.0 (    0.0 MIN)
+ TOTAL WALL CLOCK TIME=        0.0 SECONDS, CPU UTILIZATION IS  25.00%
+
+          -------------
+          GUESS OPTIONS
+          -------------
+          GUESS =HUCKEL            NORB  =       0          NORDER=       0
+          MIX   =       F          PRTMO =       F          PUNMO =       F
+          TOLZ  = 1.0E-08          TOLE  = 1.0E-05
+          SYMDEN=       F          PURIFY=       F
+
+ INITIAL GUESS ORBITALS GENERATED BY HUCKEL   ROUTINE.
+ HUCKEL GUESS REQUIRES     15925 WORDS.
+
+ STATISTICS FOR GENERATION OF SYMMETRY ORBITAL -Q- MATRIX
+ NUMBER OF CARTESIAN ATOMIC ORBITALS=         43
+ NUMBER OF SPHERICAL CONTAMINANTS DROPPED=     2
+ NUMBER OF LINEARLY DEPENDENT MOS DROPPED=     0
+ TOTAL NUMBER OF MOS IN VARIATION SPACE=      41
+
+ SYMMETRIES FOR INITIAL GUESS ORBITALS FOLLOW.   BOTH SET(S).
+     5 ORBITALS ARE OCCUPIED (    1 CORE ORBITALS).
+     2=A        3=A        4=A        5=A        6=A        7=A        8=A   
+     9=A       10=A       11=A       12=A       13=A       14=A       15=A   
+ ...... END OF INITIAL ORBITAL SELECTION ......
+ STEP CPU TIME =     0.01 TOTAL CPU TIME =        0.0 (    0.0 MIN)
+ TOTAL WALL CLOCK TIME=        0.1 SECONDS, CPU UTILIZATION IS  40.00%
+
+                    ----------------------
+                    AO INTEGRAL TECHNOLOGY
+                    ----------------------
+     S,P,L SHELL ROTATED AXIS INTEGRALS, REPROGRAMMED BY
+        KAZUYA ISHIMURA (IMS) AND JOSE SIERRA (SYNSTAR).
+     S,P,D,L SHELL ROTATED AXIS INTEGRALS PROGRAMMED BY
+        KAZUYA ISHIMURA (INSTITUTE FOR MOLECULAR SCIENCE).
+     S,P,D,F,G SHELL TO TOTAL QUARTET ANGULAR MOMENTUM SUM 5,
+        ERIC PROGRAM BY GRAHAM FLETCHER (ELORET AND NASA ADVANCED
+        SUPERCOMPUTING DIVISION, AMES RESEARCH CENTER).
+     S,P,D,F,G,L SHELL GENERAL RYS QUADRATURE PROGRAMMED BY
+        MICHEL DUPUIS (PACIFIC NORTHWEST NATIONAL LABORATORY).
+
+          --------------------
+          2 ELECTRON INTEGRALS
+          --------------------
+
+ DIRECT SCF METHOD SKIPS INTEGRAL STORAGE ON DISK.
+ DIRECT TRANSFORMATION SKIPS AO INTEGRAL STORAGE ON DISK.
+  ...... END OF TWO-ELECTRON INTEGRALS .....
+ STEP CPU TIME =     0.01 TOTAL CPU TIME =        0.0 (    0.0 MIN)
+ TOTAL WALL CLOCK TIME=        0.1 SECONDS, CPU UTILIZATION IS  42.86%
+
+          --------------------------
+                 RHF SCF CALCULATION
+          --------------------------
+
+     NUCLEAR ENERGY =         9.2073465489
+     MAXIT =   30     NPUNCH=    2
+     EXTRAP=T  DAMP=F  SHIFT=F  RSTRCT=F  DIIS=F  DEM=F  SOSCF=T
+     DENSITY MATRIX CONV=  2.00E-06
+     SOSCF WILL OPTIMIZE     180 ORBITAL ROTATIONS, SOGTOL=   0.250
+     MEMORY REQUIRED FOR RHF ITERS=     60041 WORDS.
+
+ DIRECT SCF CALCULATION, SCHWRZ=T   FDIFF=T,  DIRTHR=  0.00E+00 NITDIR=10
+ SCHWARZ INEQUALITY OVERHEAD:       946 INTEGRALS, T=        0.00
+
+                                                                                   NONZERO     BLOCKS
+ ITER EX DEM     TOTAL ENERGY        E CHANGE  DENSITY CHANGE     ORB. GRAD      INTEGRALS    SKIPPED
+   1  0  0      -75.7645669002   -75.7645669002   0.220927494   0.000000000         390928          0
+          ---------------START SECOND ORDER SCF---------------
+   2  1  0      -76.0250321687    -0.2604652685   0.050065740   0.034309248         390928          0
+   3  2  0      -76.0397592267    -0.0147270579   0.026994315   0.013265075         390928          0
+   4  3  0      -76.0414019426    -0.0016427159   0.007651672   0.005063669         390928          0
+   5  4  0      -76.0414979658    -0.0000960232   0.001997711   0.001240349         390928          0
+   6  5  0      -76.0415139903    -0.0000160245   0.000870558   0.000286205         390928          0
+   7  6  0      -76.0415149384    -0.0000009481   0.000076159   0.000043858         390928          0
+   8  7  0      -76.0415149553    -0.0000000169   0.000017888   0.000007397         390928          0
+   9  8  0      -76.0415149560    -0.0000000007   0.000007268   0.000001792         390925          2
+  10  9  0      -76.0415149560     0.0000000000   0.000000930   0.000000417         390764         21
+  11 10  0      -76.0415149560     0.0000000000   0.000000234   0.000000105         389629         81
+
+          -----------------
+          DENSITY CONVERGED
+          -----------------
+     TIME TO FORM FOCK OPERATORS=       0.9 SECONDS (       0.1 SEC/ITER)
+     FOCK TIME ON FIRST ITERATION=       0.1, LAST ITERATION=       0.1
+     TIME TO SOLVE SCF EQUATIONS=       0.0 SECONDS (       0.0 SEC/ITER)
+
+ FINAL RHF ENERGY IS      -76.0415149560 AFTER  11 ITERATIONS
+
+          ------------
+          EIGENVECTORS
+          ------------
+
+                      1          2          3          4          5
+                  -20.5769    -1.3571    -0.7208    -0.5852    -0.5095
+                     A          A          A          A          A   
+    1  O  1  S    1.001462  -0.006026   0.000000   0.001341   0.000000
+    2  O  1  S    0.002210   0.448231   0.000000   0.151540   0.000000
+    3  O  1  S   -0.007207   0.373467   0.000000   0.318773   0.000000
+    4  O  1  X    0.000000   0.000000   0.499680   0.000000   0.000000
+    5  O  1  Y    0.000860   0.041045   0.000000  -0.287292   0.535708
+    6  O  1  Z   -0.001402  -0.066926   0.000000   0.468447   0.328543
+    7  O  1  X    0.000000   0.000000   0.190769   0.000000   0.000000
+    8  O  1  Y   -0.000774  -0.009938   0.000000  -0.169822   0.383688
+    9  O  1  Z    0.001262   0.016205   0.000000   0.276905   0.235311
+   10  O  1 XX    0.000097   0.004620   0.000000   0.003519   0.000000
+   11  O  1 YY   -0.000071  -0.004586   0.000000   0.004072   0.010726
+   12  O  1 ZZ   -0.000026  -0.000034   0.000000  -0.007591  -0.010726
+   13  O  1 XY    0.000000   0.000000   0.015039   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.000000  -0.024521   0.000000   0.000000
+   15  O  1 YZ   -0.000051  -0.005167   0.000000   0.013240  -0.006300
+   16  O  1  S   -0.004502   0.057342   0.000000   0.076355   0.000000
+   17  O  1  X    0.000000   0.000000   0.018980   0.000000   0.000000
+   18  O  1  Y   -0.000344   0.005864   0.000000  -0.020547   0.058711
+   19  O  1  Z    0.000560  -0.009562   0.000000   0.033503   0.036007
+   20  O  1 XX   -0.000246  -0.014541   0.000000   0.018113   0.000000
+   21  O  1 YY    0.000168   0.013061   0.000000  -0.005807   0.014747
+   22  O  1 ZZ    0.000078   0.001480   0.000000  -0.012306  -0.014747
+   23  O  1 XY    0.000000   0.000000  -0.016546   0.000000   0.000000
+   24  O  1 XZ    0.000000   0.000000   0.026978   0.000000   0.000000
+   25  O  1 YZ    0.000102   0.013145   0.000000   0.007376  -0.008661
+   26  H  2  S    0.000303   0.206824   0.351041  -0.211408   0.000000
+   27  H  2  S    0.003582  -0.025561   0.081845  -0.057617   0.000000
+   28  H  2  X    0.000373  -0.037284  -0.026165   0.030770   0.000000
+   29  H  2  Y    0.000154  -0.011745  -0.018043   0.000348   0.022456
+   30  H  2  Z   -0.000251   0.019152   0.029421  -0.000568   0.013772
+   31  H  2  S    0.000319  -0.001913  -0.004557  -0.003613   0.000000
+   32  H  2  X   -0.001183   0.004792  -0.005185   0.001943   0.000000
+   33  H  2  Y   -0.000525   0.004086  -0.000707  -0.006909   0.013542
+   34  H  2  Z    0.000857  -0.006662   0.001153   0.011266   0.008305
+   35  H  3  S    0.000303   0.206824  -0.351041  -0.211408   0.000000
+   36  H  3  S    0.003582  -0.025561  -0.081845  -0.057617   0.000000
+   37  H  3  X   -0.000373   0.037284  -0.026165  -0.030770   0.000000
+   38  H  3  Y    0.000154  -0.011745   0.018043   0.000348   0.022456
+   39  H  3  Z   -0.000251   0.019152  -0.029421  -0.000568   0.013772
+   40  H  3  S    0.000319  -0.001913   0.004557  -0.003613   0.000000
+   41  H  3  X    0.001183  -0.004792  -0.005185  -0.001943   0.000000
+   42  H  3  Y   -0.000525   0.004086   0.000707  -0.006909   0.013542
+   43  H  3  Z    0.000857  -0.006662  -0.001153   0.011266   0.008305
+
+                      6          7          8          9         10
+                    0.0355     0.0579     0.1740     0.1966     0.2227
+                     A          A          A          A          A   
+    1  O  1  S   -0.004064   0.000000  -0.029840   0.000000  -0.023725
+    2  O  1  S    0.052642   0.000000  -0.081453   0.000000  -0.184782
+    3  O  1  S    0.222836   0.000000   0.367043   0.000000   0.006996
+    4  O  1  X    0.000000  -0.065817   0.000000   0.000000   0.000000
+    5  O  1  Y    0.030640   0.000000  -0.092237  -0.148699  -0.026958
+    6  O  1  Z   -0.049961   0.000000   0.150399  -0.091195   0.043957
+    7  O  1  X    0.000000  -0.138684   0.000000   0.000000   0.000000
+    8  O  1  Y    0.068339   0.000000  -0.003849  -0.207982   0.089683
+    9  O  1  Z   -0.111431   0.000000   0.006275  -0.127553  -0.146234
+   10  O  1 XX   -0.001104   0.000000   0.003300   0.000000  -0.000661
+   11  O  1 YY   -0.000358   0.000000   0.002845  -0.013289  -0.002950
+   12  O  1 ZZ    0.001461   0.000000  -0.006145   0.013289   0.003611
+   13  O  1 XY    0.000000  -0.000650   0.000000   0.000000   0.000000
+   14  O  1 XZ    0.000000   0.001060   0.000000   0.000000   0.000000
+   15  O  1 YZ   -0.002064   0.000000   0.010204   0.007805  -0.007446
+   16  O  1  S    1.566734   0.000000   4.104972   0.000000   2.891787
+   17  O  1  X    0.000000  -0.833923   0.000000   0.000000   0.000000
+   18  O  1  Y    0.111303   0.000000   1.002872   1.231740  -0.258698
+   19  O  1  Z   -0.181485   0.000000  -1.635243   0.755410   0.421823
+   20  O  1 XX    0.009843   0.000000   0.021308   0.000000   0.048426
+   21  O  1 YY   -0.006347   0.000000  -0.033591   0.045143  -0.015897
+   22  O  1 ZZ   -0.003496   0.000000   0.012284  -0.045143  -0.032529
+   23  O  1 XY    0.000000  -0.009589   0.000000   0.000000   0.000000
+   24  O  1 XZ    0.000000   0.015635   0.000000   0.000000   0.000000
+   25  O  1 YZ   -0.003237   0.000000  -0.052073  -0.026513   0.018880
+   26  H  2  S   -0.018859  -0.001118  -0.014766   0.000000   0.040898
+   27  H  2  S   -0.480864   0.553624  -1.775019   0.000000  -0.473497
+   28  H  2  X   -0.004464   0.000516   0.034005   0.000000   0.019924
+   29  H  2  Y   -0.001154   0.002140   0.012297   0.007913   0.005864
+   30  H  2  Z    0.001882  -0.003490  -0.020051   0.004853  -0.009562
+   31  H  2  S   -0.837774   2.968727  -0.623107   0.000000  -0.680278
+   32  H  2  X    0.083707  -0.102398   0.329080   0.000000   0.432156
+   33  H  2  Y    0.040486  -0.067577   0.076037  -0.243489   0.252188
+   34  H  2  Z   -0.066015   0.110188  -0.123984  -0.149328  -0.411207
+   35  H  3  S   -0.018859   0.001118  -0.014766   0.000000   0.040898
+   36  H  3  S   -0.480864  -0.553624  -1.775019   0.000000  -0.473497
+   37  H  3  X    0.004464   0.000516  -0.034005   0.000000  -0.019924
+   38  H  3  Y   -0.001154  -0.002140   0.012297   0.007913   0.005864
+   39  H  3  Z    0.001882   0.003490  -0.020051   0.004853  -0.009562
+   40  H  3  S   -0.837774  -2.968727  -0.623107   0.000000  -0.680278
+   41  H  3  X   -0.083707  -0.102398  -0.329080   0.000000  -0.432156
+   42  H  3  Y    0.040486   0.067577   0.076037  -0.243489   0.252188
+   43  H  3  Z   -0.066015  -0.110188  -0.123984  -0.149328  -0.411207
+
+                     11         12         13         14         15
+                    0.2313     0.2914     0.3311     0.3857     0.4050
+                     A          A          A          A          A   
+    1  O  1  S    0.000000   0.000000  -0.012742   0.000000  -0.000559
+    2  O  1  S    0.000000   0.000000  -0.006432   0.000000  -0.014017
+    3  O  1  S    0.000000   0.000000   0.230342   0.000000  -0.009890
+    4  O  1  X   -0.167507   0.221885   0.000000   0.000000   0.000000
+    5  O  1  Y    0.000000   0.000000   0.047481   0.000000   0.098966
+    6  O  1  Z    0.000000   0.000000  -0.077420   0.000000  -0.161369
+    7  O  1  X    0.262160   0.270171   0.000000   0.000000   0.000000
+    8  O  1  Y    0.000000   0.000000   0.121964   0.000000   0.407662
+    9  O  1  Z    0.000000   0.000000  -0.198869   0.000000  -0.664717
+   10  O  1 XX    0.000000   0.000000  -0.033987   0.000000   0.018926
+   11  O  1 YY    0.000000   0.000000   0.013471   0.000000  -0.004809
+   12  O  1 ZZ    0.000000   0.000000   0.020515   0.000000  -0.014116
+   13  O  1 XY   -0.004403  -0.008431   0.000000  -0.033705   0.000000
+   14  O  1 XZ    0.007180   0.013747   0.000000  -0.020671   0.000000
+   15  O  1 YZ    0.000000   0.000000  -0.007996   0.000000   0.010564
+   16  O  1  S    0.000000   0.000000   4.353670   0.000000   4.384572
+   17  O  1  X    3.116911   0.910976   0.000000   0.000000   0.000000
+   18  O  1  Y    0.000000   0.000000   0.307354   0.000000   0.952538
+   19  O  1  Z    0.000000   0.000000  -0.501159   0.000000  -1.553170
+   20  O  1 XX    0.000000   0.000000   0.134363   0.000000  -0.071646
+   21  O  1 YY    0.000000   0.000000  -0.058139   0.000000   0.004682
+   22  O  1 ZZ    0.000000   0.000000  -0.076224   0.000000   0.066965
+   23  O  1 XY    0.050766   0.037698   0.000000   0.112201   0.000000
+   24  O  1 XZ   -0.082778  -0.061468   0.000000   0.068812   0.000000
+   25  O  1 YZ    0.000000   0.000000   0.020528   0.000000  -0.070697
+   26  H  2  S   -0.079703  -0.126585  -0.113545   0.000000  -0.060109
+   27  H  2  S   -2.676218  -0.971933  -2.356659   0.000000  -2.338376
+   28  H  2  X    0.038858   0.013756   0.009145   0.000000   0.049008
+   29  H  2  Y    0.011465  -0.000242   0.015595  -0.002525   0.002029
+   30  H  2  Z   -0.018695   0.000394  -0.025429  -0.001549  -0.003308
+   31  H  2  S   -2.708274   0.292960  -0.253945   0.000000  -0.284492
+   32  H  2  X    0.591852  -0.436060  -0.374251   0.000000   0.347477
+   33  H  2  Y    0.291391  -0.254266   0.241437  -0.972384  -0.371896
+   34  H  2  Z   -0.475131   0.414595  -0.393677  -0.596350   0.606399
+   35  H  3  S    0.079703   0.126585  -0.113545   0.000000  -0.060109
+   36  H  3  S    2.676218   0.971933  -2.356659   0.000000  -2.338376
+   37  H  3  X    0.038858   0.013756  -0.009145   0.000000  -0.049008
+   38  H  3  Y   -0.011465   0.000242   0.015595   0.002525   0.002029
+   39  H  3  Z    0.018695  -0.000394  -0.025429   0.001549  -0.003308
+   40  H  3  S    2.708274  -0.292960  -0.253945   0.000000  -0.284492
+   41  H  3  X    0.591852  -0.436060   0.374251   0.000000  -0.347477
+   42  H  3  Y   -0.291391   0.254266   0.241437   0.972384  -0.371896
+   43  H  3  Z    0.475131  -0.414595  -0.393677   0.596350   0.606399
+
+                     16         17         18         19         20
+                    0.4346     0.5391     0.6491     0.6582     0.8136
+                     A          A          A          A          A   
+    1  O  1  S    0.000000   0.000000  -0.104330   0.000000   0.000000
+    2  O  1  S    0.000000   0.000000   0.031991   0.000000   0.000000
+    3  O  1  S    0.000000   0.000000   2.822191   0.000000   0.000000
+    4  O  1  X    0.000000  -0.080912   0.000000  -0.268609   0.268065
+    5  O  1  Y   -0.129013   0.000000   0.103026   0.000000   0.000000
+    6  O  1  Z   -0.079122   0.000000  -0.167990   0.000000   0.000000
+    7  O  1  X    0.000000  -0.130871   0.000000  -1.799883  -0.365740
+    8  O  1  Y   -0.562388   0.000000   0.312356   0.000000   0.000000
+    9  O  1  Z   -0.344905   0.000000  -0.509316   0.000000   0.000000
+   10  O  1 XX    0.000000   0.000000   0.003076   0.000000   0.000000
+   11  O  1 YY    0.017959   0.000000  -0.006386   0.000000   0.000000
+   12  O  1 ZZ   -0.017959   0.000000   0.003310   0.000000   0.000000
+   13  O  1 XY    0.000000  -0.009500   0.000000  -0.013918  -0.029748
+   14  O  1 XZ    0.000000   0.015490   0.000000   0.022694   0.048505
+   15  O  1 YZ   -0.010548   0.000000  -0.011006   0.000000   0.000000
+   16  O  1  S    0.000000   0.000000   5.913662   0.000000   0.000000
+   17  O  1  X    0.000000  -1.947429   0.000000  -2.534243  -1.183485
+   18  O  1  Y   -0.996940   0.000000   0.363032   0.000000   0.000000
+   19  O  1  Z   -0.611410   0.000000  -0.591946   0.000000   0.000000
+   20  O  1 XX    0.000000   0.000000  -0.042755   0.000000   0.000000
+   21  O  1 YY   -0.055337   0.000000   0.031187   0.000000   0.000000
+   22  O  1 ZZ    0.055337   0.000000   0.011568   0.000000   0.000000
+   23  O  1 XY    0.000000   0.022627   0.000000  -0.056305  -0.372322
+   24  O  1 XZ    0.000000  -0.036895   0.000000   0.091808   0.607093
+   25  O  1 YZ    0.032501   0.000000   0.022269   0.000000   0.000000
+   26  H  2  S    0.000000  -0.032769  -0.147774   0.111053  -0.417755
+   27  H  2  S    0.000000  -1.458000  -3.501805   8.486202   2.804830
+   28  H  2  X    0.000000  -0.022698  -0.005662  -0.026638  -0.129642
+   29  H  2  Y    0.001286   0.012228   0.001123  -0.023289  -0.082427
+   30  H  2  Z    0.000789  -0.019939  -0.001831   0.037974   0.134402
+   31  H  2  S    0.000000   0.767457  -0.560768   1.429047   0.193422
+   32  H  2  X    0.000000   2.328597   1.338965  -3.196790  -0.448632
+   33  H  2  Y    1.024961  -0.544560   0.604924  -0.879355   0.039984
+   34  H  2  Z    0.628594   0.887938  -0.986365   1.433841  -0.065196
+   35  H  3  S    0.000000   0.032769  -0.147774  -0.111053   0.417755
+   36  H  3  S    0.000000   1.458000  -3.501805  -8.486202  -2.804830
+   37  H  3  X    0.000000  -0.022698   0.005662  -0.026638  -0.129642
+   38  H  3  Y    0.001286  -0.012228   0.001123   0.023289   0.082427
+   39  H  3  Z    0.000789   0.019939  -0.001831  -0.037974  -0.134402
+   40  H  3  S    0.000000  -0.767457  -0.560768  -1.429047  -0.193422
+   41  H  3  X    0.000000   2.328597  -1.338965  -3.196790  -0.448632
+   42  H  3  Y    1.024961   0.544560   0.604924   0.879355  -0.039984
+   43  H  3  Z    0.628594  -0.887938  -0.986365  -1.433841   0.065196
+
+                     21         22         23         24         25
+                    0.9291     1.1004     1.1146     1.1490     1.3104
+                     A          A          A          A          A   
+    1  O  1  S   -0.084572   0.000000  -0.007841   0.000000  -0.104614
+    2  O  1  S   -0.195583   0.000000   0.016644   0.000000  -0.212311
+    3  O  1  S    1.049366   0.000000   0.580953   0.000000   1.596538
+    4  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+    5  O  1  Y   -0.042330   0.163460  -0.071451   0.000000  -0.277814
+    6  O  1  Z    0.069022   0.100247   0.116505   0.000000   0.452993
+    7  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+    8  O  1  Y    0.133659   0.028604   0.049832   0.000000   0.603361
+    9  O  1  Z   -0.217938   0.017542  -0.081254   0.000000  -0.983815
+   10  O  1 XX    0.034103   0.000000   0.010224   0.000000   0.080698
+   11  O  1 YY   -0.024550  -0.016310  -0.015426   0.000000  -0.061155
+   12  O  1 ZZ   -0.009553   0.016310   0.005202   0.000000  -0.019543
+   13  O  1 XY    0.000000   0.000000   0.000000  -0.015277   0.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000  -0.009369   0.000000
+   15  O  1 YZ   -0.017022   0.009579  -0.023414   0.000000  -0.047234
+   16  O  1  S    4.709320   0.000000   0.899812   0.000000   3.261993
+   17  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+   18  O  1  Y    0.627299   0.619682  -0.257041   0.000000   0.383594
+   19  O  1  Z   -1.022848   0.380042   0.419121   0.000000  -0.625473
+   20  O  1 XX    0.596996   0.000000   0.617887   0.000000  -0.861572
+   21  O  1 YY   -0.478297   0.866857   0.067762   0.000000   0.467100
+   22  O  1 ZZ   -0.118699  -0.866857  -0.685649   0.000000   0.394472
+   23  O  1 XY    0.000000   0.000000   0.000000   1.055341   0.000000
+   24  O  1 XZ    0.000000   0.000000   0.000000   0.647226   0.000000
+   25  O  1 YZ   -0.408178  -0.509125   0.855192   0.000000   0.082440
+   26  H  2  S    0.492361   0.000000   0.103663   0.000000   0.487357
+   27  H  2  S   -3.231508   0.000000  -0.654240   0.000000  -2.451065
+   28  H  2  X    0.180878   0.000000   0.092531   0.000000   0.336109
+   29  H  2  Y    0.047744   0.013655   0.001422   0.030328   0.098664
+   30  H  2  Z   -0.077850   0.008374  -0.002319   0.018600  -0.160877
+   31  H  2  S   -0.201526   0.000000  -0.057863   0.000000  -0.153418
+   32  H  2  X    0.159704   0.000000  -0.065673   0.000000   0.663717
+   33  H  2  Y    0.157188  -0.497081   0.348805  -0.628969   0.043792
+   34  H  2  Z   -0.256305  -0.304853  -0.568748  -0.385738  -0.071406
+   35  H  3  S    0.492361   0.000000   0.103663   0.000000   0.487357
+   36  H  3  S   -3.231508   0.000000  -0.654240   0.000000  -2.451065
+   37  H  3  X   -0.180878   0.000000  -0.092531   0.000000  -0.336109
+   38  H  3  Y    0.047744   0.013655   0.001422  -0.030328   0.098664
+   39  H  3  Z   -0.077850   0.008374  -0.002319  -0.018600  -0.160877
+   40  H  3  S   -0.201526   0.000000  -0.057863   0.000000  -0.153418
+   41  H  3  X   -0.159704   0.000000   0.065673   0.000000  -0.663717
+   42  H  3  Y    0.157188  -0.497081   0.348805   0.628969   0.043792
+   43  H  3  Z   -0.256305  -0.304853  -0.568748   0.385738  -0.071406
+
+                     26         27         28         29         30
+                    1.4681     1.4841     1.5839     2.0039     2.0135
+                     A          A          A          A          A   
+    1  O  1  S    0.000000   0.000000   0.176645   0.000000   0.000000
+    2  O  1  S    0.000000   0.000000   0.508812   0.000000   0.000000
+    3  O  1  S    0.000000   0.000000  -0.285306   0.000000   0.000000
+    4  O  1  X    0.591970   0.000000   0.000000  -0.256894   0.000000
+    5  O  1  Y    0.000000  -0.837456  -0.368849   0.000000   0.000000
+    6  O  1  Z    0.000000  -0.513600   0.601431   0.000000   0.000000
+    7  O  1  X   -1.980781   0.000000   0.000000   0.730828   0.000000
+    8  O  1  Y    0.000000   1.380116   0.869281   0.000000   0.000000
+    9  O  1  Z    0.000000   0.846406  -1.417415   0.000000   0.000000
+   10  O  1 XX    0.000000   0.000000  -0.040200   0.000000   0.000000
+   11  O  1 YY    0.000000   0.001608   0.027827   0.000000   0.000000
+   12  O  1 ZZ    0.000000  -0.001608   0.012373   0.000000   0.000000
+   13  O  1 XY   -0.059396   0.000000   0.000000  -0.032303   0.063134
+   14  O  1 XZ    0.096848   0.000000   0.000000   0.052673   0.038719
+   15  O  1 YZ    0.000000  -0.000944   0.017541   0.000000   0.000000
+   16  O  1  S    0.000000   0.000000   1.565935   0.000000   0.000000
+   17  O  1  X   -1.060788   0.000000   0.000000   0.988899   0.000000
+   18  O  1  Y    0.000000   0.105001   0.099441   0.000000   0.000000
+   19  O  1  Z    0.000000   0.064396  -0.162144   0.000000   0.000000
+   20  O  1 XX    0.000000   0.000000   0.581231   0.000000   0.000000
+   21  O  1 YY    0.000000   0.309381  -0.487362   0.000000   0.000000
+   22  O  1 ZZ    0.000000  -0.309381  -0.093869   0.000000   0.000000
+   23  O  1 XY    0.400096   0.000000   0.000000   0.334504  -0.744030
+   24  O  1 XZ   -0.652381   0.000000   0.000000  -0.545429  -0.456303
+   25  O  1 YZ    0.000000  -0.181707  -0.446652   0.000000   0.000000
+   26  H  2  S   -0.333836   0.000000  -0.869126  -0.440283   0.000000
+   27  H  2  S    4.447564   0.000000  -0.425532  -0.734685   0.000000
+   28  H  2  X   -0.287699   0.000000  -0.078079   0.529779   0.000000
+   29  H  2  Y   -0.158681  -0.013819   0.027228  -0.336025   0.809822
+   30  H  2  Z    0.258739  -0.008475  -0.044397   0.547908   0.496653
+   31  H  2  S    0.254672   0.000000  -0.156831  -0.444835   0.000000
+   32  H  2  X   -1.231217   0.000000   0.010448  -0.385626   0.000000
+   33  H  2  Y   -0.554353  -0.481932  -0.128809   0.319527  -0.070648
+   34  H  2  Z    0.903906  -0.295562   0.210031  -0.521008  -0.043328
+   35  H  3  S    0.333836   0.000000  -0.869126   0.440283   0.000000
+   36  H  3  S   -4.447564   0.000000  -0.425532   0.734685   0.000000
+   37  H  3  X   -0.287699   0.000000   0.078079   0.529779   0.000000
+   38  H  3  Y    0.158681  -0.013819   0.027228   0.336025  -0.809822
+   39  H  3  Z   -0.258739  -0.008475  -0.044397  -0.547908  -0.496653
+   40  H  3  S   -0.254672   0.000000  -0.156831   0.444835   0.000000
+   41  H  3  X   -1.231217   0.000000  -0.010448  -0.385626   0.000000
+   42  H  3  Y    0.554353  -0.481932  -0.128809  -0.319527   0.070648
+   43  H  3  Z   -0.903906  -0.295562   0.210031   0.521008   0.043328
+
+                     31         32         33         34         35
+                    2.1089     2.3731     2.4847     2.6309     2.7170
+                     A          A          A          A          A   
+    1  O  1  S    0.000000  -0.267749   0.000000  -0.767877   0.000000
+    2  O  1  S    0.000000  -0.562296   0.000000  -1.712930   0.000000
+    3  O  1  S    0.000000   1.565478   0.000000   2.329449   0.000000
+    4  O  1  X    0.000000   0.000000   0.969634   0.000000  -0.153118
+    5  O  1  Y   -0.022231   0.029296   0.000000  -0.283150   0.000000
+    6  O  1  Z   -0.013634  -0.047770   0.000000   0.461693   0.000000
+    7  O  1  X    0.000000   0.000000  -2.252318   0.000000  -3.613250
+    8  O  1  Y   -0.654176  -0.324263   0.000000   0.271067   0.000000
+    9  O  1  Z   -0.401198   0.528731   0.000000  -0.441991   0.000000
+   10  O  1 XX    0.000000  -0.091104   0.000000   0.065075   0.000000
+   11  O  1 YY    0.048120   0.029248   0.000000  -0.029349   0.000000
+   12  O  1 ZZ   -0.048120   0.061856   0.000000  -0.035725   0.000000
+   13  O  1 XY    0.000000   0.000000   0.027265   0.000000   0.196527
+   14  O  1 XZ    0.000000   0.000000  -0.044457   0.000000  -0.320450
+   15  O  1 YZ   -0.028262  -0.037012   0.000000   0.007237   0.000000
+   16  O  1  S    0.000000   1.148950   0.000000   1.635338   0.000000
+   17  O  1  X    0.000000   0.000000  -0.572898   0.000000  -1.103486
+   18  O  1  Y    0.142681   0.074506   0.000000   0.060439   0.000000
+   19  O  1  Z    0.087504  -0.121487   0.000000  -0.098549   0.000000
+   20  O  1 XX    0.000000   1.282695   0.000000  -0.142782   0.000000
+   21  O  1 YY   -0.532291  -0.346901   0.000000   0.048013   0.000000
+   22  O  1 ZZ    0.532291  -0.935794   0.000000   0.094770   0.000000
+   23  O  1 XY    0.000000   0.000000  -0.408756   0.000000  -0.993119
+   24  O  1 XZ    0.000000   0.000000   0.666502   0.000000   1.619340
+   25  O  1 YZ    0.312627   0.668449   0.000000  -0.053074   0.000000
+   26  H  2  S    0.000000  -0.065466   0.801217   0.060245   2.158113
+   27  H  2  S    0.000000  -0.945042   2.974264  -1.184435   4.098759
+   28  H  2  X    0.000000  -0.620700   0.648646  -0.444950  -0.426081
+   29  H  2  Y    0.846996   0.518311   0.106754  -0.270814  -0.335398
+   30  H  2  Z    0.519451  -0.845137  -0.174069   0.441578   0.546886
+   31  H  2  S    0.000000  -0.069908   0.398398  -0.163350   0.363657
+   32  H  2  X    0.000000   0.201163  -1.276987   0.607482  -1.185828
+   33  H  2  Y   -0.072838   0.193354  -0.338603   0.265543  -0.286338
+   34  H  2  Z   -0.044671  -0.315276   0.552112  -0.432984   0.466891
+   35  H  3  S    0.000000  -0.065466  -0.801217   0.060245  -2.158113
+   36  H  3  S    0.000000  -0.945042  -2.974264  -1.184435  -4.098759
+   37  H  3  X    0.000000   0.620700   0.648646   0.444950  -0.426081
+   38  H  3  Y    0.846996   0.518311  -0.106754  -0.270814   0.335398
+   39  H  3  Z    0.519451  -0.845137   0.174069   0.441578  -0.546886
+   40  H  3  S    0.000000  -0.069908  -0.398398  -0.163350  -0.363657
+   41  H  3  X    0.000000  -0.201163  -1.276987  -0.607482  -1.185828
+   42  H  3  Y   -0.072838   0.193354   0.338603   0.265543   0.286338
+   43  H  3  Z   -0.044671  -0.315276  -0.552112  -0.432984  -0.466891
+
+                     36         37         38         39         40
+                    2.9638     3.6728     3.6903     3.7036     4.0316
+                     A          A          A          A          A   
+    1  O  1  S   -0.720387   0.000000   0.095011   0.000000  -0.308914
+    2  O  1  S   -1.337564   0.000000   0.182943   0.000000  -0.504361
+    3  O  1  S    5.654378   0.000000  -0.656580   0.000000   3.473861
+    4  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+    5  O  1  Y    0.147744  -0.040429  -0.019315   0.000000   0.169206
+    6  O  1  Z   -0.240906  -0.024794   0.031494   0.000000  -0.275900
+    7  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+    8  O  1  Y    1.215273   0.135069  -0.063033   0.000000   0.733194
+    9  O  1  Z   -1.981575   0.082836   0.102779   0.000000  -1.195517
+   10  O  1 XX   -0.265369   0.000000   0.674818   0.000000   1.033670
+   11  O  1 YY    0.239348  -0.921135   0.051716   0.000000  -0.773162
+   12  O  1 ZZ    0.026022   0.921135  -0.726534   0.000000  -0.260508
+   13  O  1 XY    0.000000   0.000000   0.000000   1.028204   0.000000
+   14  O  1 XZ    0.000000   0.000000   0.000000   0.630583   0.000000
+   15  O  1 YZ    0.242145   0.541004   0.883386   0.000000  -0.581911
+   16  O  1  S    4.232207   0.000000  -0.254551   0.000000   1.544154
+   17  O  1  X    0.000000   0.000000   0.000000   0.000000   0.000000
+   18  O  1  Y    0.410155   0.260373   0.122459   0.000000   0.125834
+   19  O  1  Z   -0.668782   0.159683  -0.199676   0.000000  -0.205180
+   20  O  1 XX    0.518048   0.000000  -0.384539   0.000000  -0.216996
+   21  O  1 YY   -0.585472   0.511882   0.004741   0.000000   0.091217
+   22  O  1 ZZ    0.067424  -0.511882   0.379798   0.000000   0.125779
+   23  O  1 XY    0.000000   0.000000   0.000000  -0.586456   0.000000
+   24  O  1 XZ    0.000000   0.000000   0.000000  -0.359666   0.000000
+   25  O  1 YZ   -0.741099  -0.300640  -0.425726   0.000000  -0.039230
+   26  H  2  S   -1.718481   0.000000   0.149443   0.000000  -1.280298
+   27  H  2  S   -3.080654   0.000000   0.216416   0.000000  -1.258567
+   28  H  2  X    0.921131   0.000000  -0.147528   0.000000   0.693232
+   29  H  2  Y    0.143108   0.093552   0.055304  -0.113436   0.247742
+   30  H  2  Z   -0.233345   0.057374  -0.090176  -0.069569  -0.403958
+   31  H  2  S   -0.235235   0.000000   0.019248   0.000000  -0.081777
+   32  H  2  X    0.618770   0.000000   0.031557   0.000000   0.409856
+   33  H  2  Y    0.250361  -0.252538  -0.161331   0.274115   0.093009
+   34  H  2  Z   -0.408228  -0.154878   0.263059   0.168111  -0.151657
+   35  H  3  S   -1.718481   0.000000   0.149443   0.000000  -1.280298
+   36  H  3  S   -3.080654   0.000000   0.216416   0.000000  -1.258567
+   37  H  3  X   -0.921131   0.000000   0.147528   0.000000  -0.693232
+   38  H  3  Y    0.143108   0.093552   0.055304   0.113436   0.247742
+   39  H  3  Z   -0.233345   0.057374  -0.090176   0.069569  -0.403958
+   40  H  3  S   -0.235235   0.000000   0.019248   0.000000  -0.081777
+   41  H  3  X   -0.618770   0.000000  -0.031557   0.000000  -0.409856
+   42  H  3  Y    0.250361  -0.252538  -0.161331  -0.274115   0.093009
+   43  H  3  Z   -0.408228  -0.154878   0.263059  -0.168111  -0.151657
+
+                     41
+                    4.3114
+                     A   
+    1  O  1  S    0.000000
+    2  O  1  S    0.000000
+    3  O  1  S    0.000000
+    4  O  1  X    0.330792
+    5  O  1  Y    0.000000
+    6  O  1  Z    0.000000
+    7  O  1  X    2.428678
+    8  O  1  Y    0.000000
+    9  O  1  Z    0.000000
+   10  O  1 XX    0.000000
+   11  O  1 YY    0.000000
+   12  O  1 ZZ    0.000000
+   13  O  1 XY    0.695041
+   14  O  1 XZ   -1.133305
+   15  O  1 YZ    0.000000
+   16  O  1  S    0.000000
+   17  O  1  X    0.555770
+   18  O  1  Y    0.000000
+   19  O  1  Z    0.000000
+   20  O  1 XX    0.000000
+   21  O  1 YY    0.000000
+   22  O  1 ZZ    0.000000
+   23  O  1 XY    0.159687
+   24  O  1 XZ   -0.260379
+   25  O  1 YZ    0.000000
+   26  H  2  S   -1.543348
+   27  H  2  S   -2.431452
+   28  H  2  X    0.670205
+   29  H  2  Y    0.289872
+   30  H  2  Z   -0.472654
+   31  H  2  S   -0.152326
+   32  H  2  X    0.677918
+   33  H  2  Y    0.300546
+   34  H  2  Z   -0.490058
+   35  H  3  S    1.543348
+   36  H  3  S    2.431452
+   37  H  3  X    0.670205
+   38  H  3  Y   -0.289872
+   39  H  3  Z    0.472654
+   40  H  3  S    0.152326
+   41  H  3  X    0.677918
+   42  H  3  Y   -0.300546
+   43  H  3  Z    0.490058
+ ...... END OF RHF CALCULATION ......
+ STEP CPU TIME =     0.86 TOTAL CPU TIME =        0.9 (    0.0 MIN)
+ TOTAL WALL CLOCK TIME=        0.9 SECONDS, CPU UTILIZATION IS  95.70%
+
+     ----------------------------------------------------------------
+     PROPERTY VALUES FOR THE RHF   SELF-CONSISTENT FIELD WAVEFUNCTION
+     ----------------------------------------------------------------
+
+          -----------------
+          ENERGY COMPONENTS
+          -----------------
+
+         WAVEFUNCTION NORMALIZATION =       1.0000000000
+
+                ONE ELECTRON ENERGY =    -122.9989104394
+                TWO ELECTRON ENERGY =      37.7500489345
+           NUCLEAR REPULSION ENERGY =       9.2073465489
+                                      ------------------
+                       TOTAL ENERGY =     -76.0415149560
+
+ ELECTRON-ELECTRON POTENTIAL ENERGY =      37.7500489345
+  NUCLEUS-ELECTRON POTENTIAL ENERGY =    -198.9313655222
+   NUCLEUS-NUCLEUS POTENTIAL ENERGY =       9.2073465489
+                                      ------------------
+             TOTAL POTENTIAL ENERGY =    -151.9739700388
+               TOTAL KINETIC ENERGY =      75.9324550828
+                 VIRIAL RATIO (V/T) =       2.0014362748
+
+          ---------------------------------------
+          MULLIKEN AND LOWDIN POPULATION ANALYSES
+          ---------------------------------------
+
+     MULLIKEN ATOMIC POPULATION IN EACH MOLECULAR ORBITAL
+
+                      1          2          3          4          5
+
+                  2.000000   2.000000   2.000000   2.000000   2.000000
+
+    1             1.998526   1.553363   1.133054   1.680264   1.930037
+    2             0.000737   0.223318   0.433473   0.159868   0.034981
+    3             0.000737   0.223318   0.433473   0.159868   0.034981
+
+               ----- POPULATIONS IN EACH AO -----
+                             MULLIKEN      LOWDIN
+              1  O  1  S      2.00290     1.86682
+              2  O  1  S      0.84099     0.59421
+              3  O  1  S      0.80564     0.35676
+              4  O  1  X      0.79547     0.71326
+              5  O  1  Y      1.05596     0.99331
+              6  O  1  Z      0.97437     0.90969
+              7  O  1  X      0.32756     0.49649
+              8  O  1  Y      0.70030     0.60537
+              9  O  1  Z      0.59938     0.58222
+             10  O  1 XX      0.00077     0.16720
+             11  O  1 YY      0.00070     0.15215
+             12  O  1 ZZ      0.00254     0.15408
+             13  O  1 XY      0.00675     0.00309
+             14  O  1 XZ      0.00197     0.00822
+             15  O  1 YZ      0.00000     0.00182
+             16  O  1  S      0.08297     0.06170
+             17  O  1  X      0.01663     0.04985
+             18  O  1  Y      0.05420     0.06303
+             19  O  1  Z      0.04325     0.06228
+             20  O  1 XX      0.00150     0.05472
+             21  O  1 YY     -0.00325     0.03580
+             22  O  1 ZZ     -0.00434     0.04021
+             23  O  1 XY     -0.01155     0.00881
+             24  O  1 XZ      0.00052     0.02344
+             25  O  1 YZ      0.00000     0.00234
+             26  H  2  S      0.72774     0.47480
+             27  H  2  S      0.02634     0.10065
+             28  H  2  X      0.03849     0.05708
+             29  H  2  Y      0.02078     0.05316
+             30  H  2  Z      0.02371     0.05351
+             31  H  2  S     -0.00167     0.01054
+             32  H  2  X     -0.00743     0.07687
+             33  H  2  Y      0.01391     0.08439
+             34  H  2  Z      0.01050     0.08557
+             35  H  3  S      0.72774     0.47480
+             36  H  3  S      0.02634     0.10065
+             37  H  3  X      0.03849     0.05708
+             38  H  3  Y      0.02078     0.05316
+             39  H  3  Z      0.02371     0.05351
+             40  H  3  S     -0.00167     0.01054
+             41  H  3  X     -0.00743     0.07687
+             42  H  3  Y      0.01391     0.08439
+             43  H  3  Z      0.01050     0.08557
+
+          ----- MULLIKEN ATOMIC OVERLAP POPULATIONS -----
+          (OFF-DIAGONAL ELEMENTS NEED TO BE MULTIPLIED BY 2)
+
+             1           2           3
+
+    1    7.6188666
+    2    0.3381891   0.5510880
+    3    0.3381891  -0.0368995   0.5510880
+
+          TOTAL MULLIKEN AND LOWDIN ATOMIC POPULATIONS
+       ATOM         MULL.POP.    CHARGE          LOW.POP.     CHARGE
+    1 O             8.295245   -0.295245         8.006878   -0.006878
+    2 H             0.852378    0.147622         0.996561    0.003439
+    3 H             0.852378    0.147622         0.996561    0.003439
+
+          MULLIKEN SPHERICAL HARMONIC POPULATIONS
+       ATOM           S       P       D      F      G      H      I    TOTAL
+    1 O             3.73    4.57    0.00   0.00   0.00   0.00   0.00    8.30
+    2 H             0.75    0.10    0.00   0.00   0.00   0.00   0.00    0.85
+    3 H             0.75    0.10    0.00   0.00   0.00   0.00   0.00    0.85
+
+          -------------------------------
+          BOND ORDER AND VALENCE ANALYSIS     BOND ORDER THRESHOLD=0.050
+          -------------------------------
+
+                   BOND                       BOND                       BOND
+  ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER      ATOM PAIR DIST  ORDER
+    1   2  0.956  1.014        1   3  0.956  1.014
+
+                       TOTAL       BONDED        FREE
+      ATOM            VALENCE     VALENCE     VALENCE
+    1 O                 2.028       2.028       0.000
+    2 H                 1.016       1.016       0.000
+    3 H                 1.016       1.016       0.000
+
+          ---------------------
+          ELECTROSTATIC MOMENTS
+          ---------------------
+
+ POINT   1           X           Y           Z (BOHR)    CHARGE
+                 0.000000    0.064430   -0.105057        0.00 (A.U.)
+         DX          DY          DZ         /D/  (DEBYE)
+     0.000000    1.041260   -1.697837    1.991701
+        QXX         QYY         QZZ         QXY         QXZ         QYZ  (BUCKINGHAMS)
+     2.561659   -1.796560   -0.765099    0.000000    0.000000   -1.013948
+        OXXX        OXXY        OXXZ        OXYY        OYYY        OYYZ
+     0.000000    1.180220   -1.924419    0.000000   -1.211211    0.455097
+        OXZZ        OYZZ        OZZZ        OXYZ  (X10**34 ESU-CM**3)
+     0.000000    0.030991    1.469322    0.000000
+
+          --------------------------
+          ADDITIVE ATOMIC MULTIPOLES
+          --------------------------
+
+     NUMBER OF CENTERS=    3          ALL VALUES ARE GIVEN IN A.U.
+
+     CHARGES                                   COORDINATES
+                                 X             Y             Z
+ O  -2.952448E-01                0.000000E+00  0.000000E+00  0.000000E+00
+ H   1.476224E-01                1.431751E+00  5.757050E-01 -9.387214E-01
+ H   1.476224E-01               -1.431751E+00  5.757050E-01 -9.387214E-01
+
+     DIPOLES           
+     X             Y             Z           
+ O   5.572952E-15  1.694723E-01 -2.763347E-01
+ H   3.377252E-01  1.200939E-01 -1.958203E-01
+ H  -3.377252E-01  1.200939E-01 -1.958203E-01
+
+     QUADRUPOLES       
+     XX            XY            YY            XZ            YZ          
+ O  -4.012511E+00  1.708852E-15 -4.630248E+00 -3.668530E-15 -1.544380E-01
+ H   4.202275E-01  2.856112E-01 -3.509727E-01 -4.657061E-01 -1.740609E-01
+ H   4.202275E-01 -2.856112E-01 -3.509727E-01  4.657061E-01 -1.740609E-01
+     ZZ          
+ O  -4.473142E+00
+ H  -1.739052E-01
+ H  -1.739052E-01
+
+     OCTUPOLES         
+     XXX           XXY           XYY           YYY           XXZ         
+ O   7.965101E-15  2.542016E-01  3.987811E-15  1.214256E+00 -4.144909E-01
+ H  -3.328754E-01  3.012331E-01 -4.499036E-01 -6.573590E-01 -4.911786E-01
+ H   3.328754E-01  3.012331E-01  4.499036E-01 -6.573590E-01 -4.911786E-01
+     XYZ           YYZ           XZZ           YZZ           ZZZ         
+ O   1.962104E-15 -6.256600E-01  2.053438E-15  3.313511E-01 -1.894545E+00
+ H  -3.050263E-01  2.830284E-01 -1.396085E-01 -6.026457E-02  8.870996E-01
+ H   3.050263E-01  2.830284E-01  1.396085E-01 -6.026457E-02  8.870996E-01
+
+     HEXADECAPOLES     
+     XXXX          XXXY          XXYY          XYYY          YYYY        
+ O  -1.075120E+01  7.195877E-15 -4.331923E+00  1.067760E-14 -1.516048E+01
+ H  -2.572157E+00  5.739108E-02 -8.419059E-01 -7.288902E-01 -1.691180E+00
+ H  -2.572157E+00 -5.739108E-02 -8.419059E-01  7.288902E-01 -1.691180E+00
+     XXXZ          XXYZ          XYYZ          YYYZ          XXZZ        
+ O  -1.375629E-14 -1.029521E-01 -4.859096E-15 -5.341421E-01 -4.227192E+00
+ H  -9.357959E-02 -3.516475E-01  2.758177E-01  4.210461E-01 -4.841842E-01
+ H   9.357959E-02 -3.516475E-01 -2.758177E-01  4.210461E-01 -4.841842E-01
+     XYZZ          YYZZ          XZZZ          YZZZ          ZZZZ        
+ O   7.054904E-16 -4.877466E+00 -1.542333E-14 -5.263662E-01 -1.408165E+01
+ H   1.448595E-02 -6.363244E-01  8.890611E-01  3.139650E-01 -2.438887E+00
+ H  -1.448595E-02 -6.363244E-01 -8.890611E-01  3.139650E-01 -2.438887E+00
+
+     MOMENTS OF RANK 5 
+     XXXXX         XXXXY         XXXYY         XXYYY         XYYYY       
+ O   3.008454E-13  6.159117E-01  7.061142E-14  9.933777E-01  8.800058E-14
+ H  -1.173810E+01 -1.153842E+00 -2.278579E+00 -1.518860E+00 -2.311206E+00
+ H   1.173810E+01 -1.153842E+00  2.278579E+00 -1.518860E+00  2.311206E+00
+     YYYYY         XXXXZ         XXXYZ         XXYYZ         XYYYZ       
+ O   6.684346E+00 -1.004281E+00 -3.153653E-15 -5.001075E-01 -7.674966E-15
+ H  -3.959204E+00  1.881408E+00 -2.207489E-01  6.806770E-01  4.913823E-01
+ H  -3.959204E+00  1.881408E+00  2.207489E-01  6.806770E-01 -4.913823E-01
+     YYYYZ         XXXZZ         XXYZZ         XYYZZ         YYYZZ       
+ O  -1.991763E+00  6.779074E-14  2.459581E-01  2.801751E-14  1.136172E+00
+ H   1.544934E+00 -2.054017E+00 -1.964167E-01 -8.259898E-01 -1.039837E+00
+ H   1.544934E+00  2.054017E+00 -1.964167E-01  8.259898E-01 -1.039837E+00
+     XXZZZ         XYZZZ         YYZZZ         XZZZZ         YZZZZ       
+ O  -1.520703E+00 -5.749717E-15 -2.009067E+00  8.648063E-14  9.363454E-01
+ H   2.116183E+00  3.219518E-01  1.461170E+00 -3.138589E+00 -1.244792E+00
+ H   2.116183E+00 -3.219518E-01  1.461170E+00  3.138589E+00 -1.244792E+00
+     ZZZZZ       
+ O  -1.012129E+01
+ H   7.409185E+00
+ H   7.409185E+00
+
+     MOMENTS OF RANK 6 
+     XXXXXX        XXXXXY        XXXXYY        XXXYYY        XXYYYY      
+ O  -6.943958E+01  1.101707E-13 -1.806717E+01  7.042977E-14 -2.200648E+01
+ H  -4.014559E+01 -5.474148E+00 -6.247508E+00 -3.405574E+00 -4.645529E+00
+ H  -4.014559E+01  5.474148E+00 -6.247508E+00  3.405574E+00 -4.645529E+00
+     XYYYYY        YYYYYY        XXXXXZ        XXXXYZ        XXXYYZ      
+ O   1.267107E-13 -1.288038E+02 -1.779317E-13 -7.402524E-01 -3.852623E-14
+ H  -4.514567E+00 -1.232859E+01  8.925925E+00  6.270424E-01  1.730082E+00
+ H   4.514567E+00 -1.232859E+01 -8.925925E+00  6.270424E-01 -1.730082E+00
+     XXYYYZ        XYYYYZ        YYYYYZ        XXXXZZ        XXXYZZ      
+ O  -9.164282E-01 -4.680729E-14 -5.419457E+00 -1.731413E+01  2.165640E-14
+ H   1.069840E+00  1.781091E+00  2.749719E+00 -6.885381E+00 -8.765291E-01
+ H   1.069840E+00 -1.781091E+00  2.749719E+00 -6.885381E+00  8.765291E-01
+     XXYYZZ        XYYYZZ        YYYYZZ        XXXZZZ        XXYZZZ      
+ O  -7.026112E+00  2.770652E-14 -2.466269E+01 -1.079018E-13 -9.143380E-01
+ H  -1.774837E+00 -1.196398E+00 -3.213646E+00  5.252143E+00  8.616353E-01
+ H  -1.774837E+00  1.196398E+00 -3.213646E+00 -5.252143E+00  8.616353E-01
+     XYYZZZ        YYYZZZ        XXZZZZ        XYZZZZ        YYZZZZ      
+ O  -4.259096E-14 -3.249113E+00 -2.014410E+01  2.884303E-14 -2.355940E+01
+ H   1.657178E+00  1.772724E+00 -6.610367E+00 -1.422274E+00 -3.779304E+00
+ H  -1.657178E+00  1.772724E+00 -6.610367E+00  1.422274E+00 -3.779304E+00
+     XZZZZZ        YZZZZZ        ZZZZZZ      
+ O  -2.033992E-13 -5.410236E+00 -1.122798E+02
+ H   8.486524E+00  3.174965E+00 -2.139665E+01
+ H  -8.486524E+00  3.174965E+00 -2.139665E+01
+
+     MOMENTS OF RANK 7 
+     XXXXXXX       XXXXXXY       XXXXXYY       XXXXYYY       XXXYYYY     
+ O   1.272513E-11  4.472225E+00  1.946962E-12  4.064238E+00  1.246548E-12
+ H  -1.491397E+02 -2.207946E+01 -2.004793E+01 -1.016761E+01 -1.132094E+01
+ H   1.491397E+02 -2.207946E+01  2.004793E+01 -1.016761E+01  1.132094E+01
+     XXYYYYY       XYYYYYY       YYYYYYY       XXXXXXZ       XXXXXYZ     
+ O   9.158467E+00  2.189125E-12  8.088161E+01 -7.292230E+00 -1.479814E-13
+ H  -1.119844E+01 -1.630593E+01 -4.437262E+01  3.600187E+01  3.822651E+00
+ H  -1.119844E+01  1.630593E+01 -4.437262E+01  3.600187E+01 -3.822651E+00
+     XXXXYYZ       XXXYYYZ       XXYYYYZ       XYYYYYZ       YYYYYYZ     
+ O  -2.012057E+00 -9.110417E-14 -2.620538E+00 -1.557728E-13 -1.635708E+01
+ H   5.652491E+00  2.490640E+00  4.327174E+00  3.296451E+00  1.271214E+01
+ H   5.652491E+00 -2.490640E+00  4.327174E+00 -3.296451E+00  1.271214E+01
+     XXXXXZZ       XXXXYZZ       XXXYYZZ       XXYYYZZ       XYYYYZZ     
+ O   1.997173E-12  9.334587E-01  4.278485E-13  1.442151E+00  4.563158E-13
+ H  -2.393661E+01 -3.659151E+00 -4.487081E+00 -2.916078E+00 -4.157209E+00
+ H   2.393661E+01 -3.659151E+00  4.487081E+00 -2.916078E+00  4.157209E+00
+     YYYYYZZ       XXXXZZZ       XXXYZZZ       XXYYZZZ       XYYYZZZ     
+ O   9.791311E+00 -6.136985E+00 -8.859257E-14 -2.657307E+00 -9.393962E-14
+ H  -8.126359E+00  1.689287E+01  2.290560E+00  4.148203E+00  2.117014E+00
+ H  -8.126359E+00  1.689287E+01 -2.290560E+00  4.148203E+00 -2.117014E+00
+     YYYYZZZ       XXXZZZZ       XXYZZZZ       XYYZZZZ       YYYZZZZ     
+ O  -9.911372E+00  1.318058E-12  1.056441E+00  4.702411E-13  4.822386E+00
+ H   7.687626E+00 -1.618473E+01 -3.508368E+00 -4.819485E+00 -5.979108E+00
+ H   7.687626E+00  1.618473E+01 -3.508368E+00  4.819485E+00 -5.979108E+00
+     XXZZZZZ       XYZZZZZ       YYZZZZZ       XZZZZZZ       YZZZZZZ     
+ O  -1.342389E+01 -1.563774E-13 -1.666503E+01  2.407322E-12  6.288653E+00
+ H   2.086643E+01  3.784726E+00  1.269244E+01 -2.715431E+01 -1.191226E+01
+ H   2.086643E+01 -3.784726E+00  1.269244E+01  2.715431E+01 -1.191226E+01
+     ZZZZZZZ     
+ O  -1.175356E+02
+ H   8.692294E+01
+ H   8.692294E+01
+
+     MOMENTS OF RANK 8 
+     XXXXXXXX      XXXXXXXY      XXXXXXYY      XXXXXYYY      XXXXYYYY    
+ O  -9.017745E+02  1.861199E-12 -1.833506E+02  7.867383E-13 -1.410732E+02
+ H  -5.905323E+02 -8.237611E+01 -7.224750E+01 -3.052037E+01 -3.508532E+01
+ H  -5.905323E+02  8.237611E+01 -7.224750E+01  3.052037E+01 -3.508532E+01
+     XXXYYYYY      XXYYYYYY      XYYYYYYY      YYYYYYYY      XXXXXXXZ    
+ O   7.645022E-13 -2.844873E+02  1.738411E-12 -2.322887E+03 -2.821526E-12
+ H  -2.538094E+01 -4.240300E+01 -4.770868E+01 -1.849079E+02  1.343192E+02
+ H   2.538094E+01 -4.240300E+01  4.770868E+01 -1.849079E+02 -1.343192E+02
+     XXXXXXYZ      XXXXXYYZ      XXXXYYYZ      XXXYYYYZ      XXYYYYYZ    
+ O  -1.215759E+01 -4.661278E-13 -7.744082E+00 -3.251796E-13 -1.372463E+01
+ H   1.666482E+01  1.769078E+01  7.673057E+00  9.839017E+00  8.295085E+00
+ H   1.666482E+01 -1.769078E+01  7.673057E+00 -9.839017E+00  8.295085E+00
+     XYYYYYYZ      YYYYYYYZ      XXXXXXZZ      XXXXXYZZ      XXXXYYZZ    
+ O  -6.003064E-13 -1.019667E+02 -1.709830E+02  3.569796E-13 -4.436548E+01
+ H   1.402692E+01  3.129448E+01 -8.920017E+01 -1.253160E+01 -1.434894E+01
+ H  -1.402692E+01  3.129448E+01 -8.920017E+01  1.253160E+01 -1.434894E+01
+     XXXYYYZZ      XXYYYYZZ      XYYYYYZZ      YYYYYYZZ      XXXXXZZZ    
+ O   2.139235E-13 -5.405461E+01  3.543758E-13 -3.166502E+02 -1.243510E-12
+ H  -6.698807E+00 -1.068792E+01 -9.002062E+00 -3.285330E+01  5.250803E+01
+ H   6.698807E+00 -1.068792E+01  9.002062E+00 -3.285330E+01 -5.250803E+01
+     XXXXYZZZ      XXXYYZZZ      XXYYYZZZ      XYYYYZZZ      YYYYYZZZ    
+ O  -7.794394E+00 -2.927032E-13 -8.276195E+00 -3.342588E-13 -4.389943E+01
+ H   7.752351E+00  9.578434E+00  5.332389E+00  8.479441E+00  1.444685E+01
+ H   7.752351E+00 -9.578434E+00  5.332389E+00 -8.479441E+00  1.444685E+01
+     XXXXZZZZ      XXXYZZZZ      XXYYZZZZ      XYYYZZZZ      YYYYZZZZ    
+ O  -1.252663E+02  2.748682E-13 -5.124335E+01  2.763137E-13 -1.809735E+02
+ H  -5.077717E+01 -8.233200E+00 -1.242635E+01 -6.741070E+00 -2.309846E+01
+ H  -5.077717E+01  8.233200E+00 -1.242635E+01  6.741070E+00 -2.309846E+01
+     XXXZZZZZ      XXYZZZZZ      XYYZZZZZ      YYYZZZZZ      XXZZZZZZ    
+ O  -1.322710E-12 -1.386054E+01 -5.047346E-13 -4.409768E+01 -2.423986E+02
+ H   4.765958E+01  9.510238E+00  1.397433E+01  1.545090E+01 -6.962645E+01
+ H  -4.765958E+01  9.510238E+00 -1.397433E+01  1.545090E+01 -6.962645E+01
+     XYZZZZZZ      YYZZZZZZ      XZZZZZZZ      YZZZZZZZ      ZZZZZZZZ    
+ O   5.597840E-13 -2.867863E+02 -3.183171E-12 -1.033489E+02 -1.905201E+03
+ H  -1.360382E+01 -4.314894E+01  9.559582E+01  3.839757E+01 -3.264550E+02
+ H   1.360382E+01 -4.314894E+01 -9.559582E+01  3.839757E+01 -3.264550E+02
+
+     MOMENTS OF RANK 9 
+     XXXXXXXXX     XXXXXXXXY     XXXXXXXYY     XXXXXXYYY     XXXXXYYYY   
+ O   6.103302E-10  6.361804E+01  6.934430E-11  4.036356E+01  3.018020E-11
+ H  -2.576525E+03 -3.760861E+02 -2.846606E+02 -1.271509E+02 -1.177850E+02
+ H   2.576525E+03 -3.760861E+02  2.846606E+02 -1.271509E+02  1.177850E+02
+     XXXXYYYYY     XXXYYYYYY     XXYYYYYYY     XYYYYYYYY     YYYYYYYYY   
+ O   5.494063E+01  3.044210E-11  1.647368E+02  7.112489E-11  1.826937E+03
+ H  -9.653301E+01 -1.097025E+02 -1.630803E+02 -2.314364E+02 -9.990887E+02
+ H  -9.653301E+01  1.097025E+02 -1.630803E+02  2.314364E+02 -9.990887E+02
+     XXXXXXXXZ     XXXXXXXYZ     XXXXXXYYZ     XXXXXYYYZ     XXXXYYYYZ   
+ O  -1.037330E+02 -3.145396E-12 -1.953251E+01 -1.292678E-12 -1.505047E+01
+ H   6.132309E+02  6.416877E+01  7.433060E+01  2.355494E+01  3.632280E+01
+ H   6.132309E+02 -6.416877E+01  7.433060E+01 -2.355494E+01  3.632280E+01
+     XXXYYYYYZ     XXYYYYYYZ     XYYYYYYYZ     YYYYYYYYZ     XXXXXXXZZ   
+ O  -1.227566E-12 -3.139116E+01 -2.683607E-12 -2.682173E+02  7.073559E-11
+ H   1.929060E+01  4.546802E+01  3.541933E+01  2.169266E+02 -3.499378E+02
+ H  -1.929060E+01  4.546802E+01 -3.541933E+01  2.169266E+02  3.499378E+02
+     XXXXXXYZZ     XXXXXYYZZ     XXXXYYYZZ     XXXYYYYZZ     XXYYYYYZZ   
+ O   8.307851E+00  1.030427E-11  7.936991E+00  6.268441E-12  1.858094E+01
+ H  -5.355354E+01 -4.804533E+01 -2.448905E+01 -2.707614E+01 -2.889133E+01
+ H  -5.355354E+01  4.804533E+01 -2.448905E+01  2.707614E+01 -2.889133E+01
+     XYYYYYYZZ     YYYYYYYZZ     XXXXXXZZZ     XXXXXYZZZ     XXXXYYZZZ   
+ O   1.050576E-11  1.695694E+02 -5.982913E+01 -1.325783E-12 -1.533389E+01
+ H  -4.049532E+01 -1.315407E+02  2.203188E+02  2.477018E+01  3.591814E+01
+ H   4.049532E+01 -1.315407E+02  2.203188E+02 -2.477018E+01  3.591814E+01
+     XXXYYYZZZ     XXYYYYZZZ     XYYYYYZZZ     YYYYYYZZZ     XXXXXZZZZ   
+ O  -7.622856E-13 -1.911512E+01 -1.197174E-12 -1.162722E+02  3.134995E-11
+ H   1.245232E+01  2.742579E+01  1.642466E+01  9.384356E+01 -1.669448E+02
+ H  -1.245232E+01  2.742579E+01 -1.642466E+01  9.384356E+01  1.669448E+02
+     XXXXYZZZZ     XXXYYZZZZ     XXYYYZZZZ     XYYYYZZZZ     YYYYYZZZZ   
+ O   4.912796E+00  6.394517E-12  8.194485E+00  6.458440E-12  5.839953E+01
+ H  -2.967737E+01 -3.122082E+01 -2.079400E+01 -2.817091E+01 -6.558526E+01
+ H  -2.967737E+01  3.122082E+01 -2.079400E+01  2.817091E+01 -6.558526E+01
+     XXXXZZZZZ     XXXYZZZZZ     XXYYZZZZZ     XYYYZZZZZ     YYYYZZZZZ   
+ O  -7.775979E+01 -1.305955E-12 -3.227066E+01 -1.241519E-12 -1.175051E+02
+ H   1.774962E+02  2.225138E+01  4.534554E+01  1.762858E+01  9.389862E+01
+ H   1.774962E+02 -2.225138E+01  4.534554E+01 -1.762858E+01  9.389862E+01
+     XXXZZZZZZ     XXYZZZZZZ     XYYZZZZZZ     YYYZZZZZZ     XXZZZZZZZ   
+ O   3.228096E-11  8.753879E+00  1.091616E-11  4.416806E+01 -2.283151E+02
+ H  -1.731522E+02 -4.070580E+01 -5.221119E+01 -7.514444E+01  3.115481E+02
+ H   1.731522E+02 -4.070580E+01  5.221119E+01 -7.514444E+01  3.115481E+02
+     XYZZZZZZZ     YYZZZZZZZ     XZZZZZZZZ     YZZZZZZZZ     ZZZZZZZZZ   
+ O  -3.004145E-12 -2.768180E+02  7.683649E-11  6.992099E+01 -2.512722E+03
+ H   4.396398E+01  2.171850E+02 -3.926836E+02 -1.983768E+02  1.917801E+03
+ H  -4.396398E+01  2.171850E+02  3.926836E+02 -1.983768E+02  1.917801E+03
+ ...... END OF PROPERTY EVALUATION ......
+ STEP CPU TIME =     0.03 TOTAL CPU TIME =        0.9 (    0.0 MIN)
+ TOTAL WALL CLOCK TIME=        1.0 SECONDS, CPU UTILIZATION IS  95.83%
+                440000  WORDS OF DYNAMIC MEMORY USED
+ EXECUTION OF GAMESS TERMINATED NORMALLY Fri Mar 26 13:04:10 2010
+ DDI: 263016 bytes (0.3 MB / 0 MWords) used by master data server.
+
+ ----------------------------------------
+ CPU timing information for all processes
+ ========================================
+ 0: 0.928058 + 0.008000 = 0.936058
+ ----------------------------------------
+ ddikick.x: exited gracefully.
+unset echo
+
+----- accounting info -----
+Fri Mar 26 13:04:13 CET 2010
+
+Files used on the master node luzania were:
+-rw-r--r-- 1 beker root    347 2010-03-26 13:04 /scratch/beker/gms-akceptor/akceptor.F05
+-rw-r--r-- 1 beker root 948880 2010-03-26 13:04 /scratch/beker/gms-akceptor/akceptor.F10
+Finished with calculation.
+0.0u 0.0s 0:06.67 0.7% 0+0k 8+1144io 0pf+0w

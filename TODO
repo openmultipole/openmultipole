@@ -1,0 +1,17 @@
+- merge PyMolecule and PyMultipoles (?)
+- handle GAMESS input and output
+- iogamess: load from not only XMLparent, but file too
+- iogamess: fix loading GAMESS options from XML
+- all: systemize loading and saving format specifications and execution
+- pymolecule: cleanup, expand, and integrate with modules
+- iogamess.py: more cleanup in GAMESS.LoadGAMESS and loadGAMESS
+- multipoles.py: implement CAMM2AMM, and AMM2MOL in FORTRAN
+- multipoles.py: implement rotateCAMM in FORTRAN
+- multipoles.py: implement AMM2CAMM
+- iopycamm.py: cleanup the directive system
+- ioxml.py: saveXML - add new line before <molecule> tag
+- ioxml.py: toxml - make indentation recursive (self-calling function)
+- read in both RHF and ex. MP2 moments at once, and make them available
+- survey and adjust memory needs (and check in GAMESS)
+- implement parallel version of CAMM IN GAMESS
+- get rid of INTCOOR table in CAMM->AMM->MMM conversion

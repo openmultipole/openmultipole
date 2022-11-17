@@ -1,0 +1,5 @@
+
+Pocedury w tym katalogu wykonuja wewnetrznie rotacje camm.
+Dzieki temu wywolujacy modul pythona moze zawsze przechowywac wspolrzedne
+oryginalne bez koniecznosci tworzenia na nie kopii.
+
