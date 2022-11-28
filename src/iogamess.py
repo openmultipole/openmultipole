@@ -1,11 +1,11 @@
 from os.path import exists
-from string import join
+from .__def__ import join
 from copy import deepcopy
 from numpy import array
 
-from coor import CoordinateCount2Symbols, Symbols2CoordinateCount
-from iopycamm import loadPYCAMM
-from xml_func import GetTextValue
+from .coor import CoordinateCount2Symbols, Symbols2CoordinateCount
+from .iopycamm import loadPYCAMM
+from .xml_func import GetTextValue
 
 
 GAMESSPointDelimiter = ';'
@@ -112,7 +112,7 @@ class GAMESS:
         self.LoadGAMESS(filename)
         self.filename = filename
       else:
-        print "File %s not found." %filename
+        print("File %s not found." %filename)
     if XMLparent:
       self.LoadXML(XMLparent=XMLparent)
       
@@ -130,12 +130,12 @@ class GAMESS:
       if line[1:11] == "INPUT CARD":
         linen = line[11:].split()
         for i in range(len(linen)-1,0,-1):
-          if (linen[i].count('=') > 0) and (linen[i] <> '='):
+          if (linen[i].count('=') > 0) and (linen[i] != '='):
             s = linen.pop(i).split('=')
-            if s[1] <> '':
+            if s[1] != '':
               linen.insert(i, s[1])
             linen.insert(i, '=')
-            if s[0] <> '':
+            if s[0] != '':
               linen.insert(i, s[0])
         for i in range(len(linen)):
           s = linen[i]
@@ -184,16 +184,16 @@ class GAMESS:
   def LoadXML(self, filename=None, XMLparent=None):
     if XMLparent:
       for prop in GAMESSGenericProperties:
-        if len(XMLparent.getElementsByTagName(prop)) <> 0:
+        if len(XMLparent.getElementsByTagName(prop)) != 0:
           setattr(self, prop, GetTextValue(XMLparent, prop))
-#        if len(XMLparent.getElementsByTagName('options')) <> 0:
+#        if len(XMLparent.getElementsByTagName('options')) != 0:
 #          setattr(self, 'options', {})
 #          for i in range(len(XMLparent.getElementsByTagName('options')[0].childNodes)):
 #            name = XMLparent.getElementsByTagName('options')[0].childNodes[i].nodeName
 #            value = GetTextValue(XMLparent.getElementsByTagName('options')[0], name)
 #            print name, value
 #            self.options[name] = value
-        if len(XMLparent.getElementsByTagName('EDS')) <> 0:
+        if len(XMLparent.getElementsByTagName('EDS')) != 0:
           setattr(self, 'EDS', {})
           for key in EDSPropertyGrep.keys():
             value = GetTextValue(XMLparent.getElementsByTagName('EDS')[0], key)

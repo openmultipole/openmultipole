@@ -7,13 +7,13 @@ try:
   from numpy import float, arctan, array, cos, sum, zeros
   Float = float
 except:
-  raise ImportError, """Numerical Python (Numeric) is not installed. Some features will not work."""
+  raise ImportError("""Numerical Python (Numeric) is not installed. Some features will not work.""")
 
-from __def__ import angs2bohr, element2nuclear
-from ioxyz import loadXYZ, saveXYZ, loadNXYZ, saveNXYZ
-from iopdb import loadPDB
-from ioxml import loadXML, saveXML
-from iogamess import loadGAMESS
+from .__def__ import angs2bohr, element2nuclear
+from .ioxyz import loadXYZ, saveXYZ, loadNXYZ, saveNXYZ
+from .iopdb import loadPDB
+from .ioxml import loadXML, saveXML
+from .iogamess import loadGAMESS
 
 
 class PyMolecule:
@@ -62,14 +62,14 @@ class PyMolecule:
       try:
         filetype = self.filetype
       except:
-        print 'No file provided. Will not load.'
+        print('No file provided. Will not load.')
     if filename and filetype:
-      if self.loadmap.has_key(filetype.upper()):
+      if filetype.upper() in self.loadmap:
         if exists(filename):
           self.loadmap[filetype](self, filename)
         else:
-          print 'File '+filename+' was not found.'
-      else: print 'File type '+filetype+' not supported.'
+          print('File '+filename+' was not found.')
+      else: print('File type '+filetype+' not supported.')
     self.__update__()
   
   def save(self, filename=None, filetype=None):
@@ -85,11 +85,11 @@ class PyMolecule:
       try:
         filetype = self.filetype
       except:
-        print 'No file provided. Will not save.'
+        print('No file provided. Will not save.')
     if filename and filetype:
-      if self.savemap.has_key(filetype.upper()):
+      if filetype.upper() in self.savemap:
         self.savemap[filetype](self, filename)
-      else: print 'File type '+filetype+' not supported.'
+      else: print('File type '+filetype+' not supported.')
     self.__update__()
     
   def subset(self, selection):
@@ -109,8 +109,8 @@ class PyMolecule:
         return array(map(lambda i: self.coor[i], filter(lambda i: i in selection, range(self.N))))
       if isinstance(selection[0], str):
         return array(map(lambda i: self.coor[i], filter(lambda i: self.elements[i] in selection, range(self.N))))
-    elif selection is 'heavy':
-      return array(map(lambda i: self.coor[i], filter(lambda i: self.elements[i] <> 'H', range(self.N))))
+    elif selection == 'heavy':
+      return array(map(lambda i: self.coor[i], filter(lambda i: self.elements[i] != 'H', range(self.N))))
 
   def translate(self, T):
     """
@@ -158,29 +158,29 @@ if __name__ == '__main__':
   
   N = 1000
   
-  print '\nPyMolecule test script'
-  print '--------------------------------'
+  print('\nPyMolecule test script')
+  print('--------------------------------')
   testfile = 'molecules/uracyl.xyz'
-  print 'Loading test molecule from %s...' %testfile
+  print('Loading test molecule from %s...' %testfile)
   m = PyMolecule(filename=testfile, filetype='XYZ')
   
-  print '1. Coordinate translation.'
+  print('1. Coordinate translation.')
   t = timeit.Timer('coor.translate([[1.0,0.1,-10.01],[2.2,-0.2,18.18]], [0.001,0.002,0.003])', 'import coor')
-  print N, 'translations in %.4f seconds.\n' %min(t.repeat(10,N))
+  print(N, 'translations in %.4f seconds.\n' %min(t.repeat(10,N)))
 
-  print '2. Coordinate rotation.'
+  print('2. Coordinate rotation.')
   t = timeit.Timer('coor.rotate([[1.0,0.1,-10.01],[2.2,-0.2,18.18]], 1.0, 2.3, -4.52)', 'import coor')
-  print N, ' rotations in %.3f seconds.\n' %min(t.repeat(10,N))
+  print(N, ' rotations in %.3f seconds.\n' %min(t.repeat(10,N)))
   
-  print '3. RMS calculation.'
+  print('3. RMS calculation.')
   t = timeit.Timer('fcoor.rms([[1.0,1.0,1.0]],[[2.0,2.0,2.0]])', 'import fcoor')
-  print N, ' calculations in %.3f seconds.\n' %min(t.repeat(10,N))
+  print(N, ' calculations in %.3f seconds.\n' %min(t.repeat(10,N)))
   
-  print '4. Coordinate alignment.'
+  print('4. Coordinate alignment.')
   T, Ax, Ay, Az, RMS = coor.align(m1.subset('heavy'), m2.subset('heavy'))
-  print ' Final RMS of heavy atoms (should be zero): %.2f' %RMS
-  print ' Final RMS of all atoms: %.2f\n' %fcoor.rms(m1.coor, coor.translate(coor.rotate(m2.coor, Ax, Ay, Az), T))
+  print(' Final RMS of heavy atoms (should be zero): %.2f' %RMS)
+  print(' Final RMS of all atoms: %.2f\n' %fcoor.rms(m1.coor, coor.translate(coor.rotate(m2.coor, Ax, Ay, Az), T)))
   
-  print '5. Fitting a plane to coordinates.'
-  print '  Initial sum of z coordinates:', sum(m3.coor[:,2])
-  print '  Sum after fitting and transformation:', sum(coor.planar(m3.coor, 2)[:,2])
+  print('5. Fitting a plane to coordinates.')
+  print('  Initial sum of z coordinates:', sum(m3.coor[:,2]))
+  print('  Sum after fitting and transformation:', sum(coor.planar(m3.coor, 2)[:,2]))

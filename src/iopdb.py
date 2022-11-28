@@ -1,4 +1,4 @@
-from __def__ import angs2bohr, bohr2angs
+from .__def__ import angs2bohr, bohr2angs
 
 def loadPDB(mol, filename):
   from numpy import array

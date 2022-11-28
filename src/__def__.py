@@ -1,5 +1,8 @@
 # Project-wide parameters and data definitions
 
+# Replacement of Python 2 "from string import join"
+def join(seq, linker=' '): return linker.join(seq)
+
 # Binomial coefficient in an array (starts from 0)
 # Newton[n][m] = n!/(m!(n-m)!)
 Newton = [[1],[1,1]]

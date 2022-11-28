@@ -1,9 +1,8 @@
-from string import join
 from numpy import array, zeros, float
 Float = float
 
-from __def__ import NCAMMS
-from coor import Symbols2CoordinateCount, CoordinateCount2Symbols
+from .__def__ import NCAMMS
+from .coor import Symbols2CoordinateCount, CoordinateCount2Symbols
 
 # Directives for PYCAMM format
 CAMMtitle = ['ADDITIVE ATOMIC MULTIPOLES', 'CUMULATIVE ATOMIC MULTIPOLES']

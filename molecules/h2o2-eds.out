@@ -2,7 +2,7 @@
 This job is running on host slim
 under operating system Linux at pon sty 9 16:46:30 CET 2006
 Available scratch disk space (Kbyte units) at beginning of the job is
-System plików         rozm. u¿yte dost. %u¿. zamont. na
+System plikÃ³w         rozm. uÅ¼yte dost. %uÅ¼. zamont. na
 /dev/hda2              28G   22G  5,0G  82% /
 
  Distributed Data Interface kickoff program.
@@ -2217,5 +2217,5 @@ Files used on the master node slim were:
 -rw-r--r--  1 langner langner 1445088 2006-01-09 16:46 /home/langner/tmp/gms-h2o-eds-6n31-000.inp/h2o-eds-6n31-000.F10
 -rw-r--r--  1 langner langner       0 2006-01-09 16:46 /home/langner/tmp/gms-h2o-eds-6n31-000.inp/h2o-eds-6n31-000.F16
 Removing scratch catalog /home/langner/tmp/gms-h2o-eds-6n31-000.inp...
-usuniêty katalog `/home/langner/tmp/gms-h2o-eds-6n31-000.inp'
+usuniÄ™ty katalog `/home/langner/tmp/gms-h2o-eds-6n31-000.inp'
 0.504u 0.073s 0:06.85 8.3%	0+0k 0+0io 0pf+0w

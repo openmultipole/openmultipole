@@ -1,3 +1,18 @@
+Python 2 to 3 fixes:
+  - convert data files from latin2 to UTF-8
+  - clean up *.bak*
+  - test if it works with hbonds3.0.py
+  - running module tests with submodules as scripts
+    (`if __name__ == '__main__':`) is not supported in Python 3, but there
+    are such tests e.g. in `multipoles.py`. Do they work? If not, what
+    is the package testing pattern in Python 3?
+  - Also, the pymolecule script should have the options handling
+    converted to use argparse, and extended to add all supported
+    formats.
+
+- multipoles.py: implement rotateCAMM in FORTRAN
+- multipoles.py: implement CAMM2AMM, and AMM2MOL in FORTRAN
+- multipoles.py: implement AMM2CAMM
 - merge PyMolecule and PyMultipoles (?)
 - handle GAMESS input and output
 - iogamess: load from not only XMLparent, but file too
@@ -5,9 +20,6 @@
 - all: systemize loading and saving format specifications and execution
 - pymolecule: cleanup, expand, and integrate with modules
 - iogamess.py: more cleanup in GAMESS.LoadGAMESS and loadGAMESS
-- multipoles.py: implement CAMM2AMM, and AMM2MOL in FORTRAN
-- multipoles.py: implement rotateCAMM in FORTRAN
-- multipoles.py: implement AMM2CAMM
 - iopycamm.py: cleanup the directive system
 - ioxml.py: saveXML - add new line before <molecule> tag
 - ioxml.py: toxml - make indentation recursive (self-calling function)

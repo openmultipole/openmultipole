@@ -1,12 +1,12 @@
 from sys import stdin, stdout
-from string import join
 from codecs import getdecoder, getencoder
 from xml.dom.minidom import getDOMImplementation, parse
 from numpy import array
 
-from coor import CoordinateCount2Symbols, Symbols2CoordinateCount
-from iogamess import GAMESS, GAMESSProperties, GAMESSProperty2String, GAMESSPointDelimiter
-from xml_func import GetChildWithID, GetTextValue, RemoveWhiteSpaceFromElement
+from .__def__ import join
+from .coor import CoordinateCount2Symbols, Symbols2CoordinateCount
+from .iogamess import GAMESS, GAMESSProperties, GAMESSProperty2String, GAMESSPointDelimiter
+from .xml_func import GetChildWithID, GetTextValue, RemoveWhiteSpaceFromElement
 
 # Covnersions of properties to XML tag names and contents.
 MoleculeTags = {'PyMolecule':   [ 'atoms', 'units' ],
@@ -106,12 +106,12 @@ class MoleculeXML:
       n = len(el.childNodes)
       for i in range(n):
         node = el.childNodes[n-i-1]
-        if node.nodeType <> node.TEXT_NODE:
+        if node.nodeType != node.TEXT_NODE:
          el.insertBefore(nl2.cloneNode(True), node)
         nn = len(node.childNodes)
         for ii in range(nn):
           subnode = node.childNodes[nn-ii-1]
-          if subnode.nodeType <> node.TEXT_NODE:
+          if subnode.nodeType != node.TEXT_NODE:
             node.insertBefore(nl3.cloneNode(True), subnode)
         if nn > 1:
           node.appendChild(nl2.cloneNode(True))
@@ -137,8 +137,8 @@ class MoleculeXML:
       elif prop.count(None) == len(prop):
         pass
       else:
-        print "Warning! Only some atoms have the %s tag" %tag
-    if len(self.molecule.getElementsByTagName('GAMESS')) <> 0:
+        print("Warning! Only some atoms have the %s tag" %tag)
+    if len(self.molecule.getElementsByTagName('GAMESS')) != 0:
       setattr(mol, 'GAMESS', GAMESS(XMLparent=self.molecule.getElementsByTagName('GAMESS')[0])) 
     
   def TextElement(self, name, text, attr={}):

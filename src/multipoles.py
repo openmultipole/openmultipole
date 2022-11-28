@@ -1,15 +1,14 @@
-# -*- coding: utf-8 -*-
 from numpy import float, array, cos, identity, ones, shape, sin, sum, zeros, int16
 
-from __def__ import Newton, NCAMMS, atomicmass, hartree2kcal
+from .__def__ import Newton, NCAMMS, atomicmass, hartree2kcal
 from pymolecule import coor
 from pymolecule import PyMolecule
-from ioxml import loadXML, saveXML
-from iogamess import loadGAMESS
-from iopycamm import loadPYCAMM, savePYCAMM
+from .ioxml import loadXML, saveXML
+from .iogamess import loadGAMESS
+from .iopycamm import loadPYCAMM, savePYCAMM
 
-import fcoor
-import fmultipoles
+from . import fcoor
+from . import fmultipoles
 
 
 T0 = zeros((3,), float)
@@ -35,10 +34,10 @@ def rotateCAMM(CAMM, MAP, angle, axis=2):
         ld = l-ll
         wsp = wspk*Newton[l][ll]
         kl = kd+ll
-        if (kl <> 0):
+        if (kl != 0):
           wsp = wsp * (sin(-angle)**kl)
         kl = ld+kk
-        if (kl <> 0):
+        if (kl != 0):
           wsp = wsp * (cos(angle)**kl)
         order = [0, 0, 0]
         order[axis1] = kk + ll
@@ -160,8 +159,9 @@ def energymap(mol1, mol2, func, Ts, L):
 
 class PyMultipoles(PyMolecule):
   """
-  The camm class is derived from the Molecule class of PyMolecule. It is used to store
-  CAMMs (Cumulative Atomic Multipole Moments), along with other data relevant to molecules.
+  The camm class is derived from the Molecule class of PyMolecule. It is
+  used to store CAMMs (Cumulative Atomic Multipole Moments), along with
+  other data relevant to molecules.
   """
   
   def __init__(self, filename=None, filetype=None):
@@ -211,11 +211,11 @@ if __name__ == '__main__':
   import energy, energymap
   from Numeric import sum
 
-  print '\nPyMultipoles test script'
-  print 'Karol Langner, 2004'
-  print '----------------------------\n'
+  print('\nPyMultipoles test script')
+  print('Karol Langner, 2004')
+  print('----------------------------\n')
 
-  print 'loading test molecules from PYCAMM files...'
+  print('loading test molecules from PYCAMM files...')
   m1 = camm({'PYCAMM':'_chrom.out.short'})
   m2 = camm({'PYCAMM':'_strands.A.U.out.short'})
 
@@ -225,14 +225,14 @@ if __name__ == '__main__':
 
   L = 9
   E = energy.H2C*energy.energy1D(m1, m2, L)
-  for i in range(L+1): print 'Level %i energy: %.3f' %(i, sum(E[:i+1]))
+  for i in range(L+1): print('Level %i energy: %.3f' %(i, sum(E[:i+1])))
  
-  print '\nEnergy calculation benchmark'
+  print('\nEnergy calculation benchmark')
   for l in range(L+1):
     t = time.time()
     for i in range(N): energy.energy(m1, m2, l)
-    print '  %i evaluations of %i level energy in %.3f seconds.' %(N, l, time.time()-t)
-  print '\nEnergy1D calculation benchmark'
+    print('  %i evaluations of %i level energy in %.3f seconds.' %(N, l, time.time()-t))
+  print('\nEnergy1D calculation benchmark')
 #  for l in range(L+1):
 #    t = time.time()
 #    for i in range(N): energy.energy1D(m1, m2, l)
@@ -243,25 +243,26 @@ if __name__ == '__main__':
 #    for i in range(N): energy.energy2D(m1, m2, l)
 #    print '  %i evaluations of %i level energy in %.3f seconds.' %(N, l, time.time()-t)
 
-  print '\nTesting invariance with respect to translation'
+  print('\nTesting invariance with respect to translation')
   T = array([5.0, 5.0, 5.0])
   m1.translate(T); m2.translate(T)
   X = [abs(x) < tol for x in (energy.H2C*energy.energy1D(m1,m2,L)-E)/E]
   for i in range(L+1):
-    if X[i]: print '  level', i, 'energy is invariant with respect to translation'
-    else: print '  level', i, 'energy is NOT invariant with respect to translation'
+    if X[i]: print('  level', i, 'energy is invariant with respect to translation')
+    else: print('  level', i, 'energy is NOT invariant with respect to translation')
 
-  print '\nTesting invariance with respect to rotation'
+  print('\nTesting invariance with respect to rotation')
   Ax, Ay, Az = Numeric.pi/3.0, Numeric.pi/3.0, Numeric.pi/3.0
   m1.rotate(Ax, Ay, Az); m1.updateCAMM()
   m2.rotate(Ax, Ay, Az); m2.updateCAMM()
   X = [abs(x) < tol for x in (energy.H2C*energy.energy1D(m1,m2,L)-E)/E]
   for i in range(L+1):
-    if X[i]: print '  level', i, 'energy is invariant with respect to rotation'
-    else: print '  level', i, 'energy is NOT invariant with respect to rotation'
+    if X[i]: print('  level', i, 'energy is invariant with respect to rotation')
+    else: print('  level', i, 'energy is NOT invariant with respect to rotation')
 
 #  print '\n8. Coordinate (Dipole moment) rotation.'
 #  t = timeit.Timer('coor.rotate([[1.0,0.1,-10.01]], 1.0, 2.3, -4.52)', 'import coor')
+#
 #  print '  ', N, 'rotations in %.3f seconds.' %min(t.repeat(10,N))
     
 #  print '\n9. Quadrupole moment rotation.'

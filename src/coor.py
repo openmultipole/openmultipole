@@ -4,19 +4,19 @@
 try:
   import numpy
 except:
-  raise ImportError, """Numerical Python (NumPy) is not installed."""
+  raise ImportError("""Numerical Python (NumPy) is not installed.""")
 try:
   import scipy
   from scipy import optimize
 except:
-  raise ImportError, """Scientific Python (SciPy) is not installed."""
+  raise ImportError("""Scientific Python (SciPy) is not installed.""")
 
-from string import join
+from .ioxml import join
 
 
-import fcoor
+from . import fcoor
 
-from __def__ import coordinate2symbol, symbol2coordinate, angs2bohr, bohr2angs, atomicmass
+from .__def__ import coordinate2symbol, symbol2coordinate, angs2bohr, bohr2angs, atomicmass
 
 def Coordinates2Symbols(coor):
   """ Transforms an array of 3D coordinate indexes to symbols. """
