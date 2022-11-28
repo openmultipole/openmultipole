@@ -3,9 +3,9 @@
 /build.log
 /install.log
 /Changelog
-/lib/*.so
-/lib/fcoormodule.c
-/lib/fmultipolesmodule.c
-/lib/ffieldmodule.c
+lib/*.so
+lib/fcoormodule.c
+lib/fmultipolesmodule.c
+lib/ffieldmodule.c
 *.pyc
 .*.swp
