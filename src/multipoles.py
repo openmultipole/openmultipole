@@ -209,7 +209,7 @@ if __name__ == '__main__':
   import timeit
   
   import energy, energymap
-  from Numeric import sum
+  from numpy import sum
 
   print('\nPyMultipoles test script')
   print('Karol Langner, 2004')

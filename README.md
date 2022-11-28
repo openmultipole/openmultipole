@@ -13,6 +13,7 @@ Requirements:
 
 * Python 3
 * NumPy
+* SciPy
 
 The module uses distutils, so the standard procedure of building and
 installing the module can be:
@@ -20,17 +21,17 @@ installing the module can be:
     git clone git@bitbucket.org:mmqc/pymolecule.git
     cd pymolecule
     python setup.py build
-    python setup.py install --prefix=/usr/local/bin
+    sudo python setup.py install --prefix=/usr/local/bin
 
 However, to make it a little easier, there is also a `Makefile` so the
 last two lines can be replaced with:
 
     make build
-    make install
+    sudo make install
 
 The command `make` will list the available targets.
 
 <!--
-vim: spellang=en
+vim: spelllang=en
 -->
 
