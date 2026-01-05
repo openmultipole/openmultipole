@@ -32,6 +32,6 @@ last two lines can be replaced with:
 The command `make` will list the available targets.
 
 <!--
-vim: spelllang=en
+vim: spelllang=en:et:ts=4
 -->
 
