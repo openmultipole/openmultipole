@@ -83,10 +83,10 @@ def plane_axis(coor, i=0):
   axis i (default is X axis, i=0).
   """
   j, k = (i+1)%3, (i+2)%3
-  a, b, c = numpy.linalg.leastsq(
-                        numpy.array(map(lambda p: [p[j], p[k], 1.0], coor)),
-                        coor[:,i] )[0]
-  P = numpy.ones((3,), numpy.float)
+  a, b, c = numpy.linalg.lstsq(
+                        numpy.array([[p[j], p[k], 1.0] for p in coor]),
+                        coor[:,i], rcond=None )[0]
+  P = numpy.ones((3,), float)
   P[i], P[j], P[k] = 1/c, -a/c, -b/c
   return P
  
@@ -97,8 +97,8 @@ def plane(coor):
   that best fits the coordinate set coor. Fitting is done about all three
   internal axes, and the best fit of three is returned.
   """
-  fit = map(lambda i: plane_axis(coor, i), range(3))
-  dev = map(lambda i: numpy.sum(abs(planar(coor, i, fit[i]))), range(3))
+  fit = [plane_axis(coor, i) for i in range(3)]
+  dev = [numpy.sum(abs(planar(coor, i, fit[i]))) for i in range(3)]
   mini = 0
   for i in range(1,3):
     if dev[i] < dev[mini]: mini = i
@@ -113,9 +113,9 @@ def planar(coor, i=2, P=None):
   about the i-th axis is used.
   """
   j, k = (i+1)%3, (i+2)%3
-  if not P: P = plane(coor)
+  if P is None: P = plane(coor)
   a, b, c = -P[j]/P[i], -P[k]/P[i], -1./P[i]
-  T, A = numpy.zeros((3,), numpy.Float), numpy.zeros((3,), numpy.Float)
+  T, A = numpy.zeros((3,), float), numpy.zeros((3,), float)
   T[i] = -c
   A[j] = -numpy.arctan(b)
   A[k] = numpy.arctan(a*numpy.cos(A[j]))

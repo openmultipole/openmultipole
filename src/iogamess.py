@@ -2,11 +2,12 @@ from os.path import exists
 from .__def__ import join
 from copy import deepcopy
 from numpy import array
+import re
+from datetime import datetime
 
 from .coor import CoordinateCount2Symbols, Symbols2CoordinateCount
 from .iopycamm import loadPYCAMM
 from .xml_func import GetTextValue
-
 
 GAMESSPointDelimiter = ';'
 GAMESSGenericProperties = ['filename', 'runtitle', 'symmetry', 'charge', 'multiplicity', 'electrons', 'shells', 'gaussian', 'energy_RHF', 'energy_MP2', 'memory', 'cputime', 'date']
@@ -35,6 +36,48 @@ GAMESSPropertyGrep = {
   'date':         'EXECUTION OF GAMESS TERMINATED NORMALLY',
   'energy_RHF':   'FINAL RHF ENERGY',
   'energy_MP2':   'RESULTS OF MOLLER-PLESSET 2ND ORDER CORRECTION' }
+
+def find_mp2(lines, i):
+    # index of "E(MP2)=" line changed among GAMESS versions, so it is
+    # better to find it
+    for n in range(10):  # max to look ahead
+        if ("E(MP2)=" in lines[i+n]) or ("E(UMP2)=" in lines[i+n]): break
+    return float(lines[i+n].split('=')[1])
+def find_cputime(lines, i):
+    # same problem as with find_mp2, made worse by warnings which may or
+    # may not appear. But this time we must search previous lines.
+    # STEP CPU TIME =     0.00 TOTAL CPU TIME =       1570.5 (     26.2 MIN)
+    for n in range(i, i-15, -1):
+        if 'TOTAL CPU TIME' in lines[n]: break
+    words = lines[n].split()
+    return float( words[9] )
+def parse_date(lines, i):
+    # date format has also changed. This function should support both
+    # variants like these:
+    # EXECUTION OF GAMESS TERMINATED NORMALLY 13:08:46 23-NOV-2026
+    # EXECUTION OF GAMESS TERMINATED NORMALLY Mon May  2 17:54:11 2022
+    # join((lines[i][41:][:10]+' '+lines[i][41:].split()[4]).split(), ' '),
+    patterns = [
+        # Format: 13:08:46 23-NOV-2026
+        (r'\b\d{2}:\d{2}:\d{2}\s+\d{2}-[A-Za-z]{3}-\d{4}\b',
+         '%H:%M:%S %d-%b-%Y'),
+        # Format: Mon May  2 17:54:11 2022
+        (r'\b[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}\b',
+         '%a %b %d %H:%M:%S %Y'),
+    ]
+    line = lines[i]
+    date = None
+    for pattern, date_format in patterns:
+        if match := re.search(pattern, line):
+            try:
+                date = datetime.strptime(match.group(), date_format) 
+            except ValueError:
+                continue
+    if not date:
+        print('GAMESS execution date and time not recognized, using current time.')
+        date = datetime.now()
+    return date.ctime()
+
 GAMESSLines2Property = {
   'runtitle':     lambda lines, i: lines[i+2].strip(),
   'symmetry':     lambda lines, i: lines[i][35:].strip(),
@@ -44,10 +87,11 @@ GAMESSLines2Property = {
   'shells':       lambda lines, i: int(lines[i].split('=')[1]),
   'gaussian':     lambda lines, i: int(lines[i].split('=')[1]),
   'memory':       lambda lines, i: lines[i].split()[0] + ' Words',
-  'date':         lambda lines, i: join((lines[i][41:][:10]+' '+lines[i][41:].split()[4]).split(), ' '),
-  'cputime':      lambda lines, i: float(lines[i-3].split()[9]),
+  'date':         parse_date,
+  'cputime':      find_cputime,
   'energy_RHF':   lambda lines, i: float(lines[i].split()[4]),
-  'energy_MP2':   lambda lines, i: float(lines[i+4].split('=')[1].strip()) }
+  'energy_MP2':   find_mp2,
+  }
 GAMESSProperty2String = {
   'units':        lambda gms: gms.units,
   'atoms':        lambda gms: join([str(n) for n in gms.N], GAMESSPointDelimiter),
@@ -166,11 +210,16 @@ class GAMESS:
         self.coor.append(array(coor))
         self.elements.append(elements)
         self.nuclear.append(nuclear)
-      for prop in GAMESSPropertyGrep.keys():
+      for prop in GAMESSPropertyGrep:
         if line.count(GAMESSPropertyGrep[prop]) > 0:
           if not hasattr(self, prop):
             setattr(self, prop, [])
-          getattr(self, prop).append(GAMESSLines2Property[prop](lines, il))
+          try:
+            getattr(self, prop).append(GAMESSLines2Property[prop](lines, il))
+          except Exception as e:
+            print(f'Problem with property {prop} at this line:')
+            print(line.rstrip())
+            raise
       if self.options.get('contrl',{}).get('runtyp') == 'scfeds':
         if not hasattr(self, 'EDS'):
           setattr(self, 'EDS', {})

@@ -1,5 +1,5 @@
 #!/usr/bin/python
-import ffield
+from . import ffield
 
 '''Submodule for analytical calculation of electric field and electrostatic potential'''
 __author__='''Wiktor 'Nanotekton' Beker'''

@@ -4,11 +4,12 @@
 from os.path import exists, splitext
 
 try:
-  from numpy import float, arctan, array, cos, sum, zeros
+  from numpy import arctan, array, cos, sum, zeros
   Float = float
 except:
   raise ImportError("""Numerical Python (Numeric) is not installed. Some features will not work.""")
 
+from . import fcoor
 from .__def__ import angs2bohr, element2nuclear
 from .ioxyz import loadXYZ, saveXYZ, loadNXYZ, saveNXYZ
 from .iopdb import loadPDB
@@ -43,7 +44,7 @@ class PyMolecule:
       if not hasattr(self, 'N'):
         self.atoms = len(self.elements)
       if not hasattr(self, 'nuclear'):
-        self.nuclear = map(lambda i: element2nuclear.get(self.elements[i], 0.0), range(self.N))
+        self.nuclear = [element2nuclear.get(self.elements[i], 0.0) for i in range(self.N)]
     self.__update__()
   
   def __update__(self):
@@ -106,11 +107,11 @@ class PyMolecule:
       return self.coor
     elif isinstance(selection, list):
       if isinstance(selection[0], int):
-        return array(map(lambda i: self.coor[i], filter(lambda i: i in selection, range(self.N))))
+        return array([self.coor[i] for i in range(self.N) if i in selection])
       if isinstance(selection[0], str):
-        return array(map(lambda i: self.coor[i], filter(lambda i: self.elements[i] in selection, range(self.N))))
+        return array([self.coor[i] for i in range(self.N) if self.elements[i] in selection])
     elif selection == 'heavy':
-      return array(map(lambda i: self.coor[i], filter(lambda i: self.elements[i] != 'H', range(self.N))))
+      return array([self.coor[i] for i in range(self.N) if self.elements[i] != 'H'])
 
   def translate(self, T):
     """
@@ -144,7 +145,7 @@ class PyMolecule:
     about the i-th axis is used. 
     """
     j, k = (i+1)%3, (i+2)%3
-    if not P: P = coor.plane(self.coor)
+    if P is None: P = coor.plane(self.coor)
     a, b, c = -P[j]/P[i], -P[k]/P[i], -1./P[i]
     T, A = zeros((3,), Float), zeros((3,), Float)
     T[i] = -c

@@ -1,4 +1,4 @@
-from numpy import float, array, cos, identity, ones, shape, sin, sum, zeros, int16
+from numpy import array, cos, identity, ones, shape, sin, sum, zeros, int16
 
 from .__def__ import Newton, NCAMMS, atomicmass, hartree2kcal
 from pymolecule import coor

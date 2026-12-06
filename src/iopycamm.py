@@ -1,4 +1,4 @@
-from numpy import array, zeros, float
+from numpy import array, zeros
 Float = float
 
 from .__def__ import NCAMMS
@@ -47,7 +47,7 @@ def loadPYCAMM(mol, filename, asarray=False):
         else:
             mol.CAMM, mol.NCAMM, mol.CAMMmap, mol.Ncenters, mol.coor, mol.elements = [], 0, [], 0, [], []
     if line in _N:
-        Ncenters = int(f.next().strip())
+        Ncenters = int(next(f).strip())
         if asarray:
             mol.Ncenters.append(Ncenters)
             mol.CAMM.append([[]]*Ncenters)
@@ -69,8 +69,8 @@ def loadPYCAMM(mol, filename, asarray=False):
             mol.CAMM = [[]]*mol.Ncenters
             mol.CAMMmap = []
     if line in _coor:
-      blank = f.next()
-      lines = [f.next() for j in range(Ncenters)]
+      blank = next(f)
+      lines = [next(f) for j in range(Ncenters)]
       coor = array([[float(x) for x in l.split()[1:]] for l in lines])
       elements = [l.split()[0] for l in lines]
       if asarray:
@@ -80,11 +80,11 @@ def loadPYCAMM(mol, filename, asarray=False):
         mol.coor = coor
         mol.elements = elements
     if line.strip() and line.split()[0] in _q:
-      NCAMM = max(0, mol.NCAMM)
-      line = f.next()
+      NCAMM = 0 if asarray else max(0, mol.NCAMM)
+      line = next(f)
       if line.strip() == "" or line.strip()[0] == "X":
-        line = f.next()
-      q = array([float(line.split()[1])] + [float(f.next().split()[1]) for j in range(Ncenters-1)])
+        line = next(f)
+      q = array([float(line.split()[1])] + [float(next(f).split()[1]) for j in range(Ncenters-1)])
       if asarray:
         mol.NCAMM.append(NCAMM)
         mol.CAMMmap[Npoints-1].extend([[0,0,0]])
@@ -98,25 +98,25 @@ def loadPYCAMM(mol, filename, asarray=False):
     for i in range(len(MMM)):
       if line.strip().upper() in MMM[i] or "MOMENTS OF RANK %i " %i in line or "MOMENTS OF RANK %i\n" %i in line:
         #print line.strip()
-        NCAMM = max(i, mol.NCAMM)
-        line = f.next()
+        NCAMM = i if asarray else max(i, mol.NCAMM)
+        line = next(f)
         if line.strip() == "":
-            line = f.next()
+            line = next(f)
         x = []
         for n in range(Ncenters):
             x.append([])
         coorcount = []
         while line.strip() != "" and not line.strip() in MMM[i+1] and not "END" in line:
             if line.strip()[0] == "(":
-                coorcount += [map(int,sym[1:-1].split(',')) for sym in line.strip().split()]
+                coorcount += [[int(x) for x in sym[1:-1].split(",")] for sym in line.strip().split()]
             else:
                 coorcount += [Symbols2CoordinateCount(sym) for sym in line.strip().split()]
             for j in range(Ncenters):
-                x[j] += [float(m) for m in f.next().split()[1:]]
-            line = f.next()
+                x[j] += [float(m) for m in next(f).split()[1:]]
+            line = next(f)
         #print len(x[0]),len(x[1]),len(x[2])
         if asarray:
-          mol.NCAMM.append(NCAMM)
+          mol.NCAMM[Npoints-1] = max(mol.NCAMM[Npoints-1], NCAMM)
           mol.CAMMmap[Npoints-1].extend(coorcount)
           for n in range(Ncenters):
             mol.CAMM[Npoints-1][n] = mol.CAMM[Npoints-1][n] + x[n]
@@ -124,9 +124,9 @@ def loadPYCAMM(mol, filename, asarray=False):
           mol.NCAMM = NCAMM
           mol.CAMMmap.extend(coorcount)
           for n in range(Ncenters):
-            mol.CAMM[n] = mol.CAMM[n] + x.tolist()[n]
+            mol.CAMM[n] = mol.CAMM[n] + x[n]
         if line.strip() == "":
-            line = f.next()
+            line = next(f)
   mol.CAMM = array(mol.CAMM)
 #  mol.CAMMmap = array(mol.CAMMmap)
   f.close()

@@ -1,3 +1,7 @@
+- The PyMultipoles object should remember the max. available rank of
+  moments, and the calculations should check it.  Now if one request too
+  high a rank e.g. for energy, the fortran code segfaults and Python too.
+
 Python 2 to 3 fixes:
   - convert data files from latin2 to UTF-8
   - clean up *.bak*

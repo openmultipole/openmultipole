@@ -1,33 +1,33 @@
-# Simple Makefile added by PK 2022/11/21 to ease out testing
+# Simple Makefile to ease installation
 export SHELL := /bin/bash
 
-.phony: help build rebuild install test_install clean
+.PHONY: help dep wheel build install clean
 
 help:
 	@echo "Available make targets:"
-	@echo "build rebuild install test_install clean"
+	@echo "build wheel install clean"
 
-rebuild: clean build
+# Build/install dependencies
+dep:
+	python -m pip install build 
+#
+# Wheel only: the sdist is made by `meson dist` from the last git commit,
+# so it needs committed changes. Use `make build` or `make install` only
+# after committing.
+wheel: dep
+	python -m build --wheel
 
-build:
-	@rm -f build.log
-	@echo "Running: ./setup.py build >& build.log"
-	@python -u setup.py build | while read line; do \
-	  echo $$line; echo $$line >> build.log; \
-	done
+build: dep
+	python -m build --sdist
 
-install:
-	@rm -f install.log
-	@echo "Running: ./setup.py install --prefix /usr/local >& install.log"
-	@python -u setup.py install --prefix /usr/local | while read line; do \
-	  echo $$line; echo $$line >> install.log; \
-	done
-
-test_install:
-	./setup.py install --prefix `pwd`/test_install
+install: build
+	python -m pip install .
 
 clean:
-	rm -f lib/*.so lib/fcoormodule.c lib/fmultipolesmodule.c lib/ffieldmodule.c
-	rm -rf build build.log test_install install.log
+	rm -rf build dist *.egg-info .mesonpy-*
+
+editable:
+	python -m pip install meson-python ninja numpy scipy build patchelf
+	pip install --no-build-isolation -e .
 
 # vim: noet:ts=8:spelllang=en:tw=0:wrap

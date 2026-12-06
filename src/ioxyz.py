@@ -1,14 +1,13 @@
 from .__def__ import angs2bohr, bohr2angs
 
 def loadXYZ(mol, filename):
-  from string import split, atof
   from numpy import array
   lines = open(filename, 'r').readlines()
   mol.N = int(lines[0].strip())
   mol.comments = lines[1].strip()
-  lines = map(split, lines[2:])
-  mol.elements = map(lambda x: x[0], lines)
-  mol.coor = array(map(lambda x: map(atof, x[1:]), lines))*angs2bohr
+  lines = [l.split() for l in lines[2:]]
+  mol.elements = [x[0] for x in lines]
+  mol.coor = array([[float(v) for v in x[1:]] for x in lines])*angs2bohr
   mol.file = filename
   mol.filetype = 'XYZ'
 
@@ -32,15 +31,14 @@ def saveXYZ(mol, filename, f=1.0):
     return -1
   
 def loadNXYZ(mol, filename):
-  from string import split, atof
   from numpy import array
   lines = open(filename, 'r').readlines()
   mol.N = int(lines[0].strip())
   mol.comments = lines[1].strip()
-  lines = map(split, lines[2:])
-  mol.elements = map(lambda x: x[0], lines)
-  mol.nuclear = map(lambda x: x[1], lines)
-  mol.coor = array(map(lambda x: map(atof, x[2:]), lines))*angs2bohr
+  lines = [l.split() for l in lines[2:]]
+  mol.elements = [x[0] for x in lines]
+  mol.nuclear = [x[1] for x in lines]
+  mol.coor = array([[float(v) for v in x[2:]] for x in lines])*angs2bohr
   mol.file = filename
   mol.filetype = 'NXYZ'
 
