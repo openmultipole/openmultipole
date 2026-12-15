@@ -10,3 +10,5 @@ lib/fmultipolesmodule.c
 lib/ffieldmodule.c
 *.pyc
 .*.swp
+README.pdf
+zmiany.txt
