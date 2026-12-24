@@ -1,0 +1,20 @@
+[build-system]
+build-backend = "mesonpy"
+requires = ["meson-python>=0.15", "numpy", "patchelf"]
+
+[project]
+name = "pymolecule"
+dynamic = ["version"]
+description = "Package for working with molecule and molecular charge distribution objects defined by Cumulative Atomic Multipole Moments"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy", "scipy", "biopython"]
+authors = [{ name = "Karol M. Langner" }]
+maintainers = [{ name = "Paweł Kędzierski", email = "pawel.kedzierski@pwr.edu.pl" }]
+
+[project.urls]
+Homepage = "https://camm.pwr.edu.pl/CAMM/"
+Repository = "https://bitbucket.org/mmqc/pymolecule"
+
+[project.scripts]
+pymolecule = "pymolecule.cli:main"

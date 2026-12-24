@@ -1,0 +1,13 @@
+ $contrl scftyp=rhf runtyp=energy ispher=1 $end
+ $system mwords=1 $end
+ $scf dirscf=.t. conv=1d-6 $end
+ $elmom where=COMASS iemom=3 iemint=0
+            iamm=9 cum=.t. ibond=0 $end
+ $basis gbasis=accd $end
+ $DATA
+donor
+C1 1
+O   8.0    0.00000 -2.91600   0.00000
+H   1.0    0.00000 -1.95210   0.00000
+H   1.0    0.00000 -3.16092   0.92502
+ $END

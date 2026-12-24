@@ -1,0 +1,33 @@
+- The PyMultipoles object should remember the max. available rank of
+  moments, and the calculations should check it.  Now if one request too
+  high a rank e.g. for energy, the fortran code segfaults and Python too.
+
+Python 2 to 3 fixes:
+  - convert data files from latin2 to UTF-8
+  - clean up *.bak*
+  - test if it works with hbonds3.0.py
+  - running module tests with submodules as scripts
+    (`if __name__ == '__main__':`) is not supported in Python 3, but there
+    are such tests e.g. in `multipoles.py`. Do they work? If not, what
+    is the package testing pattern in Python 3?
+  - Also, the pymolecule script should have the options handling
+    converted to use argparse, and extended to add all supported
+    formats.
+
+- multipoles.py: implement rotateCAMM in FORTRAN
+- multipoles.py: implement CAMM2AMM, and AMM2MOL in FORTRAN
+- multipoles.py: implement AMM2CAMM
+- merge PyMolecule and PyMultipoles (?)
+- handle GAMESS input and output
+- iogamess: load from not only XMLparent, but file too
+- iogamess: fix loading GAMESS options from XML
+- all: systemize loading and saving format specifications and execution
+- pymolecule: cleanup, expand, and integrate with modules
+- iogamess.py: more cleanup in GAMESS.LoadGAMESS and loadGAMESS
+- iopycamm.py: cleanup the directive system
+- ioxml.py: saveXML - add new line before <molecule> tag
+- ioxml.py: toxml - make indentation recursive (self-calling function)
+- read in both RHF and ex. MP2 moments at once, and make them available
+- survey and adjust memory needs (and check in GAMESS)
+- implement parallel version of CAMM IN GAMESS
+- get rid of INTCOOR table in CAMM->AMM->MMM conversion
