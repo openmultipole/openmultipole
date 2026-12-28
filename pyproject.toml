@@ -3,9 +3,9 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "cammlib"
+name = "openmultipoles"
 version = "0.2.1"
-description = "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities"
+description = "Distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [
@@ -25,10 +25,10 @@ classifiers = [
 test = ["pytest"]
 
 [project.urls]
-Repository = "https://github.com/rgora/cammlib"
+Repository = "https://github.com/openmultipoles/openmultipoles"
 
 [tool.setuptools]
-packages = ["cammlib", "camm_pyscf"]
+packages = ["openmultipoles", "camm_pyscf"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the original CAMM papers."
-title: "cammlib: cumulative atomic multipole moments for PySCF densities"
+title: "openmultipoles: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US"
 version: 0.2.1
 doi: "10.5281/zenodo.25016582"
 date-released: 2026-12-10
 license: Apache-2.0
-repository-code: "https://github.com/rgora/cammlib"
+repository-code: "https://github.com/openmultipoles/openmultipoles"
 authors:
   - family-names: "Góra"
     given-names: "Robert W."

@@ -7,9 +7,9 @@ GAMESS-US prints CAMM for the densities it evaluates properties for, with the in
 n being the highest rank.  read_gamess() returns them as a DistributedMultipoles, so that they can be combined with moments
 calculated with PySCF:
 
-    A = cp.read_gamess('mol1.out')
-    B = cp.read_gamess('mol2.out')
-    E = cp.interaction(A, B, lmax=4)
+    A = om.read_gamess('mol1.out')
+    B = om.read_gamess('mol2.out')
+    E = om.interaction(A, B, lmax=4)
 """
 import re
 import warnings

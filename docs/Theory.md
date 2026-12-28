@@ -1,6 +1,6 @@
 # Theory
 
-This page defines the distributed multipole models implemented in cammlib and the formulas used to
+This page defines the distributed multipole models implemented in openmultipoles and the formulas used to
 compute them, to move them and to evaluate their interactions. Atomic units are used throughout. Numbers in
 square brackets refer to [References](References.md).
 

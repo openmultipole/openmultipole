@@ -1,7 +1,7 @@
 # Changelog
 
 ## Unreleased
-* Renamed: the package `camm_pyscf` is now `cammlib` and the class `DMTP` is `DistributedMultipoles`. The old
+* Renamed (camm-pyscf → openmultipoles): the package `camm_pyscf` is now `openmultipoles` and the class `DMTP` is `DistributedMultipoles`. The old
   names still work (`import camm_pyscf` with a `DeprecationWarning`).
 * `read_gamess`: CAMM from GAMESS-US output files as `DistributedMultipoles` objects. This replaces pymolecule (K. M. Langner, W. Beker,
   P. Kędzierski), whose history is imported; `docs/gamess.md` lists the corresponding functions and the errors

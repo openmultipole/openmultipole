@@ -6,11 +6,11 @@ solvatochromic parameters), together with the molecular structure they belong to
 structure carry the origins and the moments with it, so that a set computed once can be placed at any position
 and orientation (rigid scans, solute-solvent configurations), and two sets can be made to interact:
 
-    A = cp.camm_dmtp(mol_a, dm_a)               # or cabmm(), lmtp(), esp_charges(), read_clmb(), load()
-    B = cp.camm_dmtp(mol_b, dm_b)
-    E = cp.interaction(A, B, lmax=4)            # E[L] ~ R^-(L+1), hartree
+    A = om.camm_dmtp(mol_a, dm_a)               # or cabmm(), lmtp(), esp_charges(), read_clmb(), load()
+    B = om.camm_dmtp(mol_b, dm_b)
+    E = om.interaction(A, B, lmax=4)            # E[L] ~ R^-(L+1), hartree
     for R in np.linspace(6, 12, 13):
-        print(R, cp.interaction(A, B.translated([0, 0, R])).sum())
+        print(R, om.interaction(A, B.translated([0, 0, R])).sum())
 
 For two transition sets (TrCAMM, TrESP: nuclear=False) the interaction is the Coulomb coupling of the two
 transitions.
@@ -315,7 +315,7 @@ def _traceless(M, idx, k):
 def to_clmb(D, traceless=False):
     """Text of a DistributedMultipoles in the coulomb format (structure and origins in bohr)."""
     D = D.with_rank(min(max(D.kmax, 3), 4))
-    lines = [' SLV output file. All units in AU', '', f' --- {D.name or D.kind or "cammlib"} ---', '']
+    lines = [' SLV output file. All units in AU', '', f' --- {D.name or D.kind or "openmultipoles"} ---', '']
     for k in range(D.kmax + 1):
         lines += [f' Distributed {_TITLES[k]}-order property', ' ---------------------------------', '']
         if k == 0:

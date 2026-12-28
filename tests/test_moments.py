@@ -1,22 +1,22 @@
 """CAMM reproduce the molecular multipole moments exactly (up to the highest rank kept)."""
 import numpy as np
-import cammlib as cp
+import openmultipoles as om
 
 
 def test_total_charge_and_dipole(water):
     mol, dm = water
-    M, idx = cp.camm(mol, dm)
+    M, idx = om.camm(mol, dm)
     assert abs(M[:, 0].sum()) < 1e-8                                   # neutral molecule
-    mm = cp.molecular_moments(mol, M, idx, kmax=1)
+    mm = om.molecular_moments(mol, M, idx, kmax=1)
     mu = np.array([mm[(1, 0, 0)], mm[(0, 1, 0)], mm[(0, 0, 1)]])
-    assert np.allclose(mu, cp.dipole_from_dm(mol, dm), atol=1e-10)
+    assert np.allclose(mu, om.dipole_from_dm(mol, dm), atol=1e-10)
 
 
 def test_second_moments_about_arbitrary_origin(water):
     mol, dm = water
-    M, idx = cp.camm(mol, dm)
+    M, idx = om.camm(mol, dm)
     origin = np.array([0.3, -0.7, 1.1])
-    mm = cp.molecular_moments(mol, M, idx, origin=origin, kmax=2)
+    mm = om.molecular_moments(mol, M, idx, origin=origin, kmax=2)
     with mol.with_common_orig(origin):
         rr = mol.intor('int1e_rr').reshape(3, 3, mol.nao, mol.nao)
     r, z = mol.atom_coords() - origin, mol.atom_charges()
@@ -28,20 +28,20 @@ def test_second_moments_about_arbitrary_origin(water):
 
 
 def test_index_conventions():
-    idx = cp.all_indices(4)
+    idx = om.all_indices(4)
     assert len(idx) == 1 + 3 + 6 + 10 + 15
-    assert cp.tensor_component((0, 0, 0)) == 0
-    assert cp.tensor_component((1, 1, 0)) == 1        # xy in the 3x3 tensor
-    assert cp.tensor_component((0, 0, 2)) == 8        # zz
+    assert om.tensor_component((0, 0, 0)) == 0
+    assert om.tensor_component((1, 1, 0)) == 1        # xy in the 3x3 tensor
+    assert om.tensor_component((0, 0, 2)) == 8        # zz
 
 
 def test_former_names():
     """camm_pyscf and DMTP still work for existing scripts."""
     import importlib
     import warnings
-    import cammlib
+    import openmultipoles
     with warnings.catch_warnings():
         warnings.simplefilter('ignore', DeprecationWarning)
         old = importlib.import_module('camm_pyscf')
         from camm_pyscf.dmtp import DMTP
-    assert old is cammlib and DMTP is cammlib.DistributedMultipoles
+    assert old is openmultipoles and DMTP is openmultipoles.DistributedMultipoles
