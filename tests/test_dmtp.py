@@ -132,3 +132,16 @@ def test_clmb_roundtrip(tmp_path, water):
     D.save(g)
     L = cp.DMTP.load(g)
     assert np.array_equal(L.M, D.M) and L.kind == 'CABMM' and L.symbols == D.symbols
+
+
+def test_rotation_above_rank_4():
+    """Moments of a few point charges, rotated as tensors and recomputed from the rotated positions."""
+    rng = np.random.default_rng(1)
+    r, q = rng.normal(size=(5, 3)), rng.normal(size=5)
+    idx = cp.all_indices(9)
+
+    def moments(r):
+        return np.array([[np.sum(q * np.prod(r ** np.array(n), axis=1)) for n in idx]])
+
+    rot = cp.rotation_matrix([1, 2, 3], 0.7)
+    np.testing.assert_allclose(cp.rotate_moments(moments(r), idx, rot), moments(r @ rot.T), rtol=1e-9, atol=1e-9)
