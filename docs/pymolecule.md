@@ -1,48 +1,19 @@
----
-title: "Pymolecule tutorial"
-author: "Paweł Kędzierski"
-colorlinks: true
-urlcolor: blue
-margin-left: 1.5cm
-margin-right: 1.5cm
-margin-top: 1.5cm
-margin-bottom: 2cm
----
+# pymolecule
 
-This is the Python `pymolecule` module originally written by Karol M.
+The Python `pymolecule` module was originally written by Karol M.
 Langner under the supervision of Professor W. A. Sokalski, implementing the
 calculations of molecular electrostatic potentials and fields
 approximated by Cumulative Atomic Multipole Moments series expansion.
-This module was used for several publications listed on the [CAMM
-page](https://camm.pwr.edu.pl/CAMM). The source code is available from
-git repository <https://bitbucket.org/mmqc/pymolecule/>.
+The electric field and potential were added by Wiktor Beker, and the module
+was maintained by Paweł Kędzierski. It was used for several publications listed on the [CAMM
+page](https://camm.pwr.edu.pl/CAMM).
 
-# Installation
-
-Requirements:
-
-* Python 3.9+ (tested with 3.13)
-* Installation requirements: meson-python, ninja, build, patchelf,
-  a Fortran compiler (e.g. `gfortran`) and a C compiler, to build the
-  extensions with `f2py`
-* Runtime requirements: NumPy, SciPy, Biopython
-
-The package is built with [meson-python](https://mesonbuild.com/meson-python/)
-as defined in `pyproject.toml` and `meson.build`, and installs with `pip`.
-
-The least problematic way may be using a separate virtual Python environment.
-Note that this software was not tested on Windows or Mac OS. The following
-examples assume use of Linux and bash shell. On Windows, you may use [Windows
-Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/install).
-
-```sh
-python -m venv ~/py-camm
-source ~/py-camm/bin/activate      
-python -m pip install meson-python ninja build patchelf numpy scipy biopython
-git clone https://bitbucket.org/mmqc/pymolecule
-cd pymolecule
-make install
-```
+It is now a part of this library and reads the CAMM calculated with GAMESS-US.
+Scripts written for the separate `pymolecule` package work without changes if they use
+the interface described below; reading PDB files, fitting planes and the command line were left out.
+The Fortran code was replaced by `camm_pyscf`, so no compiler is needed.
+The previous source code with its history is at
+<https://bitbucket.org/mmqc/pymolecule/>.
 
 # Calculation of CAMM
 
@@ -61,6 +32,10 @@ density. For the MP2 method this is achieved with:
 ```tcl
  $MP2 MP2PRP=.T. $END
 ```
+
+With `CUM=.FALSE.` GAMESS-US prints additive moments, all about one point. They are
+converted to CAMM when read, with a warning. (The separate `pymolecule` package used them as if
+they were CAMM, which gave wrong energies.)
 
 A full input example for water molecule on MP2/aug-cc-pVDZ level, requesting
 geometry optimization followed by calculation of CAMM moments up to rank 5:
@@ -87,14 +62,6 @@ to save the file in Unix format (like Notepad++).
 
 # Library usage
 
-According to the above instruction, the library is installed within the virtual
-environment only. Thus for any of the following code examples to work, this
-environment must be first activated in the current shell session:
-
-```bash
-source ~/py-camm/bin/activate      
-```
-
 The software provides Python libraries (aka modules) and its use requires
 a Python script. To calculate the interaction energy between two molecules
 represented by CAMM distribution, one may use these instructions at minimum,
@@ -111,9 +78,8 @@ print(multipoles.energy(mol1, mol2, L = 3) * 2625.5) # a.u to kJ/mole
 The argument "`L = 3`" defines the truncation of the CAMM expansion;
 `L=0` only evaluates charge-charge interactions, `L=1` adds
 charge-dipole contribution, `L=2` adds dipole-dipole and
-charge-quadrupole contribution and so on. Be careful not to request
-higher L than the highest rank of moments available in GAMESS output
-files or the calculation will crash. The expansion is
+charge-quadrupole contribution and so on. L cannot be higher than the highest rank of
+moments available in the GAMESS output files. The expansion is
 exponent-truncated by default. If you need moment-truncated calculation,
 add the argument "`full=1`" to the call of the function `multipoles.energy`.
 
@@ -126,6 +92,14 @@ import numpy as np
 mol2.rotate(0, 0, np.radians(30), [1, 0, 0])
 # Translate by [3, 2, 1]
 mol2.translate([3, 2, 1])
+```
+
+The coordinates are in bohr. The method `dmtp` gives the moments as a `DMTP` object of
+`camm_pyscf`, which can be combined with moments calculated with PySCF:
+
+```python
+import camm_pyscf as cp
+print(cp.interaction(mol1.dmtp(), mol2.dmtp(), lmax=3)) # resolved by L
 ```
 
 Here is a full script intended for non-programming users, with options and
@@ -189,7 +163,3 @@ calculation of interaction energy in kJ/mole between molecules in
 ```bash
 ./Eint.py -r 4 -u kJ A.out B.out
 ```
-
-<!--
-vim: spelllang=en:et:ts=4
--->

@@ -1,5 +1,3 @@
-from sys import stdin, stdout
-from codecs import getdecoder, getencoder
 from xml.dom.minidom import getDOMImplementation, parse
 from numpy import array
 
@@ -55,7 +53,8 @@ def saveXML(mol, filename):
   """ saveXML(mol, filename)
       Saves the contents of PyMolecule object mol in XML format in filename. """
   mxml = MoleculeXML(source=mol, sourcetype='PyMolecule')
-  open(filename, 'w').write(mxml.toxml())
+  with open(filename, 'w') as f:
+    f.write(mxml.toxml())
   del mxml
 
         
@@ -65,11 +64,6 @@ class MoleculeXML:
     # Initiate the DOM object and document element
     self.dom = getDOMImplementation().createDocument(None, tagname, None)
     self.molecule = self.dom.documentElement
-    # Detect encoding used
-    self.decoder = getdecoder(stdin.encoding)
-    self.encoder = getencoder(stdout.encoding)
-    self.decode = lambda s: self.decoder(s)[0]
-    self.encode = lambda s: self.encoder(s)[0]
     # Choose method to load data
     if sourcetype == "PyMolecule":
       self.LoadObject(source)

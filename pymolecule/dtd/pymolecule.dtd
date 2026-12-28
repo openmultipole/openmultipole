@@ -1,6 +1,0 @@
-<!ELEMENT molecule (name?, atoms, units, atom+)>
-<!ELEMENT name>
-<!ELEMENT atoms>
-<!ELEMENT units>
-<!ELEMENT atom (element, nuclear?, coordinates?, charge?)>
-<!ATTLIST id ID #REQUIRED>

@@ -1,38 +1,25 @@
-#!/usr/bin/python
-from . import ffield
-
 '''Submodule for analytical calculation of electric field and electrostatic potential'''
 __author__='''Wiktor 'Nanotekton' Beker'''
 
-NCAMMS = [1,4,10,20,35,56,84,120,165,220,286,364,455,560,680,816,969]
-              
+from numpy import array
+
+from camm_pyscf.interaction import multipole_energy_pairs
+
+from .multipoles import moments, rank
+
+
 def potential(mol1, point, L=None, full=0):
   '''potential(PyMultipoles_instance,point,L=None,full=0)
-returns electrostatic potential at point 'point' (vector) using CAMMs up to level L'''
-
-  if L == None:
-    L = NCAMMS.index(len(mol1.CAMM[0]))
-  N = NCAMMS[L]
-  return ffield.potential(mol1.coor, point, mol1.CAMMmap[:N], [M[:N] for M in mol1.CAMM],L,full)
+returns electrostatic potential at point 'point' (vector) using CAMMs up to level L
+(full has no effect, because the potential does not depend on the truncation scheme)'''
+  L = rank(mol1) if L is None else L
+  return float(multipole_energy_pairs(*moments(mol1, L), [point], [[1.0]], [(0,0,0)]).sum())
 
 def field(mol1, point, L=None, full=0):
   '''field(PyMultipoles_instance,point,L=None,full=0)
-returns electric field (vector) at point 'point' (vector) using CAMMs up to level L'''
-  if L == None:
-    L = min(NCAMMS.index(len(mol1.CAMM[0])),8)
-  L+=1
-  N = NCAMMS[L]
-  return     ffield.field(mol1.coor, point, mol1.CAMMmap[:N], [M[:N] for M in mol1.CAMM],L,full)
-
-#if __name__=='__main__':
-#  H=m.PyMultipoles('wodor.out','GAMESS')
-#  a=m.PyMultipoles('donor.out','GAMESS')
-#
-#  P=array([[10.0,0.0,0.0],[0.0,10.0,0.0],[0.0,0.0,10.0]])
-#
-#  for p in P:
-#    H.coor[0]=p
-#    pH=m.energy(H,a,4)
-#    print 'pH ok'
-#    pt=potential(a,p,4)
-#    print pH-pt
+returns electric field (vector) at point 'point' (vector) using CAMMs up to level L
+(full has no effect, as for the potential)'''
+  L = rank(mol1) if L is None else L
+  # the energy of a unit dipole d is -d.F
+  axes = [(1,0,0), (0,1,0), (0,0,1)]
+  return -array([multipole_energy_pairs(*moments(mol1, L), [point], [[1.0]], [axis]).sum() for axis in axes])

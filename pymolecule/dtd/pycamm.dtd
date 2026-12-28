@@ -1,7 +1,0 @@
-<!ELEMENT molecule (name?, atoms, units, CAMMmap, atom+)>
-<!ELEMENT name>
-<!ELEMENT atoms>
-<!ELEMENT units>
-<!ELEMENT CAMMmap>
-<!ELEMENT atom (element, nuclear?, coor, charge?, CAMM)>
-<!ATTLIST id ID #REQUIRED>

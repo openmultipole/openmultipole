@@ -1,160 +1,68 @@
-from numpy import array, cos, identity, ones, shape, sin, sum, zeros, int16
+"""Cumulative atomic multipole moments (CAMM) of a molecule and the interaction energies between them."""
+from numpy import array, einsum, zeros
 
-from .__def__ import Newton, NCAMMS, atomicmass, hartree2kcal
-from pymolecule import coor
-from pymolecule import PyMolecule
+from camm_pyscf import DMTP
+from camm_pyscf.interaction import multipole_energy_pairs
+
+from . import PyMolecule, coor
+from .__def__ import NCAMMS, hartree2kcal
 from .ioxml import loadXML, saveXML
 from .iogamess import loadGAMESS
 from .iopycamm import loadPYCAMM, savePYCAMM
 
-from . import fcoor
-from . import fmultipoles
 
+def rank(mol):
+  """ Highest rank of the moments of mol. """
+  return NCAMMS.index(len(mol.CAMM[0]))
 
-T0 = zeros((3,), float)
-I = identity(3, float)
+def moments(mol, L):
+  """ Coordinates, moments up to rank L and their exponents, as used by camm_pyscf. """
+  if L > rank(mol):
+    raise ValueError('rank %i requested, but the moments go up to rank %i' %(L, rank(mol)))
+  N = NCAMMS[L]
+  return mol.coor, array(mol.CAMM, float)[:,:N], [tuple(k) for k in mol.CAMMmap[:N]]
 
-
-def rotateCAMM(CAMM, MAP, angle, axis=2):
+def energy4D(mol1, mol2, L=None, full=0):
   """
-  Rotates CAMM indexed by the coordinate exponents in MAP by angle around axis.
-  """  
-  H = zeros(shape(CAMM), float)
-  N = len(H)
-  axis1 = (axis+1) % 3
-  axis2 = (axis1+1) % 3
-  for n in range(len(CAMM)):
-    k = MAP[n][axis1]
-    l = MAP[n][axis2]
-    m = MAP[n][axis]
-    for kk in range(k+1):
-      kd = k-kk
-      wspk = Newton[k][kk]
-      for ll in range(l+1):
-        ld = l-ll
-        wsp = wspk*Newton[l][ll]
-        kl = kd+ll
-        if (kl != 0):
-          wsp = wsp * (sin(-angle)**kl)
-        kl = ld+kk
-        if (kl != 0):
-          wsp = wsp * (cos(angle)**kl)
-        order = [0, 0, 0]
-        order[axis1] = kk + ll
-        order[axis2] = k+l-kk-ll
-        order[axis] = m
-        nn = MAP.index(order)
-#        print k,l,m, order, nn, wsp
-        H[n] = H[n] + wsp*CAMM[nn]
-        wspk = -wspk
-  return H
+  Interaction energy (hartree) for all pairs of centers and of ranks: E[i,j,l1,l2].
+    L is the highest rank used (default: all moments available for both molecules).
+  The expansion is truncated by the exponent (l1+l2 <= L), or by the moments
+  (l1 <= L, l2 <= L) if full is not zero.
+  """
+  if L is None:
+    L = min(rank(mol1), rank(mol2))
+  return multipole_energy_pairs(*moments(mol1, L), *moments(mol2, L), lmax=2*L if full else L)
 
-def CAMM2AMM(mol, center=None):
-  CAMM = mol.CAMM
-  MAP = mol.CAMMmap
-  N = mol.N
-  NM = len(MAP)
-  if center == None:
-    center = coor.COM(mol.coor, mol.nuclear)
-  AMM = zeros(CAMM.shape, float)
-  INTCOOR = - ones((NM,NM,NM),dtype=int16)
-  for i in range(NM):
-    INTCOOR [MAP[i][0]] [MAP[i][1]] [MAP[i][2]] = i
-  for j in range(NM):
-    Mx = MAP[j][0]
-    My = MAP[j][1]
-    Mz = MAP[j][2]
-    for i in range(N):
-      r = mol.coor[i] - center
-      AMM[i,j] = CAMM[i,j]
-      for k in range(Mx+1):
-        for l in range(My+1):
-          for m in range(Mz+1):
-            if not (k==Mx and l==My and m==Mz):
-              f = Newton[Mx][k]*Newton[My][l]*Newton[Mz][m]
-              M = mol.CAMM[i,INTCOOR[k][l][m]]
-              xyz = (r[0]**(Mx-k))*(r[1]**(My-l))*(r[2]**(Mz-m))
-              AMM[i,j] += f*M*xyz
-  return center, AMM
-
-def AMM2CAMM(mol, center=None):
-  AMM = mol.AMM
-  MAP = mol.CAMMmap
-  N = mol.N
-  NM = len(MAP)
-  if center == None:
-    SM = sum([mol.coor[i]*atomicmass[int(mol.nuclear[i])] for i in range(N)])
-    S0 = sum([atomicmass[int(mol.nuclear[i])] for i in range(N)])
-    center = SM/S0
-  CAMM = zeros(AMM.shape, float)
-  INTCOOR = - ones((NM,NM,NM),dtype=int16)
-  for i in range(NM):
-    INTCOOR [MAP[i][0]] [MAP[i][1]] [MAP[i][2]] = i
-  for j in range(NM):
-    Mx = MAP[j][0]
-    My = MAP[j][1]
-    Mz = MAP[j][2]
-    for i in range(N):
-      r = mol.coor[i] - center
-      CAMM[i,j] = AMM[i,j]
-      for k in range(Mx+1):
-        for l in range(My+1):
-          for m in range(Mz+1):
-            if not (k==Mx and l==My and m==Mz):
-              f = Newton[Mx][k]*Newton[My][l]*Newton[Mz][m]
-              M = mol.CAMM[i,INTCOOR[k][l][m]]
-              xyz = (r[0]**(Mx-k))*(r[1]**(My-l))*(r[2]**(Mz-m))
-              CAMM[i,j] -= f*M*xyz
-  return center, CAMM
-
-def AMM2MMM(mol):
-  N = mol.N
-  NM = len(mol.CAMMmap)
-  NEW = []
-  for i in range(NM):
-    NEW.append(sum(mol.AMM[:,i]))
-  MMM = array(NEW)
-  return MMM
-              
-def energy(mol1, mol2, L=None, full=0):
-  if L == None:
-    L = min(NCAMMS.index(len(mol1.CAMM[0])), NCAMMS.index(len(mol2.CAMM[0])))
-  N = NCAMMS[L]
-  return fmultipoles.energy(mol1.coor, mol2.coor, mol1.CAMMmap[:N], [M[:N] for M in mol1.CAMM], [M[:N] for M in mol2.CAMM], L, full)
-  
-def energy1D(mol1, mol2, L=None, full=0):
-  if L == None:
-    L = min(NCAMMS.index(len(mol1.CAMM[0])), NCAMMS.index(len(mol2.CAMM[0])))
-  N = NCAMMS[L]
-  return fmultipoles.energy1d(mol1.coor, mol2.coor, mol1.CAMMmap[:N], [M[:N] for M in mol1.CAMM], [M[:N] for M in mol2.CAMM], L, full)
+def energy3D(mol1, mol2, L=None, full=0):
+  """ Interaction energy for all pairs of centers and levels: E[i,j,l1+l2]. """
+  E = energy4D(mol1, mol2, L, full)
+  N = E.shape[2]
+  levels = zeros(E.shape[:2] + (2*N-1 if full else N,), float)
+  for l1 in range(N):
+    for l2 in range(N if full else N-l1):
+      levels[:,:,l1+l2] += E[:,:,l1,l2]
+  return levels
 
 def energy2D(mol1, mol2, L=None, full=0):
-  if L == None:
-    L = min(NCAMMS.index(len(mol1.CAMM[0])), NCAMMS.index(len(mol2.CAMM[0])))
-  N = NCAMMS[L]
-  return fmultipoles.energy2d(mol1.coor, mol2.coor, mol1.CAMMmap[:N], [M[:N] for M in mol1.CAMM], [M[:N] for M in mol2.CAMM], L, full)
+  """ Interaction energy between the moments of ranks l1 and l2: E[l1,l2]. """
+  return einsum('ijkl->kl', energy4D(mol1, mol2, L, full))
 
-def energy3D(mol1, mol2, L=None):
-  if L == None:
-    L = min(NCAMMS.index(len(mol1.CAMM[0])), NCAMMS.index(len(mol2.CAMM[0])))
-  N = NCAMMS[L]
-  return fmultipoles.energy3d(mol1.coor, mol2.coor, mol1.CAMMmap[:N], [M[:N] for M in mol1.CAMM], [M[:N] for M in mol2.CAMM], L)
+def energy1D(mol1, mol2, L=None, full=0):
+  """ Interaction energy for each level l1+l2. There are 2L+1 levels if full is not zero, otherwise L+1. """
+  return energy3D(mol1, mol2, L, full).sum(axis=(0,1))
 
-def energy4D(mol1, mol2, L=None):
-  if L == None:
-    L = min(NCAMMS.index(len(mol1.CAMM[0])), NCAMMS.index(len(mol2.CAMM[0])))
-  N = NCAMMS[L]
-  return fmultipoles.energy4d(mol1.coor, mol2.coor, mol1.CAMMmap[:N], [M[:N] for M in mol1.CAMM], [M[:N] for M in mol2.CAMM], L)
+def energy(mol1, mol2, L=None, full=0):
+  """ Total interaction energy. """
+  return float(energy4D(mol1, mol2, L, full).sum())
 
 def energymap(mol1, mol2, func, Ts, L):
+  """ Results of func(mol1, mol2, L), such as energy1D, with mol1 translated by each vector in Ts: E[level,i]. """
   E = zeros((L+1,len(Ts)), float)
+  start = mol1.coor
   for i in range(len(Ts)):
-    T = Ts[i]
-    mol1.translate(T)
-    e = func(mol1,mol2, L)
-    for j in range(L+1):
-      E[j][i] = e[j]
-    mol1.translate(-T)
+    mol1.coor = start + Ts[i]
+    E[:,i] = func(mol1, mol2, L)
+  mol1.coor = start
   return E
 
 class PyMultipoles(PyMolecule):
@@ -180,110 +88,30 @@ class PyMultipoles(PyMolecule):
     if hasattr(self, 'MMM'):
       self.createMMM()
 
+  def dmtp(self):
+    """ The moments as a DMTP object of camm_pyscf. """
+    return DMTP(self.coor, self.CAMM, self.CAMMmap, symbols=self.elements, name=getattr(self, 'name', ''), kind='CAMM')
+
   def rotate(self, Ax, Ay, Az, P=[0.0,0.0,0.0]):
-    A = fcoor.rotation(Ax,Ay,Az)
-    P = array(P)
-    self.translate(-P)
-    self.coor = fcoor.rotate(self.coor, A)
-    for i in range(self.N):
-      self.CAMM[i] = rotateCAMM(self.CAMM[i], self.CAMMmap, angle=Ax, axis=0)
-      self.CAMM[i] = rotateCAMM(self.CAMM[i], self.CAMMmap, angle=Ay, axis=1)
-      self.CAMM[i] = rotateCAMM(self.CAMM[i], self.CAMMmap, angle=Az, axis=2)
-    self.translate(P)
+    """ Rotates the coordinates and moments by the angles Ax, Ay and Az (radians) around the axes x, y and z, about point P. """
+    rot = coor.rotation(Ax, Ay, Az).T
+    new = self.dmtp().rotated(rot, P)
+    self.coor, self.CAMM = new.origins, new.M
     self.__update__()
   
   def createCAMM(self, P=None):
-    self.center, self.CAMM = AMM2CAMM(self, P)
+    """ Cumulative moments from the additive ones (AMM), which are about the point P (default: center of mass). """
+    self.center = coor.COM(self.coor, self.nuclear) if P is None else array(P, float)
+    additive = DMTP([self.center]*self.N, self.AMM, self.CAMMmap)
+    self.CAMM = additive.recentered(self.coor).M
 
   def createAMM(self, P=None):
-    self.center, self.AMM = CAMM2AMM(self, P)
+    """ Additive atomic moments, all about the point P (default: center of mass). """
+    self.center = coor.COM(self.coor, self.nuclear) if P is None else array(P, float)
+    self.AMM = self.dmtp().recentered([self.center]*self.N).M
   
   def createMMM(self, P=None):
-    if (not hasattr(self, 'AMM')) or (P and sum(P/self.center - 1.0) > 0.000001):
+    """ Moments of the whole molecule about the point P (default: that of the additive moments, or the center of mass). """
+    if P is not None or not hasattr(self, 'AMM'):
       self.createAMM(P)
-    self.MMM = AMM2MMM(self)
-
-              
-if __name__ == '__main__':
-  import time
-  import timeit
-  
-  import energy, energymap
-  from numpy import sum
-
-  print('\nPyMultipoles test script')
-  print('Karol Langner, 2004')
-  print('----------------------------\n')
-
-  print('loading test molecules from PYCAMM files...')
-  m1 = camm({'PYCAMM':'_chrom.out.short'})
-  m2 = camm({'PYCAMM':'_strands.A.U.out.short'})
-
-  N, tol = 10, 1.0E-09
-
-#  print energy.energymax(m1,m2,3,10)
-
-  L = 9
-  E = energy.H2C*energy.energy1D(m1, m2, L)
-  for i in range(L+1): print('Level %i energy: %.3f' %(i, sum(E[:i+1])))
- 
-  print('\nEnergy calculation benchmark')
-  for l in range(L+1):
-    t = time.time()
-    for i in range(N): energy.energy(m1, m2, l)
-    print('  %i evaluations of %i level energy in %.3f seconds.' %(N, l, time.time()-t))
-  print('\nEnergy1D calculation benchmark')
-#  for l in range(L+1):
-#    t = time.time()
-#    for i in range(N): energy.energy1D(m1, m2, l)
-#    print '  %i evaluations of %i level energy in %.3f seconds.' %(N, l, time.time()-t)
-#  print '\nEnergy2D calculation benchmark'
-#  for l in range(L+1):
-#    t = time.time()
-#    for i in range(N): energy.energy2D(m1, m2, l)
-#    print '  %i evaluations of %i level energy in %.3f seconds.' %(N, l, time.time()-t)
-
-  print('\nTesting invariance with respect to translation')
-  T = array([5.0, 5.0, 5.0])
-  m1.translate(T); m2.translate(T)
-  X = [abs(x) < tol for x in (energy.H2C*energy.energy1D(m1,m2,L)-E)/E]
-  for i in range(L+1):
-    if X[i]: print('  level', i, 'energy is invariant with respect to translation')
-    else: print('  level', i, 'energy is NOT invariant with respect to translation')
-
-  print('\nTesting invariance with respect to rotation')
-  Ax, Ay, Az = Numeric.pi/3.0, Numeric.pi/3.0, Numeric.pi/3.0
-  m1.rotate(Ax, Ay, Az); m1.updateCAMM()
-  m2.rotate(Ax, Ay, Az); m2.updateCAMM()
-  X = [abs(x) < tol for x in (energy.H2C*energy.energy1D(m1,m2,L)-E)/E]
-  for i in range(L+1):
-    if X[i]: print('  level', i, 'energy is invariant with respect to rotation')
-    else: print('  level', i, 'energy is NOT invariant with respect to rotation')
-
-#  print '\n8. Coordinate (Dipole moment) rotation.'
-#  t = timeit.Timer('coor.rotate([[1.0,0.1,-10.01]], 1.0, 2.3, -4.52)', 'import coor')
-#
-#  print '  ', N, 'rotations in %.3f seconds.' %min(t.repeat(10,N))
-    
-#  print '\n9. Quadrupole moment rotation.'
-#  quad0 = '[[1.0,0.1,-10.01],[2.2,-0.2,18.18],[1.2,-0.4,0.003]]'
-#  t = timeit.Timer('quad.rotate(['+quad0+'], fcoor.rotation(1.0, 2.3, -4.52))', 'import quad, fcoor')
-#  print '  ', N, 'rotations in %.3f seconds.' %min(t.repeat(10,N))
-
-#  print '\n10. Octupole moment rotation.'
-#  quad1 = '[[1.2,-0.2,-0.01],[2.1,-3.2,8.18],[.2,-1.4,0.03]]'
-#  quad2 = '[[1.03,0.21,-7.01],[2.1,-0.24,1.184],[11.2,-0.2,1.0]]'
-#  octup0 = '['+quad0+','+quad1+','+quad2+']'
-#  t = timeit.Timer('octup.rotate(['+octup0+'], fcoor.rotation(1.0, 2.3, -4.52))', 'import octup, fcoor')
-#  print '  ', N, 'rotations in %.3f seconds.' %min(t.repeat(10,N))
-  
-#  print '\n11. Hexadecapole moment rotation.'
-#  hexdec0 = '['+octup0+','+octup0+','+octup0+']'
-#  t = timeit.Timer('hexdec.rotate(['+hexdec0+'], fcoor.rotation(1.0, 2.3, -4.52))', 'import hexdec, fcoor')
-#  print '  ', N, 'rotations in %.3f seconds.' %min(t.repeat(10,N))
-  
-#  print '\n12. Energy4 map generation.'
-#  Ts = [Numeric.array([i*1.0, -i*2.0, i/10.]) for i in range(N)]
-#  t = time.time()
-#  E = energymap.energymap(m1, m2, energy.energy3, Ts)
-#  print '   map with', N, 'points generated in %.3f seconds.' %(time.time()-t)
+    self.MMM = self.AMM.sum(axis=0)

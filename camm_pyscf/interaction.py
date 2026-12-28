@@ -99,7 +99,7 @@ def multipole_energy_pairs(coords_a, MA, idx_a, coords_b, MB, idx_b, lmax=None):
     MB = np.asarray(MB) / [factorial3(m) for m in idx_b]
     E = np.zeros(disp.shape[:2] + (rank_a.max() + 1, rank_b.max() + 1))
     for a, n in enumerate(idx_a):
-        for k in range(min(rank_b.max(), lmax - rank_a[a]) + 1):
+        for k in sorted({k for k in rank_b if k <= lmax - rank_a[a]}):
             cols = np.flatnonzero(rank_b == k)
             T = np.array([dval[n[0] + idx_b[b][0], n[1] + idx_b[b][1], n[2] + idx_b[b][2]] for b in cols])
             E[:, :, rank_a[a], k] += MA[:, a, None] * np.einsum('bij,jb->ij', T, MB[:, cols])

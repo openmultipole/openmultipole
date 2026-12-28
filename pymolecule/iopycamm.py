@@ -6,7 +6,7 @@ from .coor import Symbols2CoordinateCount, CoordinateCount2Symbols
 
 # Directives for PYCAMM format
 CAMMtitle = ['ADDITIVE ATOMIC MULTIPOLES', 'CUMULATIVE ATOMIC MULTIPOLES']
-_N = ['#N', 'NUMBER OF CENTERS']
+_N = ['#N', 'NUMBER OF CENTERS', '#NUMBER OF CENTERS']
 _name = ['#NAMES','#ELEMENTS']
 _coor = ['#COORDINATES', 'COORDINATES']
 _q = ['#CHARGES', 'CHARGES']
@@ -39,11 +39,12 @@ def loadPYCAMM(mol, filename, asarray=False):
   f = open(filename, 'r')
   if asarray:
     mol.CAMM, mol.NCAMM, mol.CAMMmap, mol.Ncenters, mol.coor, mol.elements = [], [], [], [], [], []
+    mol.titles = []
   for line in f:
     line = line.strip().upper()
     if line in CAMMtitle:
         if asarray:
-            pass #mol.CAMM, mol.NCAMM, mol.CAMMmap, mol.Ncenters, mol.coor, mol.elements = [], [], [], [], [], []
+            mol.titles.append(line)
         else:
             mol.CAMM, mol.NCAMM, mol.CAMMmap, mol.Ncenters, mol.coor, mol.elements = [], 0, [], 0, [], []
     if line in _N:
@@ -113,7 +114,7 @@ def loadPYCAMM(mol, filename, asarray=False):
                 coorcount += [Symbols2CoordinateCount(sym) for sym in line.strip().split()]
             for j in range(Ncenters):
                 x[j] += [float(m) for m in next(f).split()[1:]]
-            line = next(f)
+            line = next(f, '')
         #print len(x[0]),len(x[1]),len(x[2])
         if asarray:
           mol.NCAMM[Npoints-1] = max(mol.NCAMM[Npoints-1], NCAMM)
@@ -126,7 +127,7 @@ def loadPYCAMM(mol, filename, asarray=False):
           for n in range(Ncenters):
             mol.CAMM[n] = mol.CAMM[n] + x[n]
         if line.strip() == "":
-            line = next(f)
+            line = next(f, '')
   mol.CAMM = array(mol.CAMM)
 #  mol.CAMMmap = array(mol.CAMMmap)
   f.close()
@@ -141,7 +142,7 @@ def savePYCAMM(mol,filename):
     f.write('%2s%14.6e%14.6e%14.6e\n' %data)
   f.write('#CHARGES\n')
   for i in range(mol.N):
-    f.write('%2s%14.6e\n' %(mol.elements[i], mol.q[i]))
+    f.write('%2s%14.6e\n' %(mol.elements[i], mol.CAMM[i][0]))
   for i in range(1,NCAMMS.index(len(mol.CAMMmap))+1):
     f.write(MMM[i][0]+'\n')
     CAMMrange = range(NCAMMS[i-1], NCAMMS[i])

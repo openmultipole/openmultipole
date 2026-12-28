@@ -18,6 +18,7 @@ electrostatic interaction energy.
   traceless moments and relativistic densities.
 - [Molecular multipoles and CAMM](https://rgora.github.io/camm_nb/) — an interactive tutorial and [editable notebook](https://github.com/rgora/camm_nb/blob/main/Molecular_multipoles_and_CAMM.ipynb) comparing
   the one-centre expansion, CAMM and Stone DMA with the electrostatic potential of water computed in PySCF.
+- [pymolecule](docs/pymolecule.md): using CAMM calculated with GAMESS-US.
 - [References](docs/References.md): citation of the software and of the method papers.
 
 ## Features

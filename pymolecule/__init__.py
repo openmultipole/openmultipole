@@ -3,16 +3,11 @@
 
 from os.path import exists, splitext
 
-try:
-  from numpy import arctan, array, cos, sum, zeros
-  Float = float
-except:
-  raise ImportError("""Numerical Python (Numeric) is not installed. Some features will not work.""")
+from numpy import array
 
-from . import fcoor
-from .__def__ import angs2bohr, element2nuclear
+from . import coor
+from .__def__ import element2nuclear
 from .ioxyz import loadXYZ, saveXYZ, loadNXYZ, saveNXYZ
-from .iopdb import loadPDB
 from .ioxml import loadXML, saveXML
 from .iogamess import loadGAMESS
 
@@ -35,16 +30,16 @@ class PyMolecule:
     if not hasattr(self, '__type__'):
       self.__type__ = 'PyMolecule'
     if not hasattr(self, 'loadmap'):
-      self.loadmap = {'XYZ':loadXYZ, 'NXYZ':loadNXYZ, 'PDB':loadPDB, 'XML':loadXML, 'GAMESS':loadGAMESS}
+      self.loadmap = {'XYZ':loadXYZ, 'NXYZ':loadNXYZ, 'XML':loadXML, 'GAMESS':loadGAMESS}
     if not hasattr(self, 'savemap'):
       self.savemap = {'XYZ':saveXYZ, 'NXYZ':saveNXYZ, 'XML':saveXML}
     if filename:
       self.load(filename, filetype)
     if hasattr(self, 'elements'):
       if not hasattr(self, 'N'):
-        self.atoms = len(self.elements)
+        self.N = len(self.elements)
       if not hasattr(self, 'nuclear'):
-        self.nuclear = [element2nuclear.get(self.elements[i], 0.0) for i in range(self.N)]
+        self.nuclear = [element2nuclear.get(self.elements[i].capitalize(), 0.0) for i in range(self.N)]
     self.__update__()
   
   def __update__(self):
@@ -124,64 +119,11 @@ class PyMolecule:
   
   def rotate(self, Ax=0.0, Ay=0.0, Az=0.0, P=[0.0,0.0,0.0]):
     """
-    Syntax: rself.otate(Ax, Ay, Az)
+    Syntax: self.rotate(Ax, Ay, Az)
       Rotate the molecule's coordinates by the angles Ax, Ay, and/or Az around
     the x, y, and z axes, respectively, with the origin at point P.
-     Use coor.rotate durectly for greater speed.
+     Use coor.rotate directly for greater speed.
     """
-    A = fcoor.rotation(Ax, Ay, Az)
     P = array(P)
-    self.translate(-P)
-    self.coor = fcoor.rotate(self.coor, A)
-    self.translate(P)
+    self.coor = coor.rotate(self.coor - P, Ax, Ay, Az) + P
     self.__update__()
-  
-  def planar(self, i=2, P=None):
-    """
-    Syntax: self.planar(coor, i=2, P=None)
-      Translates and rotates the molecule's coordinates around (0,0,0) so that
-    it lays in the plane defined by the parameters P, according to the plane equation
-    P[0]*x+P[1]*y+P[2]*z+1=0, if given; if not, the best plane fit to the coordinates
-    about the i-th axis is used. 
-    """
-    j, k = (i+1)%3, (i+2)%3
-    if P is None: P = coor.plane(self.coor)
-    a, b, c = -P[j]/P[i], -P[k]/P[i], -1./P[i]
-    T, A = zeros((3,), Float), zeros((3,), Float)
-    T[i] = -c
-    A[j] = -arctan(b)
-    A[k] = arctan(a*cos(A[j]))
-    self.translate(T)
-    self.rotate(A[0], A[1], A[2])
-        
-if __name__ == '__main__':
-  import timeit
-  
-  N = 1000
-  
-  print('\nPyMolecule test script')
-  print('--------------------------------')
-  testfile = 'molecules/uracyl.xyz'
-  print('Loading test molecule from %s...' %testfile)
-  m = PyMolecule(filename=testfile, filetype='XYZ')
-  
-  print('1. Coordinate translation.')
-  t = timeit.Timer('coor.translate([[1.0,0.1,-10.01],[2.2,-0.2,18.18]], [0.001,0.002,0.003])', 'import coor')
-  print(N, 'translations in %.4f seconds.\n' %min(t.repeat(10,N)))
-
-  print('2. Coordinate rotation.')
-  t = timeit.Timer('coor.rotate([[1.0,0.1,-10.01],[2.2,-0.2,18.18]], 1.0, 2.3, -4.52)', 'import coor')
-  print(N, ' rotations in %.3f seconds.\n' %min(t.repeat(10,N)))
-  
-  print('3. RMS calculation.')
-  t = timeit.Timer('fcoor.rms([[1.0,1.0,1.0]],[[2.0,2.0,2.0]])', 'import fcoor')
-  print(N, ' calculations in %.3f seconds.\n' %min(t.repeat(10,N)))
-  
-  print('4. Coordinate alignment.')
-  T, Ax, Ay, Az, RMS = coor.align(m1.subset('heavy'), m2.subset('heavy'))
-  print(' Final RMS of heavy atoms (should be zero): %.2f' %RMS)
-  print(' Final RMS of all atoms: %.2f\n' %fcoor.rms(m1.coor, coor.translate(coor.rotate(m2.coor, Ax, Ay, Az), T)))
-  
-  print('5. Fitting a plane to coordinates.')
-  print('  Initial sum of z coordinates:', sum(m3.coor[:,2]))
-  print('  Sum after fitting and transformation:', sum(coor.planar(m3.coor, 2)[:,2]))

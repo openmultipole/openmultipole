@@ -1,26 +1,15 @@
 # PyMolecule module
 # Karol Langner, 2005
 
-try:
-  import numpy
-except:
-  raise ImportError("""Numerical Python (NumPy) is not installed.""")
-try:
-  import scipy
-  from scipy import optimize
-except:
-  raise ImportError("""Scientific Python (SciPy) is not installed.""")
+import numpy
 
-from .ioxml import join
+from camm_pyscf import kabsch
 
-
-from . import fcoor
-
-from .__def__ import coordinate2symbol, symbol2coordinate, angs2bohr, bohr2angs, atomicmass
+from .__def__ import join, coordinate2symbol, symbol2coordinate, angs2bohr, bohr2angs, atomicmass
 
 def Coordinates2Symbols(coor):
   """ Transforms an array of 3D coordinate indexes to symbols. """
-  return reduce(lambda s,i: s+coordinate2symbol[i], coor, '')
+  return join([coordinate2symbol[i] for i in coor], '')
   
 def Symbols2Coordinates(sym):
   """ Transforms an array of 3D coordinate symbols to indexes. """
@@ -43,23 +32,56 @@ def translate(coor, T):
   """
   return coor + T
 
+def rotation(Ax, Ay, Az):
+  """
+  Syntax: rotation(Ax, Ay, Az)
+    Returns the matrix A of the rotation by the angles Ax, Ay, and Az (in radians)
+  around the x, y, and z axes, in this order. Coordinates in rows are rotated by coor.dot(A).
+  """
+  (sx, sy, sz), (cx, cy, cz) = numpy.sin([Ax, Ay, Az]), numpy.cos([Ax, Ay, Az])
+  return numpy.array([[cy*cz,            cy*sz,            -sy],
+                      [sx*sy*cz - cx*sz, sx*sy*sz + cx*cz, sx*cy],
+                      [cx*sy*cz + sx*sz, cx*sy*sz - sx*cz, cx*cy]])
+
+def angles(A):
+  """
+  Syntax: angles(A)
+    Returns the angles Ax, Ay, Az for which rotation(Ax, Ay, Az) gives the matrix A.
+  """
+  cy = numpy.hypot(A[0,0], A[0,1])
+  if cy < 1e-9:   # Ax and Az turn around the same axis
+    return numpy.arctan2(-A[2,1], A[1,1]), numpy.arctan2(-A[0,2], cy), 0.0
+  return numpy.arctan2(A[1,2], A[2,2]), numpy.arctan2(-A[0,2], cy), numpy.arctan2(A[0,1], A[0,0])
+
 def rotate(coor, Ax, Ay, Az):
   """
   Syntax: rotate(coor, Ax, Ay, Az)
     Returns the coordinates coor rotated by the angles Ax, Ay, and Az around the
   x, y, and z axes, respectively. Note the angles should be given in radians.
   """
-  return fcoor.rotate(coor, fcoor.rotation(Ax, Ay, Az))
+  return numpy.dot(coor, rotation(Ax, Ay, Az))
 
 def center(coor):
   """
   Syntax: center(coor)
     Returns the geometric center of the coordiantes set coor.
   """
-  return numpy.sum(coor)/len(coor)
+  return numpy.mean(coor, axis=0)
 
 def COM(coor, nuclear):
-  return numpy.sum([coor[i]*atomicmass[int(nuclear[i])] for i in range(len(coor))]) / numpy.sum([atomicmass[int(nuclear[i])] for i in range(len(coor))])
+  """
+  Syntax: COM(coor, nuclear)
+    Returns the center of mass of the coordinates coor of atoms with the given
+  nuclear charges, using the masses of the most common isotopes.
+  """
+  return numpy.average(coor, axis=0, weights=[atomicmass[int(n)] for n in nuclear])
+
+def rms(coor1, coor2):
+  """
+  Syntax: rms(coor1, coor2)
+    Returns the root mean square distance between corresponding points.
+  """
+  return numpy.sqrt(numpy.mean(numpy.sum((numpy.asarray(coor2) - coor1)**2, axis=1)))
 
 def align(coor1, coor2):
   """
@@ -67,56 +89,8 @@ def align(coor1, coor2):
     Aligns two sets of  coordinates, which are assumed to have the same
   amount of coordinates and order. The actual transformations are done on
   the second set: a rotation and subsequent translation.
-    Returns the RMS of the two final coordinate sets, the alignment rotation
-  and the alignment translation, in the order: Ax, Ay, Az, T, RMS.
+    Returns the alignment rotation and translation, and the RMS of the two
+  final coordinate sets, in the order: Ax, Ay, Az, T, RMS.
   """
-  fit = optimize.fmin_powell(
-                                  lambda X: fcoor.rms(coor1, translate(rotate(coor2, X[0], X[1], X[2]), X[3:])),
-                                  (0.0,0.0,0.0, 0.0,0.0,0.0) )
-  return fit[0], fit[1], fit[2], fit[3:], fcoor.rms(coor1, translate( rotate(coor2, fit[0],fit[1],fit[2]), fit[3:]))
-
-def plane_axis(coor, i=0):
-  """
-  Syntax: def plane_axis(coor, i=0):
-    Returns the parameters of the plane equation A*x+B*y+Cz+1=0
-  that best fits the coordinate set coor. Fitting is done about the internal
-  axis i (default is X axis, i=0).
-  """
-  j, k = (i+1)%3, (i+2)%3
-  a, b, c = numpy.linalg.lstsq(
-                        numpy.array([[p[j], p[k], 1.0] for p in coor]),
-                        coor[:,i], rcond=None )[0]
-  P = numpy.ones((3,), float)
-  P[i], P[j], P[k] = 1/c, -a/c, -b/c
-  return P
- 
-def plane(coor):
-  """
-  Syntax: plane(coor)
-    Returns the parameters of the plane equation A*x+B*x+Cz+1=0
-  that best fits the coordinate set coor. Fitting is done about all three
-  internal axes, and the best fit of three is returned.
-  """
-  fit = [plane_axis(coor, i) for i in range(3)]
-  dev = [numpy.sum(abs(planar(coor, i, fit[i]))) for i in range(3)]
-  mini = 0
-  for i in range(1,3):
-    if dev[i] < dev[mini]: mini = i
-  return fit[mini]
-  
-def planar(coor, i=2, P=None):
-  """
-  Syntax: self.planar(coor, i=2, P=None)
-    Translates and rotates the molecule's coordinates around (0,0,0) so that
-  it lays in the plane defined by the parameters P, according to the plane equation
-  P[0]*x+P[1]*y+P[2]*z+1=0, if given; if not, the best plane fit to the coordinates
-  about the i-th axis is used.
-  """
-  j, k = (i+1)%3, (i+2)%3
-  if P is None: P = plane(coor)
-  a, b, c = -P[j]/P[i], -P[k]/P[i], -1./P[i]
-  T, A = numpy.zeros((3,), float), numpy.zeros((3,), float)
-  T[i] = -c
-  A[j] = -numpy.arctan(b)
-  A[k] = numpy.arctan(a*numpy.cos(A[j]))
-  return rotate(translate(coor, T), A[0], A[1], A[2])
+  rot, T, RMS = kabsch(coor2, coor1)
+  return angles(rot.T) + (T, RMS)

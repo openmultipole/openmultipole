@@ -1,24 +1,24 @@
-"""Baseline tests of pymolecule as imported, run before any porting.
+"""pymolecule: reading GAMESS-US moments and the interface of the original scripts.
 
-The multipole energies are checked against camm_pyscf, which implements the same expansion independently.
-Known defects are strict xfails: fixing one makes its test fail until the marker is removed.
-
-Run from the repository root, with pymolecule built and installed: python -m pytest pymolecule/tests
+Energies are checked against multipole_energy(), whose tensors are derived independently with sympy, and against
+values obtained with the original Fortran code.
 """
-import subprocess
-import sys
 from pathlib import Path
 
 import numpy as np
 import pytest
+from pyscf import gto, scf
 
+import camm_pyscf as cp
 from camm_pyscf.interaction import multipole_energy, multipole_potential
-from pymolecule import PyMolecule, coor, fcoor, field, multipoles
+from pymolecule import PyMolecule, coor, field, multipoles
 
-DATA = Path(__file__).parents[1] / 'molecules'
+DATA = Path(__file__).parent / 'gamess'
 SHIFT = np.array([0.0, 0.0, 8.0])                # bohr, separates the two water molecules
 POINT = np.array([1.0, 2.0, 9.0])
 NCOMP = [1, 4, 10, 20, 35, 56, 84, 120, 165, 220]
+# the water outputs were made with CUM=.FALSE.
+pytestmark = pytest.mark.filterwarnings('ignore:.*additive moments')
 ANGLES = (0.3, -0.7, 1.1)
 MASSES = np.array([15.99491, 1.007825, 1.007825])
 
@@ -49,7 +49,7 @@ def reference(a, b, rank, lmax=None):
 
 
 # ------------------------------------------------------------------------------------------------ input
-@pytest.mark.parametrize('name, natoms', [('akceptor.out', 3), ('donor.out', 3), ('uracyl-camm.out', 12)])
+@pytest.mark.parametrize('name, natoms', [('akceptor.out', 3), ('donor.out', 3), ('uracyl-camm.out', 12), ('uracyl-camm.b1.out', 24)])
 def test_gamess_moments(name, natoms):
     mol = load(name)
     assert mol.N == natoms
@@ -60,6 +60,50 @@ def test_gamess_moments(name, natoms):
 
 def test_gamess_coordinates_are_in_bohr(acceptor):
     assert np.linalg.norm(acceptor.coor[1] - acceptor.coor[0]) == pytest.approx(0.957 / 0.529177, abs=0.01)
+
+
+@pytest.mark.parametrize('name', ['akceptor.out', 'donor.out'])
+def test_gamess_moments_equal_pyscf(name):
+    """HF/aug-cc-pVDZ CAMM of the two programs; the additive moments in the output have to be converted."""
+    with pytest.warns(UserWarning, match='additive moments'):
+        mol = load(name)
+    pm = gto.M(atom=[(int(z), tuple(r)) for z, r in zip(mol.nuclear, mol.coor)], unit='B', basis='aug-cc-pvdz',
+               verbose=0)
+    ref = cp.camm_dmtp(pm, scf.RHF(pm).run(conv_tol=1e-11).make_rdm1(), kmax=4)
+    for n in ref.idx:
+        np.testing.assert_allclose(mol.dmtp().component(n), ref.component(n), atol=3e-5)
+
+
+def test_gamess_bond_centres():
+    """With IBOND=1 the moments are at the atoms and bond midpoints; both sets give the same molecule."""
+    atoms, bonds = load('uracyl-camm.out'), load('uracyl-camm.b1.out')
+    assert bonds.elements[12:] == ['X'] * 12
+    for mol in (atoms, bonds):
+        mol.createMMM(np.zeros(3))
+    np.testing.assert_allclose(bonds.MMM[:10], atoms.MMM[:10], atol=2e-3)
+
+
+def test_gamess_without_moments():
+    with pytest.raises(ValueError, match='no CAMM found'):
+        load('h2o2-eds.out')
+
+
+def test_loading_keeps_earlier_molecules():
+    mol = load('uracyl-camm.out')
+    load('akceptor.out')
+    assert np.shape(mol.GAMESS.CAMM[-1]) == (12, 220)
+
+
+def test_gamess_optimization(tmp_path):
+    """The last geometry is taken, for any number of them."""
+    lines = (DATA / 'uracyl-camm.out').read_text().splitlines(keepends=True)
+    start = next(i for i, line in enumerate(lines) if line.split()[:3] == ['ATOM', 'ATOMIC', 'COORDINATES'])
+    path = tmp_path / 'opt.out'
+    path.write_text(''.join(lines[:start] + 9 * lines[start:start + 15] + lines[start:]))
+    mol = load(path)
+    assert mol.GAMESS.points >= 10
+    assert mol.units == 'atomic'
+    np.testing.assert_array_equal(mol.coor, load('uracyl-camm.out').coor)
 
 
 def test_gamess_eds_terms():
@@ -94,35 +138,32 @@ def test_energy_truncated_by_moments(acceptor, donor, rank):
     assert multipoles.energy2D(acceptor, donor, rank, full=1).sum() == pytest.approx(ref, rel=1e-9)
 
 
-@pytest.mark.xfail(strict=True, reason='energy2D sets the limit of the l2 loop from l2 itself')
 def test_energy2d_truncated_by_exponent(acceptor, donor):
     ref = reference(acceptor, donor, 4, lmax=4).sum()
     assert multipoles.energy2D(acceptor, donor, 4).sum() == pytest.approx(ref, rel=1e-9)
 
 
-@pytest.mark.xfail(strict=True, reason='factorial tables stop at 16, but full=1 at rank 9 needs 18')
 def test_energy_truncated_by_moments_rank_9(acceptor, donor):
-    assert np.isfinite(multipoles.energy(acceptor, donor, 9, full=1))
+    e = multipoles.energy2D(acceptor, donor, 9, full=1)
+    np.testing.assert_allclose(e[:5, :5], multipoles.energy2D(acceptor, donor, 4, full=1), rtol=1e-9)
+    assert np.isfinite(e).all()
 
 
-@pytest.mark.xfail(strict=True, reason='orders above the rank are written past the end of the result')
-def test_energy1d_truncated_by_moments():
-    # in a subprocess, because the original corrupts memory
-    code = (f'import sys; sys.path.insert(0, {str(Path(__file__).parent)!r}); import test_pymolecule as t\n'
-            'a, b = t.load("akceptor.out"), t.load("donor.out"); b.translate(t.SHIFT)\n'
-            'm = t.multipoles\n'
-            'assert abs(m.energy1D(a, b, 2, 1).sum() - m.energy(a, b, 2, 1)) < 1e-12')
-    subprocess.run([sys.executable, '-c', code], check=True, capture_output=True)
+def test_energy1d_truncated_by_moments(acceptor, donor):
+    ref = reference(acceptor, donor, 2)
+    np.testing.assert_allclose(multipoles.energy1D(acceptor, donor, 2, full=1), ref, rtol=1e-9)
 
 
-@pytest.mark.xfail(strict=True, reason='asking for a rank above the available moments crashes Python')
-def test_energy_rank_too_high():
-    code = (f'import sys; sys.path.insert(0, {str(Path(__file__).parent)!r}); import test_pymolecule as t\n'
-            'a, b = t.load("akceptor.out"), t.load("donor.out"); b.translate(t.SHIFT)\n'
-            'try:\n    t.multipoles.energy(a, b, 12)\n'
-            'except (ValueError, IndexError):\n    sys.exit(0)\n'
-            'sys.exit(1)')
-    subprocess.run([sys.executable, '-c', code], check=True, capture_output=True)
+def test_energy_of_original_code():
+    a, b = load('uracyl-camm.out'), load('uracyl-camm.out')
+    b.translate([0, 0, 12])
+    assert multipoles.energy(a, b, 4) == pytest.approx(0.012054334474677, rel=1e-10)
+    assert multipoles.energy(a, b) == pytest.approx(0.011501912964272, rel=1e-10)
+
+
+def test_energy_rank_too_high(acceptor, donor):
+    with pytest.raises(ValueError, match='rank 12'):
+        multipoles.energy(acceptor, donor, 12)
 
 
 # ---------------------------------------------------------------------------------- potential and field
@@ -152,37 +193,42 @@ def test_energy_invariant_to_rigid_motion(acceptor, donor):
 def test_dipoles_rotate_with_coordinates(acceptor):
     dipoles = np.array(acceptor.CAMM)[:, 1:4]
     acceptor.rotate(*ANGLES)
-    np.testing.assert_allclose(np.array(acceptor.CAMM)[:, 1:4], dipoles @ fcoor.rotation(*ANGLES), atol=1e-12)
+    np.testing.assert_allclose(np.array(acceptor.CAMM)[:, 1:4], dipoles @ coor.rotation(*ANGLES), atol=1e-12)
 
 
-@pytest.mark.xfail(strict=True, reason='COM sums over all axes and returns a single number')
 def test_centre_of_mass(acceptor):
     np.testing.assert_allclose(coor.COM(acceptor.coor, acceptor.nuclear), MASSES @ acceptor.coor / MASSES.sum())
 
 
-@pytest.mark.xfail(strict=True, raises=ValueError, reason='"center == None" fails for an array')
-def test_additive_moments_about_given_origin(acceptor):
-    acceptor.createAMM(np.zeros(3))
+def test_molecular_moments_of_gamess():
+    """The dipole and quadrupole printed by GAMESS-US (debye, buckingham; traceless, about the centre of mass)."""
+    mol = load('akceptor.out')
+    mol.createMMM()
+    x, y, z, xx, xy, yy, xz, yz, zz = [mol.MMM[mol.CAMMmap.index([s.count(c) for c in 'xyz'])]
+                                       for s in 'x y z xx xy yy xz yz zz'.split()]
+    np.testing.assert_allclose(np.array([x, y, z]) * 2.541746, [0, 1.041260, -1.697837], atol=2e-5)
+    q = [xx - (yy + zz) / 2, yy - (xx + zz) / 2, zz - (xx + yy) / 2, 1.5 * xy, 1.5 * xz, 1.5 * yz]
+    np.testing.assert_allclose(np.array(q) * 1.345034, [2.561659, -1.796560, -0.765099, 0, 0, -1.013948], atol=3e-5)
 
 
-@pytest.mark.xfail(strict=True, reason='AMM2CAMM reads the old CAMMs instead of the ones it is building')
-def test_cumulative_from_additive(acceptor):
-    acceptor.createAMM()
+@pytest.mark.parametrize('origin', [None, np.zeros(3), [1.0, -2.0, 0.5]])
+def test_additive_moments_and_back(acceptor, origin):
     expected = np.array(acceptor.CAMM)
+    acceptor.createAMM(origin)
     acceptor.CAMM = np.zeros_like(expected)
-    acceptor.createCAMM()
+    acceptor.createCAMM(origin)
     np.testing.assert_allclose(acceptor.CAMM, expected, atol=1e-8)
 
 
-# ------------------------------------------------------------------------------------- other defects
-@pytest.mark.xfail(strict=True, raises=AttributeError, reason='needs the attribute q, which loading does not set')
 def test_pycamm_round_trip(acceptor, tmp_path):
     path = str(tmp_path / 'water.pycamm')
     acceptor.save(path, 'PYCAMM')
-    np.testing.assert_allclose(multipoles.PyMultipoles(path, 'PYCAMM').CAMM, acceptor.CAMM, atol=1e-6)
+    copy = multipoles.PyMultipoles(path, 'PYCAMM')
+    np.testing.assert_allclose(copy.CAMM, acceptor.CAMM, rtol=1e-6)
+    assert copy.CAMMmap == acceptor.CAMMmap
+    assert (copy.N, copy.nuclear) == (3, acceptor.nuclear)
 
 
-@pytest.mark.xfail(strict=True, raises=NameError, reason='reduce is not imported in Python 3')
 def test_coordinates_to_symbols():
     assert coor.Coordinates2Symbols([0, 1, 1]) == 'XYY'
 
@@ -198,3 +244,9 @@ def test_xyz_round_trip(tmp_path):
 def test_align_recovers_rigid_motion():
     ref = PyMolecule(str(DATA / 'uracyl.xyz'), 'XYZ').coor
     assert coor.align(ref, coor.rotate(ref, 0.1, 0.2, 0.1) + 0.3)[-1] < 1e-6
+
+
+def test_angles_give_the_rotation():
+    for a in (ANGLES, (0.4, np.pi / 2, 0.0), (0.4, -np.pi / 2, 0.3)):
+        A = coor.rotation(*a)
+        np.testing.assert_allclose(coor.rotation(*coor.angles(A)), A, atol=1e-8)

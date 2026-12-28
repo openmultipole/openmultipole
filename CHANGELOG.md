@@ -1,6 +1,18 @@
 # Changelog
 
 ## Unreleased
+* `pymolecule` (K. M. Langner, W. Beker, P. Kędzierski) is now a part of the library: it reads CAMM from GAMESS-US
+  output files, gives them as `DMTP` objects and keeps the interface of the original scripts. The Fortran code is
+  replaced by the functions of `camm_pyscf`. The PDB reader, the fitting of planes and the command line are left out.
+  Corrected with respect to the original:
+  * additive moments (`CUM=.FALSE.`) were used as if they were cumulative; they are now converted;
+  * `energy2D` in the default truncation, `energy1D` with `full=1`, and all energies with `full=1` above rank 8;
+  * the centre of mass, and therefore the additive and molecular moments about it; `createCAMM`; given origins;
+  * output files with more than six geometries, which could not be read;
+  * output files with moments at bond midpoints (`IBOND=1`), and saving and loading PYCAMM files;
+  * asking for a higher rank than available is an error instead of a crash.
+* `multipole_energy_pairs`: interaction energy resolved by pairs of sites and by the ranks of both moments.
+* `rotate_moments` (and the rigid transformations of `DMTP`) work above rank 4.
 * Documentation: `docs/Theory.md` (definitions and formulas of all models) and `docs/References.md`.
 
 ## 0.2.1 (2026-12-10)
