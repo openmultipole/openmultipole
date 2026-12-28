@@ -1,4 +1,4 @@
-"""Other distributed multipole models from a density matrix: CAMM as a DMTP object, CABMM and LMTP.
+"""Other distributed multipole models from a density matrix: CAMM as a DistributedMultipoles object, CABMM and LMTP.
 
 All moments are computed in one step about the point to which they belong (as camm() does for atoms): the
 moment integrals are evaluated with the origin at that point and contracted with the part of the density
@@ -20,7 +20,7 @@ from pyscf import lo
 from pyscf.data import radii
 
 from .moments import KMAX, all_indices, tensor_component, moment_integrals, camm
-from .dmtp import DMTP
+from .dmtp import DistributedMultipoles
 
 
 def _structure(mol):
@@ -28,9 +28,9 @@ def _structure(mol):
 
 
 def camm_dmtp(mol, dm, kmax=KMAX, nuclear=True, name=''):
-    """CAMM (or TrCAMM with nuclear=False and a transition density) as a DMTP object."""
+    """CAMM (or TrCAMM with nuclear=False and a transition density) as a DistributedMultipoles object."""
     M, idx = camm(mol, dm, kmax=kmax, nuclear=nuclear)
-    return DMTP(mol.atom_coords(), M, idx, name=name, kind='CAMM' if nuclear else 'TrCAMM', **_structure(mol))
+    return DistributedMultipoles(mol.atom_coords(), M, idx, name=name, kind='CAMM' if nuclear else 'TrCAMM', **_structure(mol))
 
 
 def _contract(dm, ints, idx, mask):
@@ -56,7 +56,7 @@ def cabmm(mol, dm, bonds=None, kmax=KMAX, nuclear=True, name=''):
     bonds : list of atom pairs (0-based); default find_bonds(mol)
     kmax, nuclear : as in camm()
 
-    Returns a DMTP with the atoms first (in the order of mol) and then the bond midpoints (in the order of bonds).
+    Returns a DistributedMultipoles with the atoms first (in the order of mol) and then the bond midpoints (in the order of bonds).
     """
     dm = 0.5 * (dm + dm.T)
     bonds = find_bonds(mol) if bonds is None else [tuple(sorted(b)) for b in bonds]
@@ -85,7 +85,7 @@ def cabmm(mol, dm, bonds=None, kmax=KMAX, nuclear=True, name=''):
     M = np.array(M)
     if nuclear:
         M[:mol.natm, 0] += mol.atom_charges()
-    D = DMTP(origins, M, idx, name=name, kind='CABMM' if nuclear else 'TrCABMM', **_structure(mol))
+    D = DistributedMultipoles(origins, M, idx, name=name, kind='CABMM' if nuclear else 'TrCABMM', **_structure(mol))
     D.info['bonds'] = bonds
     return D
 
@@ -114,11 +114,11 @@ def lmtp(mf, method='boys', kmax=KMAX, orbitals=None, name=''):
     method : 'boys', 'pm' (Pipek-Mezey) or 'er' (Edmiston-Ruedenberg)
     orbitals : optional list of (C, occupation) with already localized orbitals (columns of C)
 
-    Returns a DMTP with the nuclear charges at the atoms (first natm sites) and the moments of the localized
+    Returns a DistributedMultipoles with the nuclear charges at the atoms (first natm sites) and the moments of the localized
     orbital densities about their centroids; info['centroids_of'] gives the orbital behind each site.
     """
     # TODO: for very large systems (~1e4 atoms) use method B here: one set of moment integrals about a common
-    #       origin, additive orbital moments, then translation to the centroids (DMTP.recentered).  At present
+    #       origin, additive orbital moments, then translation to the centroids (DistributedMultipoles.recentered).  At present
     #       full integral matrices are computed for every centroid, i.e. the cost grows as n_occ * n_AO^2.
     mol = mf.mol
     sets = localized_orbitals(mf, method) if orbitals is None else orbitals
@@ -136,7 +136,7 @@ def lmtp(mf, method='boys', kmax=KMAX, orbitals=None, name=''):
             M.append(_contract(dm, moment_integrals(mol, centroid, kmax), idx, 1.0))
             origins.append(centroid)
             labels.append(('orbital', s, i))
-    D = DMTP(origins, M, idx, name=name, kind='LMTP', **_structure(mol))
+    D = DistributedMultipoles(origins, M, idx, name=name, kind='LMTP', **_structure(mol))
     D.info['sites'] = labels
     D.info['localization'] = method if orbitals is None else 'user'
     return D

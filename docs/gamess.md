@@ -1,10 +1,10 @@
 # CAMM from GAMESS-US
 
-`read_gamess` reads the moments from an output file of GAMESS-US and returns a `DMTP`, which can be used in the same
+`read_gamess` reads the moments from an output file of GAMESS-US and returns a `DistributedMultipoles`, which can be used in the same
 way as the moments calculated with PySCF:
 
 ```python
-import camm_pyscf as cp
+import cammlib as cp
 
 A = cp.read_gamess('mol1.out')
 B = cp.read_gamess('mol2.out')

@@ -1,7 +1,7 @@
 """Multipole energies converge to the exact electrostatic energy at long range."""
 import numpy as np
 from pyscf import gto, dft
-import camm_pyscf as cp
+import cammlib as cp
 from conftest import WATER
 
 
@@ -47,7 +47,7 @@ def test_energy_pairs():
 
 def test_field_is_minus_gradient_of_potential():
     rng = np.random.default_rng(3)
-    A = cp.DMTP(rng.normal(size=(3, 3)), rng.normal(size=(3, 20)))
+    A = cp.DistributedMultipoles(rng.normal(size=(3, 3)), rng.normal(size=(3, 20)))
     points, h = np.array([[1.0, 2.0, 9.0], [-7.0, 0.5, 3.0]]), 1e-3
     for lmax in (None, 1):
         F = A.field(points, lmax)

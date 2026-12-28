@@ -7,7 +7,7 @@ Run:  python 03_excited_state.py
 """
 import numpy as np
 from pyscf import gto, dft, tdscf
-import camm_pyscf as cp
+import cammlib as cp
 
 HK = 627.509474
 h2co = gto.M(atom='C 0 0 0; O 0 0 1.205; H 0 0.94 -0.59; H 0 -0.94 -0.59', basis='def2-svp', verbose=0)

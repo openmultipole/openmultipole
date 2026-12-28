@@ -1,7 +1,7 @@
-"""DMTP objects: rigid transformations, CABMM, LMTP, ESP/TrESP, interactions and the coulomb file format."""
+"""DistributedMultipoles objects: rigid transformations, CABMM, LMTP, ESP/TrESP, interactions and the coulomb file format."""
 import numpy as np
 from pyscf import gto, dft, scf, tdscf
-import camm_pyscf as cp
+import cammlib as cp
 from conftest import WATER
 
 
@@ -130,7 +130,7 @@ def test_clmb_roundtrip(tmp_path, water):
     assert np.allclose(T.potential(P).sum(axis=0), D.potential(P).sum(axis=0), atol=1e-6)
     g = tmp_path / 'w.npz'
     D.save(g)
-    L = cp.DMTP.load(g)
+    L = cp.DistributedMultipoles.load(g)
     assert np.array_equal(L.M, D.M) and L.kind == 'CABMM' and L.symbols == D.symbols
 
 

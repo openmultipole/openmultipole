@@ -1,4 +1,4 @@
-"""Rigid scans with distributed multipole objects (DMTP).
+"""Rigid scans with distributed multipole objects (DistributedMultipoles).
 
 1. Water dimer: electrostatic energy along the O...O distance from CAMM, CABMM, LMTP and ESP charges,
    compared with the exact electrostatic energy of the two monomer densities (rigid translation keeps the
@@ -6,12 +6,12 @@
 2. Two ethylenes: Coulomb coupling of the pi->pi* transitions from TrCAMM and TrESP while one molecule is
    rotated about the stacking axis (cos-like dependence on the angle between the transition dipoles).
 
-The monomer calculations are done once; every point of the scans only moves the DMTP objects.
+The monomer calculations are done once; every point of the scans only moves the DistributedMultipoles objects.
 Run:  python 05_rigid_scan.py
 """
 import numpy as np
 from pyscf import gto, dft, tdscf
-import camm_pyscf as cp
+import cammlib as cp
 
 # ------------------------------------------------------------------------------------------- 1. water dimer
 donor = gto.M(atom='O -1.551 -0.115 0; H -1.934 0.763 0; H -0.600 0.041 0', basis='def2-tzvp', verbose=0)

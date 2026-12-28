@@ -1,6 +1,6 @@
 """CAMM reproduce the molecular multipole moments exactly (up to the highest rank kept)."""
 import numpy as np
-import camm_pyscf as cp
+import cammlib as cp
 
 
 def test_total_charge_and_dipole(water):
@@ -33,3 +33,15 @@ def test_index_conventions():
     assert cp.tensor_component((0, 0, 0)) == 0
     assert cp.tensor_component((1, 1, 0)) == 1        # xy in the 3x3 tensor
     assert cp.tensor_component((0, 0, 2)) == 8        # zz
+
+
+def test_former_names():
+    """camm_pyscf and DMTP still work for existing scripts."""
+    import importlib
+    import warnings
+    import cammlib
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', DeprecationWarning)
+        old = importlib.import_module('camm_pyscf')
+        from camm_pyscf.dmtp import DMTP
+    assert old is cammlib and DMTP is cammlib.DistributedMultipoles

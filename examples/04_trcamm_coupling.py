@@ -5,7 +5,7 @@ Run:  python 04_trcamm_coupling.py
 """
 import numpy as np
 from pyscf import gto, dft, tdscf
-import camm_pyscf as cp
+import cammlib as cp
 
 ethylene = 'C 0 0 0.667; C 0 0 -0.667; H 0 0.923 1.238; H 0 -0.923 1.238; H 0 0.923 -1.238; H 0 -0.923 -1.238'
 

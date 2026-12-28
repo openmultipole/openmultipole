@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from pyscf import gto, scf
 
-import camm_pyscf as cp
+import cammlib as cp
 
 DATA = Path(__file__).parent / 'gamess'
 

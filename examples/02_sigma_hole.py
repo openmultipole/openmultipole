@@ -9,7 +9,7 @@ Run:  python 02_sigma_hole.py      (a few minutes)
 """
 import numpy as np
 from pyscf import gto, dft
-import camm_pyscf as cp
+import cammlib as cp
 
 HK = 627.509474
 geometry = '''C 0.000 0.000 0.000; I 0.000 0.000 2.150

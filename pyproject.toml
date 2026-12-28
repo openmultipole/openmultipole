@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "camm-pyscf"
+name = "cammlib"
 version = "0.2.1"
 description = "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities"
 readme = "README.md"
@@ -28,7 +28,7 @@ test = ["pytest"]
 Repository = "https://github.com/rgora/cammlib"
 
 [tool.setuptools]
-packages = ["camm_pyscf"]
+packages = ["cammlib", "camm_pyscf"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,6 +1,6 @@
 """Distributed multipoles as objects: rigid transformations, interaction energies, potentials and file I/O.
 
-A DMTP object holds a set of Cartesian moments M[site, component] expanded about the points `origins` (CAMM,
+A DistributedMultipoles object holds a set of Cartesian moments M[site, component] expanded about the points `origins` (CAMM,
 CABMM, LMTP, ESP charges, their transition counterparts, or any other distributed property such as
 solvatochromic parameters), together with the molecular structure they belong to.  Rigid transformations of the
 structure carry the origins and the moments with it, so that a set computed once can be placed at any position
@@ -31,7 +31,7 @@ HARTREE2KCAL = 627.5094740631
 HARTREE2CM = 219474.6313632
 
 
-class DMTP:
+class DistributedMultipoles:
     """Distributed multipoles: a set of Cartesian moments about several points.
 
     Parameters
@@ -68,12 +68,12 @@ class DMTP:
         return max(sum(n) for n in self.idx)
 
     def copy(self):
-        new = DMTP(self.origins, self.M, self.idx, self.structure, self.symbols, self.name, self.kind)
+        new = DistributedMultipoles(self.origins, self.M, self.idx, self.structure, self.symbols, self.name, self.kind)
         new.info = dict(self.info)
         return new
 
     def __repr__(self):
-        return (f'DMTP({self.kind or "moments"}: {self.nsites} sites, rank <= {self.kmax}, '
+        return (f'DistributedMultipoles({self.kind or "moments"}: {self.nsites} sites, rank <= {self.kmax}, '
                 f'{len(self.structure)} atoms{", " + self.name if self.name else ""})')
 
     def component(self, n):
@@ -85,7 +85,7 @@ class DMTP:
         """Copy with the moments truncated or zero-padded to ranks 0..kmax."""
         idx = all_indices(kmax)
         M = np.column_stack([self.component(n) for n in idx])
-        new = DMTP(self.origins, M, idx, self.structure, self.symbols, self.name, self.kind)
+        new = DistributedMultipoles(self.origins, M, idx, self.structure, self.symbols, self.name, self.kind)
         new.info = dict(self.info)
         return new
 
@@ -93,7 +93,7 @@ class DMTP:
         """Union of two sets (e.g. several solvent molecules forming one environment)."""
         k = max(self.kmax, other.kmax)
         a, b = self.with_rank(k), other.with_rank(k)
-        return DMTP(np.vstack([a.origins, b.origins]), np.vstack([a.M, b.M]), a.idx,
+        return DistributedMultipoles(np.vstack([a.origins, b.origins]), np.vstack([a.M, b.M]), a.idx,
                     np.vstack([a.structure, b.structure]), a.symbols + b.symbols,
                     ' + '.join(s for s in (self.name, other.name) if s), self.kind if self.kind == other.kind else '')
 
@@ -120,9 +120,9 @@ class DMTP:
         return new
 
     def molecular_moments(self, origin=(0.0, 0.0, 0.0)):
-        """Total moments of the set about one point, as a one-site DMTP (exact up to kmax)."""
+        """Total moments of the set about one point, as a one-site DistributedMultipoles (exact up to kmax)."""
         one = self.recentered(np.repeat(np.reshape(origin, (1, 3)), self.nsites, axis=0))
-        return DMTP(np.reshape(origin, (1, 3)), one.M.sum(axis=0)[None], self.idx, self.structure, self.symbols,
+        return DistributedMultipoles(np.reshape(origin, (1, 3)), one.M.sum(axis=0)[None], self.idx, self.structure, self.symbols,
                     self.name, 'MMM')
 
     # ------------------------------------------------------------------------------- rigid transformations
@@ -192,9 +192,14 @@ class DMTP:
         return read_clmb(filename, name, kind)
 
 
+DMTP = DistributedMultipoles                # former name, kept for existing scripts
+
+
 # --------------------------------------------------------------------------------------- module functions
+
+
 def interaction(A, B, lmax=None, exclude=None):
-    """Interaction energy of two DMTP sets, resolved by total rank (see DMTP.interaction)."""
+    """Interaction energy of two DistributedMultipoles sets, resolved by total rank (see DistributedMultipoles.interaction)."""
     return A.interaction(B, lmax=lmax, exclude=exclude)
 
 
@@ -308,9 +313,9 @@ def _traceless(M, idx, k):
 
 
 def to_clmb(D, traceless=False):
-    """Text of a DMTP in the coulomb format (structure and origins in bohr)."""
+    """Text of a DistributedMultipoles in the coulomb format (structure and origins in bohr)."""
     D = D.with_rank(min(max(D.kmax, 3), 4))
-    lines = [' SLV output file. All units in AU', '', f' --- {D.name or D.kind or "camm-pyscf"} ---', '']
+    lines = [' SLV output file. All units in AU', '', f' --- {D.name or D.kind or "cammlib"} ---', '']
     for k in range(D.kmax + 1):
         lines += [f' Distributed {_TITLES[k]}-order property', ' ---------------------------------', '']
         if k == 0:
@@ -413,7 +418,7 @@ def read_clmb(filename, name=None, kind=''):
                    else structure)
     if structure is None:
         structure, symbols = origins, None
-    D = DMTP(origins, M, idx, structure, symbols,
+    D = DistributedMultipoles(origins, M, idx, structure, symbols,
              name if name is not None else next((l.strip(' -') for l in text if l.strip().startswith('---')
                                                  and l.strip().endswith('---')), ''), kind)
     D.info['traceless_input'] = traceless

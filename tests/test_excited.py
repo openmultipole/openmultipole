@@ -2,7 +2,7 @@
 import numpy as np
 import pytest
 from pyscf import gto, dft, tdscf
-import camm_pyscf as cp
+import cammlib as cp
 
 MOL = gto.M(atom='C 0 0 0; O 0 0 1.205; H 0 0.94 -0.59; H 0 -0.94 -0.59', basis='def2-svp', verbose=0)
 with MOL.with_common_orig((0, 0, 0)):
