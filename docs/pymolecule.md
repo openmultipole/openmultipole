@@ -62,6 +62,17 @@ to save the file in Unix format (like Notepad++).
 
 # Library usage
 
+In new scripts, read the moments with `camm_pyscf`:
+
+```python
+import camm_pyscf as cp
+A = cp.read_gamess("mol1.out")
+B = cp.read_gamess("mol2.out")
+print(cp.interaction(A, B, lmax=3)) # a.u., resolved by L
+```
+
+The rest of this page describes the interface of the original `pymolecule`, which is kept for existing scripts.
+
 The software provides Python libraries (aka modules) and its use requires
 a Python script. To calculate the interaction energy between two molecules
 represented by CAMM distribution, one may use these instructions at minimum,

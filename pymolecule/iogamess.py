@@ -2,14 +2,11 @@ from os.path import exists
 from .__def__ import join
 from numpy import array
 import re
-import warnings
 from datetime import datetime
-from types import SimpleNamespace
 
-from camm_pyscf import DMTP
+from camm_pyscf import read_gamess
 
 from .coor import CoordinateCount2Symbols, Symbols2CoordinateCount
-from .iopycamm import loadPYCAMM
 from .xml_func import GetTextValue
 
 GAMESSPointDelimiter = ';'
@@ -146,39 +143,15 @@ def loadGAMESS(mol, filename, overwrite=True):
     if hasattr(mol.GAMESS, prop) and (not hasattr(mol, prop) or overwrite):
       setattr(mol, prop, getattr(mol.GAMESS, prop)[mol.GAMESS.points-1])
   if mol.__type__ == 'PyMultipoles' and (overwrite or not hasattr(mol, 'CAMM')):
-    moments = SimpleNamespace()
-    loadPYCAMM(moments, filename, asarray=True)
-    if not moments.Ncenters:
-      raise ValueError('no CAMM found in ' + filename)
-    for prop in ['CAMM', 'CAMMmap', 'Ncenters', 'NCAMM']:
-      setattr(mol.GAMESS, prop, getattr(moments, prop))
-    if moments.Ncenters[-1] != mol.N:
+    sets = read_gamess(filename, index=None)
+    mol.GAMESS.CAMM = [D.M for D in sets]
+    mol.GAMESS.CAMMmap = [[list(n) for n in D.idx] for D in sets]
+    mol.CAMM, mol.CAMMmap, mol.coor = sets[-1].M, mol.GAMESS.CAMMmap[-1], sets[-1].origins
+    if len(mol.coor) != mol.N:
       # IBOND=1: the centers are the atoms and the bond midpoints (X)
-      if not moments.coor or len(moments.coor[-1]) != moments.Ncenters[-1]:
-        raise ValueError('the centers of the moments in %s are not the atoms, and have no coordinates' %filename)
-      mol.nuclear = mol.nuclear + [0.0]*(moments.Ncenters[-1] - mol.N)
-      mol.N, mol.coor, mol.elements = moments.Ncenters[-1], moments.coor[-1], moments.elements[-1]
-    mol.CAMM, mol.CAMMmap = moments.CAMM[-1], moments.CAMMmap[-1]
-    if moments.titles and moments.titles[-1].startswith('ADDITIVE'):
-      warnings.warn('%s has additive moments (CUM=.FALSE.), which are converted to CAMM' %filename)
-      additive = DMTP([additive_origin(filename)]*mol.N, mol.CAMM, mol.CAMMmap)
-      mol.CAMM = additive.recentered(mol.coor).M
+      extra = len(mol.coor) - mol.N
+      mol.N, mol.nuclear, mol.elements = len(mol.coor), mol.nuclear + [0.0]*extra, mol.elements + ['X']*extra
 
-def additive_origin(filename):
-  """ The point (bohr) about which the last additive moments in a GAMESS output file are given. """
-  points, origins = [], []
-  with open(filename, 'r') as f:
-    for line in f:
-      if line.strip() == 'ELECTROSTATIC MOMENTS':
-        points = []
-      elif line.split()[:1] == ['POINT'] and line.split()[2:5] == ['X', 'Y', 'Z']:
-        points.append([float(x) for x in next(f).split()[:3]])
-      elif line.strip() == 'ADDITIVE ATOMIC MULTIPOLES':
-        origins = points
-  if len(origins) != 1:
-    raise ValueError('cannot tell the origin of the additive moments in %s; use CUM=.TRUE.' %filename)
-  return origins[0]
-    
 class GAMESS:
   
   def __init__(self, filename=None, filetype=None, XMLparent=None):

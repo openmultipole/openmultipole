@@ -32,7 +32,7 @@ HARTREE2CM = 219474.6313632
 
 
 class DMTP:
-    """A set of distributed Cartesian multipole moments.
+    """Distributed multipoles: a set of Cartesian moments about several points.
 
     Parameters
     ----------

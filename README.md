@@ -18,7 +18,7 @@ electrostatic interaction energy.
   traceless moments and relativistic densities.
 - [Molecular multipoles and CAMM](https://rgora.github.io/camm_nb/) — an interactive tutorial and [editable notebook](https://github.com/rgora/camm_nb/blob/main/Molecular_multipoles_and_CAMM.ipynb) comparing
   the one-centre expansion, CAMM and Stone DMA with the electrostatic potential of water computed in PySCF.
-- [pymolecule](docs/pymolecule.md): using CAMM calculated with GAMESS-US.
+- [pymolecule](docs/pymolecule.md): CAMM calculated with GAMESS-US, and the interface of the original scripts.
 - [References](docs/References.md): citation of the software and of the method papers.
 
 ## Features
@@ -47,6 +47,7 @@ electrostatic interaction energy.
 | `interaction(A, B, lmax)` | interaction energy of two sets resolved by R⁻⁽ᴸ⁺¹⁾; for two transition sets the Coulomb coupling |
 | `rigid_scan(A, B, frames)` | interaction along a series of rigid displacements/rotations of B |
 | `DMTP.potential`, `DMTP.molecular_moments`, `DMTP.recentered` | potential, total moments, change of expansion points |
+| `read_gamess` | CAMM from GAMESS-US output files |
 | `read_clmb`, `DMTP.write_clmb`, `DMTP.save`, `DMTP.load` | 'coulomb' format of Coulomb.py/LIBBBG (primitive or traceless), `.npz` |
 
 All models are computed in one step about their own expansion points (atoms, bond midpoints, orbital

@@ -17,6 +17,7 @@ Distributed multipole objects (DMTP): rigid transformations, interaction energie
   lmtp(mf, method='boys')             localized molecular orbital multipoles
   esp_charges(mol, dm, nuclear)       ESP-fitted charges; TrESP with a transition density and nuclear=False
   interaction(A, B), rigid_scan(A, B, frames)   energies (couplings for transition sets) of two DMTP sets
+  read_gamess(filename)               CAMM from the output files of GAMESS-US
   read_clmb / DMTP.write_clmb         'coulomb' format of Coulomb.py/LIBBBG (CAMM, ChelpG, SolCAMM, ...)
 All quantities in atomic units.
 """
@@ -28,6 +29,7 @@ from .excited import tddft_unrelaxed_ddm, tddft_relaxed_ddm, transition_dm
 from .relativistic import camm_spinor, camm_picture_change, potential_picture_change
 from .dmtp import (DMTP, interaction, rigid_scan, rotation_matrix, kabsch, rotate_moments, read_clmb,
                    HARTREE2KCAL, HARTREE2CM)
+from .gamess import read_gamess
 from .partition import camm_dmtp, cabmm, find_bonds, lmtp, localized_orbitals
 from .esp import esp_charges, esp_points
 

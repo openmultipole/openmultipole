@@ -1,8 +1,9 @@
 # Changelog
 
 ## Unreleased
-* `pymolecule` (K. M. Langner, W. Beker, P. Kędzierski) is now a part of the library: it reads CAMM from GAMESS-US
-  output files, gives them as `DMTP` objects and keeps the interface of the original scripts. The Fortran code is
+* `read_gamess`: CAMM from GAMESS-US output files as `DMTP` objects.
+* `pymolecule` (K. M. Langner, W. Beker, P. Kędzierski) is now a part of the library, for scripts that use its
+  interface. The Fortran code is
   replaced by the functions of `camm_pyscf`. The PDB reader, the fitting of planes and the command line are left out.
   Corrected with respect to the original:
   * additive moments (`CUM=.FALSE.`) were used as if they were cumulative; they are now converted;

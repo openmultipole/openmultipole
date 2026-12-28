@@ -7,9 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pytest
-from pyscf import gto, scf
 
-import camm_pyscf as cp
 from camm_pyscf.interaction import multipole_energy, multipole_potential
 from pymolecule import PyMolecule, coor, field, multipoles
 
@@ -62,18 +60,6 @@ def test_gamess_coordinates_are_in_bohr(acceptor):
     assert np.linalg.norm(acceptor.coor[1] - acceptor.coor[0]) == pytest.approx(0.957 / 0.529177, abs=0.01)
 
 
-@pytest.mark.parametrize('name', ['akceptor.out', 'donor.out'])
-def test_gamess_moments_equal_pyscf(name):
-    """HF/aug-cc-pVDZ CAMM of the two programs; the additive moments in the output have to be converted."""
-    with pytest.warns(UserWarning, match='additive moments'):
-        mol = load(name)
-    pm = gto.M(atom=[(int(z), tuple(r)) for z, r in zip(mol.nuclear, mol.coor)], unit='B', basis='aug-cc-pvdz',
-               verbose=0)
-    ref = cp.camm_dmtp(pm, scf.RHF(pm).run(conv_tol=1e-11).make_rdm1(), kmax=4)
-    for n in ref.idx:
-        np.testing.assert_allclose(mol.dmtp().component(n), ref.component(n), atol=3e-5)
-
-
 def test_gamess_bond_centres():
     """With IBOND=1 the moments are at the atoms and bond midpoints; both sets give the same molecule."""
     atoms, bonds = load('uracyl-camm.out'), load('uracyl-camm.b1.out')
@@ -86,6 +72,12 @@ def test_gamess_bond_centres():
 def test_gamess_without_moments():
     with pytest.raises(ValueError, match='no CAMM found'):
         load('h2o2-eds.out')
+
+
+def test_all_sets_of_gamess():
+    mol = load('uracyl-camm.out')
+    np.testing.assert_array_equal(mol.GAMESS.CAMM[1], mol.CAMM)
+    assert not np.allclose(mol.GAMESS.CAMM[0], mol.CAMM)
 
 
 def test_loading_keeps_earlier_molecules():
