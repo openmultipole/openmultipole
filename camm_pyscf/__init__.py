@@ -3,7 +3,9 @@
 Main functions
   camm(mol, dm)                       CAMM up to rank 4 (Mulliken partitioning of the density matrix)
   multipole_energy(...)               interaction energy of two sets of moments, resolved by R^-(L+1)
+  multipole_energy_pairs(...)         the same resolved by pairs of sites and by the ranks of both moments
   multipole_potential(...)            potential of a set of moments at given points
+  multipole_field(...)                electric field of a set of moments at given points
   exact_elst(molA, dmA, molB, dmB)    exact electrostatic energy of two monomer densities
   electrostatic_potential(mol, dm, P) exact potential of a molecule at given points
   tddft_relaxed_ddm / tddft_unrelaxed_ddm / transition_dm   excited-state and transition densities
@@ -16,16 +18,19 @@ Distributed multipole objects (DMTP): rigid transformations, interaction energie
   lmtp(mf, method='boys')             localized molecular orbital multipoles
   esp_charges(mol, dm, nuclear)       ESP-fitted charges; TrESP with a transition density and nuclear=False
   interaction(A, B), rigid_scan(A, B, frames)   energies (couplings for transition sets) of two DMTP sets
+  read_gamess(filename)               CAMM from the output files of GAMESS-US
   read_clmb / DMTP.write_clmb         'coulomb' format of Coulomb.py/LIBBBG (CAMM, ChelpG, SolCAMM, ...)
 All quantities in atomic units.
 """
 from .moments import (KMAX, all_indices, multi_indices, tensor_component, camm, molecular_moments,
                       dipole_from_dm, axial_components)
-from .interaction import multipole_energy, multipole_potential, electrostatic_potential, exact_elst
+from .interaction import (multipole_energy, multipole_energy_pairs, multipole_potential, multipole_field,
+                          electrostatic_potential, exact_elst)
 from .excited import tddft_unrelaxed_ddm, tddft_relaxed_ddm, transition_dm
 from .relativistic import camm_spinor, camm_picture_change, potential_picture_change
 from .dmtp import (DMTP, interaction, rigid_scan, rotation_matrix, kabsch, rotate_moments, read_clmb,
                    HARTREE2KCAL, HARTREE2CM)
+from .gamess import read_gamess
 from .partition import camm_dmtp, cabmm, find_bonds, lmtp, localized_orbitals
 from .esp import esp_charges, esp_points
 

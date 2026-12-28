@@ -24,7 +24,7 @@ import math
 import numpy as np
 
 from .moments import all_indices, multi_indices, tensor_component
-from .interaction import multipole_energy, multipole_potential
+from .interaction import multipole_energy, multipole_field, multipole_potential
 
 BOHR = 0.52917721092                        # angstrom
 HARTREE2KCAL = 627.5094740631
@@ -32,7 +32,7 @@ HARTREE2CM = 219474.6313632
 
 
 class DMTP:
-    """A set of distributed Cartesian multipole moments.
+    """Distributed multipoles: a set of Cartesian moments about several points.
 
     Parameters
     ----------
@@ -161,6 +161,10 @@ class DMTP:
         """Potential of the set at `points`, resolved by rank: array (lmax + 1, npoints)."""
         return multipole_potential(self.origins, self.M, self.idx, points, lmax=lmax)
 
+    def field(self, points, lmax=None):
+        """Electric field of the set at `points`, resolved by rank: array (lmax + 1, npoints, 3)."""
+        return multipole_field(self.origins, self.M, self.idx, points, lmax=lmax)
+
     def interaction(self, other, lmax=None, exclude=None):
         """Interaction energy with another set, resolved by total rank L: E[L] ~ R^-(L+1) (hartree)."""
         return multipole_energy(self.origins, self.M, self.idx, other.origins, other.M, other.idx,
@@ -229,29 +233,34 @@ def kabsch(P, Q):
     return rot, shift, rmsd
 
 
+def _monomial_rotations(rot, kmax):
+    """Matrices D[k] with (rot @ r)^n = sum_m D[k][n, m] r^m, n and m running over multi_indices(k)."""
+    pos = [{n: i for i, n in enumerate(multi_indices(k))} for k in range(kmax + 1)]
+    step = np.eye(3, dtype=int)
+    D = [np.ones((1, 1))]
+    for k in range(1, kmax + 1):
+        raised = [[pos[k][tuple(m + step[j])] for m in np.array(list(pos[k - 1]))] for j in range(3)]
+        Dk = np.zeros((len(pos[k]), len(pos[k])))
+        for n, row in pos[k].items():
+            axis = next(i for i in range(3) if n[i])
+            lower = D[k - 1][pos[k - 1][tuple(np.array(n) - step[axis])]]
+            for j in range(3):
+                Dk[row, raised[j]] += rot[axis, j] * lower
+        D.append(Dk)
+    return D
+
+
 def rotate_moments(M, idx, rot):
     """Rotate Cartesian moments: each rank-k set of components is a symmetric tensor T_{i1..ik}, and
     T'_{i1..ik} = rot_{i1 j1} ... rot_{ik jk} T_{j1..jk}."""
     M = np.asarray(M, float)
     out = np.zeros_like(M)
+    D = _monomial_rotations(np.asarray(rot, float), max(sum(n) for n in idx))
     for k in sorted({sum(n) for n in idx}):
-        comps = [n for n in idx if sum(n) == k]
-        if k == 0:
-            c = idx.index((0, 0, 0))
-            out[:, c] = M[:, c]
-            continue
-        if len(comps) != len(multi_indices(k)):
+        if any(n not in idx for n in multi_indices(k)):
             raise ValueError(f'incomplete set of rank-{k} components')
-        T = np.zeros((len(M),) + (3,) * k)
-        for axes in itertools.product(range(3), repeat=k):
-            n = tuple(axes.count(i) for i in range(3))
-            T[(slice(None),) + axes] = M[:, idx.index(n)]
-        letters = 'abcdefgh'[:k]
-        spec = ','.join(f'{u}{v}' for u, v in zip('ijkl'[:k], letters))
-        Tr = np.einsum(f'{spec},z{letters}->z{"ijkl"[:k]}', *([rot] * k), T)
-        flat = Tr.reshape(len(M), -1)
-        for n in comps:
-            out[:, idx.index(n)] = flat[:, tensor_component(n)]
+        cols = [idx.index(n) for n in multi_indices(k)]
+        out[:, cols] = M[:, cols] @ D[k].T
     return out
 
 
