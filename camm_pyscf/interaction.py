@@ -122,6 +122,23 @@ def multipole_potential(coords, M, idx, points, lmax=None):
     return out
 
 
+def multipole_field(coords, M, idx, points, lmax=None):
+    """Electric field of a set of atomic moments at `points` (bohr), resolved by rank.
+
+    Returns an array (lmax + 1, npoints, 3) in atomic units; its sum over the first axis is the field including
+    all ranks.  A component of the field is minus the interaction energy with a unit dipole along that axis."""
+    points = np.atleast_2d(points)
+    rank = np.sum(idx, axis=1)
+    lmax = rank.max() if lmax is None else lmax
+    cols = np.flatnonzero(rank <= lmax)
+    M, idx = np.asarray(M)[:, cols], [idx[c] for c in cols]
+    out = np.zeros((lmax + 1, len(points), 3))
+    for i, axis in enumerate([(1, 0, 0), (0, 1, 0), (0, 0, 1)]):
+        E = multipole_energy_pairs(coords, M, idx, points, np.ones((len(points), 1)), [axis])
+        out[:E.shape[2], :, i] = -E[:, :, :, 1].sum(axis=0).T
+    return out
+
+
 def electrostatic_potential(mol, dm, points, nuclear=True):
     """Exact electrostatic potential of a molecule at `points` (bohr): nuclei + electrons, or with
     nuclear=False only the density dm (e.g. a transition density)."""

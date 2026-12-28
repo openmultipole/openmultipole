@@ -43,3 +43,13 @@ def test_energy_pairs():
         ref = cp.multipole_energy(ra, Ma, ia, rb, Mb, ib, lmax=lmax)
         by_order = [sum(E[:, :, k, L - k].sum() for k in range(4) if 0 <= L - k < 3) for L in range(len(ref))]
         np.testing.assert_allclose(by_order, ref, rtol=1e-10)
+
+
+def test_field_is_minus_gradient_of_potential():
+    rng = np.random.default_rng(3)
+    A = cp.DMTP(rng.normal(size=(3, 3)), rng.normal(size=(3, 20)))
+    points, h = np.array([[1.0, 2.0, 9.0], [-7.0, 0.5, 3.0]]), 1e-3
+    for lmax in (None, 1):
+        F = A.field(points, lmax)
+        grad = [(A.potential(points + d, lmax) - A.potential(points - d, lmax)) / (2 * h) for d in h * np.eye(3)]
+        np.testing.assert_allclose(F, -np.moveaxis(grad, 0, -1), atol=1e-8)

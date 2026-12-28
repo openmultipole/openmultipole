@@ -28,7 +28,7 @@ test = ["pytest"]
 Repository = "https://github.com/rgora/cammlib"
 
 [tool.setuptools]
-packages = ["camm_pyscf", "pymolecule"]
+packages = ["camm_pyscf"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

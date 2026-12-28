@@ -5,6 +5,7 @@ Main functions
   multipole_energy(...)               interaction energy of two sets of moments, resolved by R^-(L+1)
   multipole_energy_pairs(...)         the same resolved by pairs of sites and by the ranks of both moments
   multipole_potential(...)            potential of a set of moments at given points
+  multipole_field(...)                electric field of a set of moments at given points
   exact_elst(molA, dmA, molB, dmB)    exact electrostatic energy of two monomer densities
   electrostatic_potential(mol, dm, P) exact potential of a molecule at given points
   tddft_relaxed_ddm / tddft_unrelaxed_ddm / transition_dm   excited-state and transition densities
@@ -23,7 +24,7 @@ All quantities in atomic units.
 """
 from .moments import (KMAX, all_indices, multi_indices, tensor_component, camm, molecular_moments,
                       dipole_from_dm, axial_components)
-from .interaction import (multipole_energy, multipole_energy_pairs, multipole_potential,
+from .interaction import (multipole_energy, multipole_energy_pairs, multipole_potential, multipole_field,
                           electrostatic_potential, exact_elst)
 from .excited import tddft_unrelaxed_ddm, tddft_relaxed_ddm, transition_dm
 from .relativistic import camm_spinor, camm_picture_change, potential_picture_change

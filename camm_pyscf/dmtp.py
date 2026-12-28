@@ -24,7 +24,7 @@ import math
 import numpy as np
 
 from .moments import all_indices, multi_indices, tensor_component
-from .interaction import multipole_energy, multipole_potential
+from .interaction import multipole_energy, multipole_field, multipole_potential
 
 BOHR = 0.52917721092                        # angstrom
 HARTREE2KCAL = 627.5094740631
@@ -160,6 +160,10 @@ class DMTP:
     def potential(self, points, lmax=None):
         """Potential of the set at `points`, resolved by rank: array (lmax + 1, npoints)."""
         return multipole_potential(self.origins, self.M, self.idx, points, lmax=lmax)
+
+    def field(self, points, lmax=None):
+        """Electric field of the set at `points`, resolved by rank: array (lmax + 1, npoints, 3)."""
+        return multipole_field(self.origins, self.M, self.idx, points, lmax=lmax)
 
     def interaction(self, other, lmax=None, exclude=None):
         """Interaction energy with another set, resolved by total rank L: E[L] ~ R^-(L+1) (hartree)."""

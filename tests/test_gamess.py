@@ -51,6 +51,27 @@ def test_coordinates_of_the_moments(tmp_path):
                                atol=1e-4)
 
 
-def test_no_moments():
+def test_no_moments(tmp_path):
+    path = tmp_path / 'other.out'
+    path.write_text('EXECUTION OF GAMESS TERMINATED NORMALLY\n')
     with pytest.raises(ValueError, match='no CAMM found'):
-        cp.read_gamess(DATA / 'h2o2-eds.out')
+        cp.read_gamess(path)
+
+
+@pytest.mark.filterwarnings('ignore:.*additive moments')
+def test_molecular_quadrupole():
+    """The traceless quadrupole (buckingham) printed about the centre of mass."""
+    A = cp.read_gamess(DATA / 'akceptor.out')
+    mol = A.molecular_moments([0, 0.064430, -0.105057])
+    xx, yy, zz, xy, xz, yz = [mol.component(n)[0] for n in [(2, 0, 0), (0, 2, 0), (0, 0, 2), (1, 1, 0), (1, 0, 1),
+                                                            (0, 1, 1)]]
+    q = [xx - (yy + zz) / 2, yy - (xx + zz) / 2, zz - (xx + yy) / 2, 1.5 * xy, 1.5 * xz, 1.5 * yz]
+    np.testing.assert_allclose(np.array(q) * 1.345034, [2.561659, -1.796560, -0.765099, 0, 0, -1.013948], atol=3e-5)
+
+
+def test_energies_of_pymolecule():
+    """Values obtained with the Fortran code of pymolecule."""
+    A = cp.read_gamess(DATA / 'uracyl-camm.out')
+    B = A.translated([0, 0, 12])
+    assert cp.interaction(A, B, lmax=4).sum() == pytest.approx(0.012054334474677, rel=1e-10)
+    assert cp.interaction(A, B, lmax=9).sum() == pytest.approx(0.011501912964272, rel=1e-10)
