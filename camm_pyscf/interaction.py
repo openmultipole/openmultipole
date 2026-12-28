@@ -67,6 +67,45 @@ def multipole_energy(coords_a, MA, idx_a, coords_b, MB, idx_b, lmax=None, exclud
     return E
 
 
+def _inverse_distance_derivatives(disp, lmax):
+    """d^n (1/R) at the vectors disp (..., 3) for all |n| <= lmax, by the recursion used for Hermite Coulomb
+    integrals (no symbolic expressions, so that high ranks need no set-up time).  Returns a dict {n: array}."""
+    r2 = np.sum(disp ** 2, axis=-1)
+    V = {((0, 0, 0), 0): 1 / np.sqrt(r2)}
+    for t in range(1, lmax + 1):
+        V[(0, 0, 0), t] = -(2 * t - 1) / r2 * V[(0, 0, 0), t - 1]
+    for n in all_indices(lmax)[1:]:
+        i = next(i for i in range(3) if n[i])
+        lower, lowest = list(n), list(n)
+        lower[i] -= 1
+        lowest[i] -= 2
+        for t in range(lmax - sum(n) + 1):
+            V[n, t] = disp[..., i] * V[tuple(lower), t + 1]
+            if n[i] > 1:
+                V[n, t] = V[n, t] + (n[i] - 1) * V[tuple(lowest), t + 1]
+    return {n: V[n, 0] for n in all_indices(lmax)}
+
+
+def multipole_energy_pairs(coords_a, MA, idx_a, coords_b, MB, idx_b, lmax=None):
+    """Interaction energy resolved by pairs of sites and by the ranks of both moments.
+
+    Parameters as in multipole_energy().  Returns an array E[a, b, k_a, k_b] (hartree); terms with
+    k_a + k_b > lmax are zero.  E.sum() is the total energy."""
+    disp = np.asarray(coords_b, float)[None, :, :] - np.asarray(coords_a, float)[:, None, :]
+    rank_a, rank_b = np.sum(idx_a, axis=1), np.sum(idx_b, axis=1)
+    lmax = rank_a.max() + rank_b.max() if lmax is None else lmax
+    dval = _inverse_distance_derivatives(disp, lmax)
+    MA = np.asarray(MA) * (-1.0) ** rank_a / [factorial3(n) for n in idx_a]
+    MB = np.asarray(MB) / [factorial3(m) for m in idx_b]
+    E = np.zeros(disp.shape[:2] + (rank_a.max() + 1, rank_b.max() + 1))
+    for a, n in enumerate(idx_a):
+        for k in range(min(rank_b.max(), lmax - rank_a[a]) + 1):
+            cols = np.flatnonzero(rank_b == k)
+            T = np.array([dval[n[0] + idx_b[b][0], n[1] + idx_b[b][1], n[2] + idx_b[b][2]] for b in cols])
+            E[:, :, rank_a[a], k] += MA[:, a, None] * np.einsum('bij,jb->ij', T, MB[:, cols])
+    return E
+
+
 def multipole_potential(coords, M, idx, points, lmax=None):
     """Electrostatic potential of a set of atomic moments at `points` (bohr), resolved by rank.
 
