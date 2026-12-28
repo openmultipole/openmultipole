@@ -1,7 +1,7 @@
 """Spinor CAMM and picture-change-corrected CAMM (small molecules, fast settings)."""
 import numpy as np
 from pyscf import gto, dft, x2c
-import openmultipoles as om
+import openmultipole as om
 
 HBR = 'H 0 0 0; Br 0 0 1.414'
 

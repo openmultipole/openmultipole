@@ -1,5 +1,5 @@
 {
-  "title": "openmultipoles: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US",
+  "title": "openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US",
   "upload_type": "software",
   "description": "Distributed multipole moments and their electrostatics: cumulative atomic multipole moments (CAMM) and transition CAMM, cumulative atomic and bond multipoles (CABMM), localized orbital multipoles (LMTP) and ESP/TrESP charges for PySCF densities (ground and excited states, TDDFT/TDA, spin-free X2C and two-component relativistic densities, picture-change-corrected moments), CAMM from GAMESS-US output files, rigid transformations, interaction energies and couplings resolved by R^-n, potentials and fields. Formerly camm-pyscf; includes the history of pymolecule.",
   "creators": [

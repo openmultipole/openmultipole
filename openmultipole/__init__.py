@@ -1,4 +1,4 @@
-"""openmultipoles: cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities.
+"""openmultipole: cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities.
 
 Main functions
   camm(mol, dm)                       CAMM up to rank 4 (Mulliken partitioning of the density matrix)

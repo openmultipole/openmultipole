@@ -1,6 +1,6 @@
 """CAMM reproduce the molecular multipole moments exactly (up to the highest rank kept)."""
 import numpy as np
-import openmultipoles as om
+import openmultipole as om
 
 
 def test_total_charge_and_dipole(water):
@@ -39,9 +39,9 @@ def test_former_names():
     """camm_pyscf and DMTP still work for existing scripts."""
     import importlib
     import warnings
-    import openmultipoles
+    import openmultipole
     with warnings.catch_warnings():
         warnings.simplefilter('ignore', DeprecationWarning)
         old = importlib.import_module('camm_pyscf')
         from camm_pyscf.dmtp import DMTP
-    assert old is openmultipoles and DMTP is openmultipoles.DistributedMultipoles
+    assert old is openmultipole and DMTP is openmultipole.DistributedMultipoles

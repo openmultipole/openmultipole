@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "openmultipoles"
+name = "openmultipole"
 version = "0.2.1"
 description = "Distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US"
 readme = "README.md"
@@ -25,10 +25,10 @@ classifiers = [
 test = ["pytest"]
 
 [project.urls]
-Repository = "https://github.com/openmultipoles/openmultipoles"
+Repository = "https://github.com/openmultipole/openmultipole"
 
 [tool.setuptools]
-packages = ["openmultipoles", "camm_pyscf"]
+packages = ["openmultipole", "camm_pyscf"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

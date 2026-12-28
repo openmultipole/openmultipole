@@ -1,4 +1,4 @@
-# openmultipoles
+# openmultipole
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25016582-blue.svg)](https://doi.org/10.5281/zenodo.25016582)
 
@@ -74,7 +74,7 @@ columns of a moment array follow `all_indices(kmax)`. The moments are non-tracel
 ## Installation
 
 ```bash
-pip install git+https://github.com/openmultipoles/openmultipoles
+pip install git+https://github.com/openmultipole/openmultipole
 # or, from a clone:
 pip install -e .
 ```
@@ -85,7 +85,7 @@ Requirements: Python ≥ 3.9, PySCF ≥ 2.6 (tested with 2.15.1), NumPy, SymPy (
 
 ```python
 from pyscf import gto, dft
-import openmultipoles as om
+import openmultipole as om
 
 a = gto.M(atom='O -1.551 -0.115 0; H -1.934 0.763 0; H -0.600 0.041 0', basis='def2-tzvp')
 b = gto.M(atom='O 1.351 0.111 0; H 1.680 -0.374 -0.759; H 1.680 -0.374 0.759', basis='def2-tzvp')
@@ -147,7 +147,7 @@ The tests check that:
 
 If you use this code, please cite the CAMM papers and this software (see [`CITATION.cff`](CITATION.cff)):
 
-* R. W. Góra, B. Błasiak, *openmultipoles: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US*, Zenodo (2026),
+* R. W. Góra, B. Błasiak, *openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US*, Zenodo (2026),
   doi:[10.5281/zenodo.25016582](https://doi.org/10.5281/zenodo.25016582)
 
 * W. A. Sokalski, R. A. Poirier, *Chem. Phys. Lett.* **98**, 86 (1983), doi:10.1016/0009-2614(83)80208-5

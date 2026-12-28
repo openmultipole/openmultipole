@@ -11,7 +11,7 @@ Run:  python 05_rigid_scan.py
 """
 import numpy as np
 from pyscf import gto, dft, tdscf
-import openmultipoles as om
+import openmultipole as om
 
 # ------------------------------------------------------------------------------------------- 1. water dimer
 donor = gto.M(atom='O -1.551 -0.115 0; H -1.934 0.763 0; H -0.600 0.041 0', basis='def2-tzvp', verbose=0)

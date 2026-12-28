@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from pyscf import gto, scf
 
-import openmultipoles as om
+import openmultipole as om
 
 DATA = Path(__file__).parent / 'gamess'
 

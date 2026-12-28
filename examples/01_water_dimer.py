@@ -5,7 +5,7 @@ Run:  python 01_water_dimer.py
 """
 import numpy as np
 from pyscf import gto, dft
-import openmultipoles as om
+import openmultipole as om
 
 HK = 627.509474                                   # kcal/mol per hartree
 

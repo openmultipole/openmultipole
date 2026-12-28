@@ -4,7 +4,7 @@
 way as the moments calculated with PySCF:
 
 ```python
-import openmultipoles as om
+import openmultipole as om
 
 A = om.read_gamess('mol1.out')
 B = om.read_gamess('mol2.out')

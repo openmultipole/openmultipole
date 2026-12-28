@@ -315,7 +315,7 @@ def _traceless(M, idx, k):
 def to_clmb(D, traceless=False):
     """Text of a DistributedMultipoles in the coulomb format (structure and origins in bohr)."""
     D = D.with_rank(min(max(D.kmax, 3), 4))
-    lines = [' SLV output file. All units in AU', '', f' --- {D.name or D.kind or "openmultipoles"} ---', '']
+    lines = [' SLV output file. All units in AU', '', f' --- {D.name or D.kind or "openmultipole"} ---', '']
     for k in range(D.kmax + 1):
         lines += [f' Distributed {_TITLES[k]}-order property', ' ---------------------------------', '']
         if k == 0:

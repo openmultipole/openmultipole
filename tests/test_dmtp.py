@@ -1,7 +1,7 @@
 """DistributedMultipoles objects: rigid transformations, CABMM, LMTP, ESP/TrESP, interactions and the coulomb file format."""
 import numpy as np
 from pyscf import gto, dft, scf, tdscf
-import openmultipoles as om
+import openmultipole as om
 from conftest import WATER
 
 

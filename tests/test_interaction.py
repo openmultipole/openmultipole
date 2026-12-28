@@ -1,7 +1,7 @@
 """Multipole energies converge to the exact electrostatic energy at long range."""
 import numpy as np
 from pyscf import gto, dft
-import openmultipoles as om
+import openmultipole as om
 from conftest import WATER
 
 
