@@ -11,6 +11,9 @@ license = {text = "Apache-2.0"}
 authors = [
   {name = "Robert W. Góra", email = "robert.gora@pwr.edu.pl"},
   {name = "Bartosz Błasiak"},
+  {name = "Karol M. Langner"},
+  {name = "Wiktor Beker"},
+  {name = "Paweł Kędzierski"},
 ]
 requires-python = ">=3.9"
 dependencies = ["pyscf>=2.6", "numpy", "sympy"]

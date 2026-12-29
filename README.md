@@ -147,7 +147,7 @@ The tests check that:
 
 If you use this code, please cite the CAMM papers and this software (see [`CITATION.cff`](CITATION.cff)):
 
-* R. W. Góra, B. Błasiak, *openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US*, Zenodo (2026),
+* R. W. Góra, B. Błasiak, K. M. Langner, W. Beker, P. Kędzierski, *openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US*, Zenodo (2026),
   doi:[10.5281/zenodo.25016582](https://doi.org/10.5281/zenodo.25016582)
 
 * W. A. Sokalski, R. A. Poirier, *Chem. Phys. Lett.* **98**, 86 (1983), doi:10.1016/0009-2614(83)80208-5
