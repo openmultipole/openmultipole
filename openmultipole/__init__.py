@@ -35,7 +35,7 @@ from .gamess import read_gamess
 from .partition import camm_dmtp, cabmm, find_bonds, lmtp, localized_orbitals
 from .esp import esp_charges, esp_points
 
-__version__ = '0.2.1'
+__version__ = '0.3.0'
 
 # names used by the scripts of the original project (camm_pyscf.py, December 2026)
 _component = tensor_component

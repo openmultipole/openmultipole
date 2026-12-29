@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-29)
+* New authors: K. M. Langner, W. Beker, P. Kędzierski. The repository moved to
+  github.com/openmultipole/openmultipole.
 * Renamed (camm-pyscf → openmultipole): the package `camm_pyscf` is now `openmultipole` and the class `DMTP` is `DistributedMultipoles`. The old
   names still work (`import camm_pyscf` with a `DeprecationWarning`).
 * `read_gamess`: CAMM from GAMESS-US output files as `DistributedMultipoles` objects. This replaces pymolecule (K. M. Langner, W. Beker,

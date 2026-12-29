@@ -4,13 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openmultipole"
-version = "0.2.1"
+version = "0.3.0"
 description = "Distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US"
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [
   {name = "Robert W. Góra", email = "robert.gora@pwr.edu.pl"},
   {name = "Bartosz Błasiak"},
+  {name = "Karol M. Langner"},
+  {name = "Wiktor Beker"},
+  {name = "Paweł Kędzierski"},
 ]
 requires-python = ">=3.9"
 dependencies = ["pyscf>=2.6", "numpy", "sympy"]

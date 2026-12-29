@@ -12,6 +12,20 @@
       "name": "Błasiak, Bartosz",
       "affiliation": "Institut für Physikalische und Theoretische Chemie, Goethe-Universität Frankfurt am Main",
       "orcid": "0000-0003-1968-3465"
+    },
+    {
+      "name": "Langner, Karol M.",
+      "orcid": "0000-0003-2826-5652"
+    },
+    {
+      "name": "Beker, Wiktor",
+      "affiliation": "Allchemy Inc., Highland, IN, USA",
+      "orcid": "0000-0002-2913-6724"
+    },
+    {
+      "name": "Kędzierski, Paweł",
+      "affiliation": "Wrocław University of Science and Technology",
+      "orcid": "0000-0001-8917-6544"
     }
   ],
   "license": "Apache-2.0",
