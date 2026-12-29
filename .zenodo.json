@@ -1,15 +1,43 @@
 {
-  "title": "camm-pyscf: cumulative atomic multipole moments for PySCF densities",
+  "title": "openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US",
   "upload_type": "software",
-  "description": "Cumulative atomic multipole moments (CAMM) and transition CAMM for PySCF densities: ground and excited states (TDDFT/TDA, relaxed and unrelaxed), spin-free X2C and two-component relativistic densities, picture-change-corrected moments, exact electrostatic energies and potentials.",
+  "description": "Distributed multipole moments and their electrostatics: cumulative atomic multipole moments (CAMM) and transition CAMM, cumulative atomic and bond multipoles (CABMM), localized orbital multipoles (LMTP) and ESP/TrESP charges for PySCF densities (ground and excited states, TDDFT/TDA, spin-free X2C and two-component relativistic densities, picture-change-corrected moments), CAMM from GAMESS-US output files, rigid transformations, interaction energies and couplings resolved by R^-n, potentials and fields. Formerly camm-pyscf; includes the history of pymolecule.",
   "creators": [
-    {"name": "Góra, Robert W.", "affiliation": "Wrocław University of Science and Technology", "orcid": "0000-0003-0253-4295"},
-    {"name": "Błasiak, Bartosz", "affiliation": "Institut für Physikalische und Theoretische Chemie, Goethe-Universität Frankfurt am Main", "orcid": "0000-0003-1968-3465"}
+    {
+      "name": "Góra, Robert W.",
+      "affiliation": "Wrocław University of Science and Technology",
+      "orcid": "0000-0003-0253-4295"
+    },
+    {
+      "name": "Błasiak, Bartosz",
+      "affiliation": "Institut für Physikalische und Theoretische Chemie, Goethe-Universität Frankfurt am Main",
+      "orcid": "0000-0003-1968-3465"
+    }
   ],
   "license": "Apache-2.0",
-  "keywords": ["CAMM", "atomic multipoles", "electrostatics", "PySCF", "TDDFT", "X2C"],
+  "keywords": [
+    "CABMM",
+    "CAMM",
+    "ESP charges",
+    "GAMESS-US",
+    "LMTP",
+    "PySCF",
+    "TDDFT",
+    "X2C",
+    "atomic multipoles",
+    "distributed multipoles",
+    "electrostatics"
+  ],
   "related_identifiers": [
-    {"identifier": "10.1016/0009-2614(83)80208-5", "relation": "references", "scheme": "doi"},
-    {"identifier": "10.1063/1.453600", "relation": "references", "scheme": "doi"}
+    {
+      "identifier": "10.1016/0009-2614(83)80208-5",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1063/1.453600",
+      "relation": "references",
+      "scheme": "doi"
+    }
   ]
 }

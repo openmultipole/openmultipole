@@ -4,19 +4,19 @@ GAMESS-US prints CAMM for the densities it evaluates properties for, with the in
 
     $ELMOM IAMM=n CUM=.TRUE. $END
 
-n being the highest rank.  read_gamess() returns them as a DMTP, so that they can be combined with moments
+n being the highest rank.  read_gamess() returns them as a DistributedMultipoles, so that they can be combined with moments
 calculated with PySCF:
 
-    A = cp.read_gamess('mol1.out')
-    B = cp.read_gamess('mol2.out')
-    E = cp.interaction(A, B, lmax=4)
+    A = om.read_gamess('mol1.out')
+    B = om.read_gamess('mol2.out')
+    E = om.interaction(A, B, lmax=4)
 """
 import re
 import warnings
 
 import numpy as np
 
-from .dmtp import DMTP
+from .dmtp import DistributedMultipoles
 
 _TITLE = re.compile(r'(CUMULATIVE|ADDITIVE) ATOMIC MULTIPOLES$')
 _HEADING = re.compile(r'(CHARGES|COORDINATES|[A-Z]+POLES|N_\d+|MOMENTS OF RANK \d+)$')
@@ -97,7 +97,7 @@ def read_gamess(filename, index=-1, name=None):
         None returns a list of all sets.
     name : name of the set (default: the file name)
 
-    Returns a DMTP; its columns are in the order of the output and labelled by idx.  With IBOND=1 the sites are
+    Returns a DistributedMultipoles; its columns are in the order of the output and labelled by idx.  With IBOND=1 the sites are
     the atoms and the bond midpoints, and the structure has only the atoms.  Additive moments (CUM=.FALSE.), which
     are all about one point, are converted to CAMM, with a warning."""
     with open(filename) as f:
@@ -121,5 +121,5 @@ def _read_set(lines, start, filename, name):
     if lines[start].split()[0] == 'ADDITIVE':
         warnings.warn(f'{filename}: additive moments (CUM=.FALSE.) are converted to CAMM', stacklevel=3)
         origin = _expansion_point(lines[:start])
-        M = DMTP(np.tile(origin, (len(coords), 1)), M, idx).recentered(coords).M
-    return DMTP(coords, M, idx, structure, atoms, name, 'CAMM')
+        M = DistributedMultipoles(np.tile(origin, (len(coords), 1)), M, idx).recentered(coords).M
+    return DistributedMultipoles(coords, M, idx, structure, atoms, name, 'CAMM')

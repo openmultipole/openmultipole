@@ -1,15 +1,15 @@
 # CAMM from GAMESS-US
 
-`read_gamess` reads the moments from an output file of GAMESS-US and returns a `DMTP`, which can be used in the same
+`read_gamess` reads the moments from an output file of GAMESS-US and returns a `DistributedMultipoles`, which can be used in the same
 way as the moments calculated with PySCF:
 
 ```python
-import camm_pyscf as cp
+import openmultipole as om
 
-A = cp.read_gamess('mol1.out')
-B = cp.read_gamess('mol2.out')
-E = cp.interaction(A, B, lmax=4)             # hartree, resolved by L
-print(E.sum() * cp.HARTREE2KCAL)
+A = om.read_gamess('mol1.out')
+B = om.read_gamess('mol2.out')
+E = om.interaction(A, B, lmax=4)             # hartree, resolved by L
+print(E.sum() * om.HARTREE2KCAL)
 ```
 
 If the file has several sets of moments, the last one is read. For example, an MP2 calculation gives those of the HF
@@ -68,20 +68,20 @@ return new objects instead of changing the molecule.
 
 | pymolecule | here |
 |---|---|
-| `mol = PyMultipoles("mol.out", "GAMESS")` | `mol = cp.read_gamess("mol.out")` |
+| `mol = PyMultipoles("mol.out", "GAMESS")` | `mol = om.read_gamess("mol.out")` |
 | `mol.coor`, `mol.CAMM`, `mol.CAMMmap` | `mol.origins`, `mol.M`, `mol.idx` |
 | `mol.translate(T)` | `mol = mol.translated(T)` |
 | `mol.rotate(Ax, Ay, Az, P)` | `mol = mol.rotated(rot, P)`, with `rot` below; without `P` the old centre was `[0, 0, 0]` |
-| `energy(A, B, L)` | `cp.interaction(A, B, lmax=L).sum()` |
-| `energy1D(A, B, L)` | `cp.interaction(A, B, lmax=L)` |
-| `energy(A, B, L, full=1)` | `cp.interaction(A.with_rank(L), B.with_rank(L)).sum()` |
-| `energy2D`, `energy3D`, `energy4D` | sums of `cp.multipole_energy_pairs` |
+| `energy(A, B, L)` | `om.interaction(A, B, lmax=L).sum()` |
+| `energy1D(A, B, L)` | `om.interaction(A, B, lmax=L)` |
+| `energy(A, B, L, full=1)` | `om.interaction(A.with_rank(L), B.with_rank(L)).sum()` |
+| `energy2D`, `energy3D`, `energy4D` | sums of `om.multipole_energy_pairs` |
 | `potential(mol, point, L)` | `mol.potential(point, lmax=L).sum()` |
 | `field(mol, point, L)` | `mol.field(point, lmax=L).sum(axis=0)[0]` |
 | `mol.createMMM(P)` | `mol.molecular_moments(P)`; the old default was the centre of mass |
 
 ```python
-rot = cp.rotation_matrix([0, 0, 1], Az) @ cp.rotation_matrix([0, 1, 0], Ay) @ cp.rotation_matrix([1, 0, 0], Ax)
+rot = om.rotation_matrix([0, 0, 1], Az) @ om.rotation_matrix([0, 1, 0], Ay) @ om.rotation_matrix([1, 0, 0], Ax)
 ```
 
 The results are the same, except where pymolecule was wrong:

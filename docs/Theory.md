@@ -1,6 +1,6 @@
 # Theory
 
-This page defines the distributed multipole models implemented in camm-pyscf and the formulas used to
+This page defines the distributed multipole models implemented in openmultipole and the formulas used to
 compute them, to move them and to evaluate their interactions. Atomic units are used throughout. Numbers in
 square brackets refer to [References](References.md).
 
@@ -196,7 +196,7 @@ transition of water); TrCAMM do not have this limitation.
 ## Rigid transformations and transfer of moments
 
 A set of moments computed once can be moved rigidly with its molecule, which allows scans of interaction
-energies or couplings without new quantum-chemical calculations (`DMTP.transformed`, `rigid_scan`). Under
+energies or couplings without new quantum-chemical calculations (`DistributedMultipoles.transformed`, `rigid_scan`). Under
 $`\mathbf r\to\mathsf R\mathbf r+\mathbf t`$ the sites move like the atoms and the rank-$`k`$ components form a
 symmetric Cartesian tensor that transforms as
 
@@ -207,7 +207,7 @@ T_{j_1\ldots j_k}=M_{\mathbf n(j_1\ldots j_k)} ,
 
 where $`\mathbf n(j_1\ldots j_k)`$ counts the occurrences of $`x`$, $`y`$ and $`z`$ among the indices. To place a set
 on another structure of the same molecule (e.g. a solute in a simulation snapshot), the rotation and
-translation are obtained by the Kabsch least-squares fit of the two structures [10](References.md#ref-10) (`DMTP.superimposed`).
+translation are obtained by the Kabsch least-squares fit of the two structures [10](References.md#ref-10) (`DistributedMultipoles.superimposed`).
 
 Expansion points can be changed with the shift-of-origin theorem,
 
@@ -216,8 +216,8 @@ M'_{\mathbf n}(\mathbf O')=\sum_{\mathbf m\le\mathbf n}\binom{\mathbf n}{\mathbf
 (\mathbf O-\mathbf O')^{\mathbf n-\mathbf m}M_{\mathbf m}(\mathbf O),
 ```
 
-which is exact up to the highest rank kept (`DMTP.recentered`); summing the shifted moments of all sites
-about one point gives the molecular moments (`DMTP.molecular_moments`).
+which is exact up to the highest rank kept (`DistributedMultipoles.recentered`); summing the shifted moments of all sites
+about one point gives the molecular moments (`DistributedMultipoles.molecular_moments`).
 
 ## Traceless moments and the coulomb file format
 

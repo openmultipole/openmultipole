@@ -1,4 +1,4 @@
-# cammlib
+# openmultipole
 
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25016582-blue.svg)](https://doi.org/10.5281/zenodo.25016582)
 
@@ -39,25 +39,25 @@ electrostatic interaction energy.
 
 | function / class | purpose |
 |---|---|
-| `camm_dmtp(mol, dm, nuclear=True)` | CAMM or TrCAMM as a `DMTP` object |
+| `camm_dmtp(mol, dm, nuclear=True)` | CAMM or TrCAMM as a `DistributedMultipoles` object |
 | `cabmm(mol, dm, bonds=None)` | cumulative atomic and bond multipole moments (bonds detected from covalent radii by default) |
 | `lmtp(mf, method='boys')` | localized molecular orbital multipoles (orbital densities about their centroids + nuclear charges) |
 | `esp_charges(mol, dm, nuclear=True, dipole=False)` | Merz–Kollman ESP charges; with a transition density and `nuclear=False`: TrESP |
-| `DMTP.transformed / translated / rotated / superimposed` | rigid motion of a set (structure, sites and moment tensors) |
+| `DistributedMultipoles.transformed / translated / rotated / superimposed` | rigid motion of a set (structure, sites and moment tensors) |
 | `interaction(A, B, lmax)` | interaction energy of two sets resolved by R⁻⁽ᴸ⁺¹⁾; for two transition sets the Coulomb coupling |
 | `rigid_scan(A, B, frames)` | interaction along a series of rigid displacements/rotations of B |
-| `DMTP.potential`, `DMTP.field`, `DMTP.molecular_moments`, `DMTP.recentered` | potential, electric field, total moments, change of expansion points |
+| `DistributedMultipoles.potential`, `DistributedMultipoles.field`, `DistributedMultipoles.molecular_moments`, `DistributedMultipoles.recentered` | potential, electric field, total moments, change of expansion points |
 | `read_gamess` | CAMM from GAMESS-US output files |
-| `read_clmb`, `DMTP.write_clmb`, `DMTP.save`, `DMTP.load` | 'coulomb' format of Coulomb.py/LIBBBG (primitive or traceless), `.npz` |
+| `read_clmb`, `DistributedMultipoles.write_clmb`, `DistributedMultipoles.save`, `DistributedMultipoles.load` | 'coulomb' format of Coulomb.py/LIBBBG (primitive or traceless), `.npz` |
 
 All models are computed in one step about their own expansion points (atoms, bond midpoints, orbital
-centroids). A `DMTP` computed once can be moved rigidly and made to interact with any other set, e.g.
+centroids). A `DistributedMultipoles` computed once can be moved rigidly and made to interact with any other set, e.g.
 
 ```python
-A = cp.camm_dmtp(mol_a, t_a, nuclear=False)               # TrCAMM of molecule A
-B = cp.camm_dmtp(mol_b, t_b, nuclear=False)
-frames = [(cp.rotation_matrix([1, 0, 0], np.radians(a)), [7.5, 0, 0]) for a in range(0, 181, 15)]
-V = cp.rigid_scan(A, B, frames).sum(axis=1) * cp.HARTREE2CM  # Coulomb coupling, cm^-1
+A = om.camm_dmtp(mol_a, t_a, nuclear=False)               # TrCAMM of molecule A
+B = om.camm_dmtp(mol_b, t_b, nuclear=False)
+frames = [(om.rotation_matrix([1, 0, 0], np.radians(a)), [7.5, 0, 0]) for a in range(0, 181, 15)]
+V = om.rigid_scan(A, B, frames).sum(axis=1) * om.HARTREE2CM  # Coulomb coupling, cm^-1
 ```
 
 Distributions stored in the 'coulomb' format (for example solvatochromic parameter sets such as SolCAMM,
@@ -74,7 +74,7 @@ columns of a moment array follow `all_indices(kmax)`. The moments are non-tracel
 ## Installation
 
 ```bash
-pip install git+https://github.com/rgora/cammlib
+pip install git+https://github.com/openmultipole/openmultipole
 # or, from a clone:
 pip install -e .
 ```
@@ -85,18 +85,18 @@ Requirements: Python ≥ 3.9, PySCF ≥ 2.6 (tested with 2.15.1), NumPy, SymPy (
 
 ```python
 from pyscf import gto, dft
-import camm_pyscf as cp
+import openmultipole as om
 
 a = gto.M(atom='O -1.551 -0.115 0; H -1.934 0.763 0; H -0.600 0.041 0', basis='def2-tzvp')
 b = gto.M(atom='O 1.351 0.111 0; H 1.680 -0.374 -0.759; H 1.680 -0.374 0.759', basis='def2-tzvp')
 da = dft.RKS(a, xc='pbe0').run().make_rdm1()
 db = dft.RKS(b, xc='pbe0').run().make_rdm1()
 
-Ma, idx = cp.camm(a, da)
-Mb, _ = cp.camm(b, db)
-E = cp.multipole_energy(a.atom_coords(), Ma, idx, b.atom_coords(), Mb, idx, lmax=4)
+Ma, idx = om.camm(a, da)
+Mb, _ = om.camm(b, db)
+E = om.multipole_energy(a.atom_coords(), Ma, idx, b.atom_coords(), Mb, idx, lmax=4)
 print(E.cumsum() * 627.5095)                         # kcal/mol, truncated after R^-1 ... R^-5
-print(cp.exact_elst(a, da, b, db)['total'] * 627.5095)
+print(om.exact_elst(a, da, b, db)['total'] * 627.5095)
 ```
 
 More in [`examples/`](examples): water dimer, sigma hole of CF₃I with NR and sfX2C densities, an excited
@@ -147,7 +147,7 @@ The tests check that:
 
 If you use this code, please cite the CAMM papers and this software (see [`CITATION.cff`](CITATION.cff)):
 
-* R. W. Góra, B. Błasiak, *cammlib: cumulative atomic multipole moments for PySCF densities*, Zenodo (2026),
+* R. W. Góra, B. Błasiak, *openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US*, Zenodo (2026),
   doi:[10.5281/zenodo.25016582](https://doi.org/10.5281/zenodo.25016582)
 
 * W. A. Sokalski, R. A. Poirier, *Chem. Phys. Lett.* **98**, 86 (1983), doi:10.1016/0009-2614(83)80208-5

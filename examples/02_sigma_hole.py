@@ -9,7 +9,7 @@ Run:  python 02_sigma_hole.py      (a few minutes)
 """
 import numpy as np
 from pyscf import gto, dft
-import camm_pyscf as cp
+import openmultipole as om
 
 HK = 627.509474
 geometry = '''C 0.000 0.000 0.000; I 0.000 0.000 2.150
@@ -37,11 +37,11 @@ for label in ('NR', 'sfX2C'):
         mf = mf.x2c()                                     # spin-free exact two-component Hamiltonian
     mf.run()
     dm = mf.make_rdm1()
-    M, idx = cp.camm(mol, dm)
+    M, idx = om.camm(mol, dm)
     P = sigma_hole_point(dm)
-    v_exact = cp.electrostatic_potential(mol, dm, P)[0]
-    v_camm = np.cumsum(cp.multipole_potential(r, M, idx, P), axis=0)[-1, 0]
-    q, mu, theta = cp.axial_components(M, idx, 1, u)
+    v_exact = om.electrostatic_potential(mol, dm, P)[0]
+    v_camm = np.cumsum(om.multipole_potential(r, M, idx, P), axis=0)[-1, 0]
+    q, mu, theta = om.axial_components(M, idx, 1, u)
     results[label] = (mf, v_exact, v_camm)
     print(f'{label:6s} V_sigma exact {v_exact * HK:6.2f}  CAMM {v_camm * HK:6.2f} kcal/mol/e   '
           f'I: q {q:+.3f}  mu_u {mu:+.3f}  Theta_uu {theta:+.3f} a.u.')
@@ -52,12 +52,12 @@ print(f'relativistic increase of V_sigma: exact {dv:+.2f}, CAMM {dv_camm:+.2f} k
 
 # picture change: atomic moments of I with transformed operators (numerical quadrature, takes a while)
 mf = results['sfX2C'][0]
-M0, idx = cp.camm(mol, mf.make_rdm1())
-M1, _ = cp.camm_picture_change(mf, atoms=[1], grid_level=5)
+M0, idx = om.camm(mol, mf.make_rdm1())
+M1, _ = om.camm_picture_change(mf, atoms=[1], grid_level=5)
 d = M1[1] - M0[1]
 for k in range(5):
     cols = [c for c, n in enumerate(idx) if sum(n) == k]
     print(f'picture-change correction to the rank-{k} moments of I: max |dM| = {np.abs(d[cols]).max():.1e} a.u.')
 # the corrections of ranks 2 and 4 (about 1e-3 a.u.) are isotropic (trace) parts of the non-traceless moments,
 # which do not contribute to the potential outside the molecule; the traceless components change by < 1e-5 a.u.
-print('change of Theta_uu of I:', cp.axial_components(M1, idx, 1, u)[2] - cp.axial_components(M0, idx, 1, u)[2])
+print('change of Theta_uu of I:', om.axial_components(M1, idx, 1, u)[2] - om.axial_components(M0, idx, 1, u)[2])

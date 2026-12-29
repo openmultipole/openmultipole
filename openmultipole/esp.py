@@ -11,7 +11,7 @@ J. Phys. Chem. B 110, 17268 (2006)); their total is zero and their interaction g
 import numpy as np
 from pyscf.data import radii
 
-from .dmtp import DMTP, BOHR
+from .dmtp import DistributedMultipoles, BOHR
 from .interaction import electrostatic_potential
 
 SHELLS = (1.4, 1.6, 1.8, 2.0)
@@ -61,7 +61,7 @@ def esp_charges(mol, dm, nuclear=True, points=None, dipole=False, restraint=0.0,
     dipole : also constrain the dipole moment of the charges to that of the density
     restraint : weight of a harmonic restraint of the charges towards zero (0 = plain ESP fit)
 
-    Returns a DMTP of charges at the atoms; info holds the points, the RRMS error of the fitted potential
+    Returns a DistributedMultipoles of charges at the atoms; info holds the points, the RRMS error of the fitted potential
     and the constraints used.
     """
     dm = 0.5 * (dm + dm.T)
@@ -88,7 +88,7 @@ def esp_charges(mol, dm, nuclear=True, points=None, dipole=False, restraint=0.0,
     rhs = np.concatenate([A.T @ V, d])
     q = np.linalg.lstsq(K, rhs, rcond=None)[0][:n]
     resid = A @ q - V
-    D = DMTP(r, q[:, None], [(0, 0, 0)], structure=r, symbols=[mol.atom_symbol(a) for a in range(n)],
+    D = DistributedMultipoles(r, q[:, None], [(0, 0, 0)], structure=r, symbols=[mol.atom_symbol(a) for a in range(n)],
              name=name, kind='ESP' if nuclear else 'TrESP')
     D.info.update(points=pts, rrms=float(np.sqrt(np.sum(resid ** 2) / np.sum(V ** 2))),
                   rms=float(np.sqrt(np.mean(resid ** 2))), total_charge=float(total), dipole_constrained=dipole)

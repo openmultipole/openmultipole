@@ -1,12 +1,14 @@
 # Changelog
 
 ## Unreleased
-* `read_gamess`: CAMM from GAMESS-US output files as `DMTP` objects. This replaces pymolecule (K. M. Langner, W. Beker,
+* Renamed (camm-pyscf → openmultipole): the package `camm_pyscf` is now `openmultipole` and the class `DMTP` is `DistributedMultipoles`. The old
+  names still work (`import camm_pyscf` with a `DeprecationWarning`).
+* `read_gamess`: CAMM from GAMESS-US output files as `DistributedMultipoles` objects. This replaces pymolecule (K. M. Langner, W. Beker,
   P. Kędzierski), whose history is imported; `docs/gamess.md` lists the corresponding functions and the errors
   of pymolecule that affect results.
-* `multipole_field`, `DMTP.field`: electric field of a set of moments.
+* `multipole_field`, `DistributedMultipoles.field`: electric field of a set of moments.
 * `multipole_energy_pairs`: interaction energy resolved by pairs of sites and by the ranks of both moments.
-* `rotate_moments` (and the rigid transformations of `DMTP`) work above rank 4.
+* `rotate_moments` (and the rigid transformations of `DistributedMultipoles`) work above rank 4.
 * Documentation: `docs/Theory.md` (definitions and formulas of all models) and `docs/References.md`.
 
 ## 0.2.1 (2026-12-10)

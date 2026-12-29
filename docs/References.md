@@ -1,8 +1,8 @@
 # References and citation
 
-If you use camm-pyscf, please cite the software and the papers that define the models used:
+If you use openmultipole, please cite the software and the papers that define the models used:
 
-* R. W. Góra, B. Błasiak, *camm-pyscf: cumulative atomic multipole moments for PySCF densities*, Zenodo (2026),
+* R. W. Góra, B. Błasiak, *openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US*, Zenodo (2026),
   doi:[10.5281/zenodo.25016582](https://doi.org/10.5281/zenodo.25016582) (this DOI covers all versions);
 * PySCF [16], and the references below appropriate to the models (CAMM [1, 2], CABMM [3], ESP [4, 5],
   TrESP [9], localization [6–8]).
