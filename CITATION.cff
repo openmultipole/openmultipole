@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below, together with the original CAMM papers."
 title: "openmultipole: distributed multipole moments (CAMM, TrCAMM, CABMM, LMTP, ESP charges) from PySCF and GAMESS-US"
-version: 0.2.1
+version: 0.3.0
 doi: "10.5281/zenodo.25016582"
-date-released: 2026-12-10
+date-released: 2026-12-29
 license: Apache-2.0
 repository-code: "https://github.com/openmultipole/openmultipole"
 authors:
