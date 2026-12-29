@@ -101,7 +101,8 @@ print(om.exact_elst(a, da, b, db)['total'] * 627.5095)
 
 More in [`examples/`](examples): water dimer, sigma hole of CF₃I with NR and sfX2C densities, an excited
 molecule interacting with water, the TrCAMM Coulomb coupling of two ethylenes, and rigid scans with CAMM,
-CABMM, LMTP, ESP, TrCAMM and TrESP (`05_rigid_scan.py`).
+CABMM, LMTP, ESP, TrCAMM and TrESP (`05_rigid_scan.py`), and CAMM read from GAMESS-US outputs
+(`06_gamess.py`, no PySCF calculation).
 
 ## Notes on relativistic densities
 

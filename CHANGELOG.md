@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+* `examples/06_gamess.py`: CAMM from GAMESS-US outputs (energies by rank and by pairs of atoms, rigid scan,
+  potential and field, HF and MP2 moments).
+
 ## 0.3.0 (2026-12-29)
 * New authors: K. M. Langner, W. Beker, P. Kędzierski. The repository moved to
   github.com/openmultipole/openmultipole.

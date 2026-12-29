@@ -12,6 +12,9 @@ E = om.interaction(A, B, lmax=4)             # hartree, resolved by L
 print(E.sum() * om.HARTREE2KCAL)
 ```
 
+A complete example (water dimer and uracil, with the outputs in `tests/gamess`) is
+[`examples/06_gamess.py`](../examples/06_gamess.py).
+
 If the file has several sets of moments, the last one is read. For example, an MP2 calculation gives those of the HF
 density (`index=0`) and of the relaxed MP2 density.
 
