@@ -76,8 +76,14 @@ columns of a moment array follow `all_indices(kmax)`. The moments are non-tracel
 ```bash
 pip install git+https://github.com/openmultipole/openmultipole
 # or, from a clone:
-pip install -e .
+git clone https://github.com/openmultipole/openmultipole
+pip install ./openmultipole
 ```
+
+For development, `pip install -e ./openmultipole` installs the clone in editable mode. Do not then run
+scripts from the directory that contains the clone: Python finds the repository directory `openmultipole`
+there before the installed package, and `import openmultipole` gives a module without its functions
+(`AttributeError: module 'openmultipole' has no attribute ...`).
 
 Requirements: Python ≥ 3.9, PySCF ≥ 2.6 (tested with 2.15.1), NumPy, SymPy (derivatives of 1/R).
 
